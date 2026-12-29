@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一卷第二节　前提的换位 · 前分析篇</title>
+<style>
+:root{--paper:#fafaf7;--ink:#182137;--soft:#586275;--blue:#244ac0;--oxide:#bc461f;--hair:#d0d6e0;--shade:#eff2f8;--lit:#dbe6ff;--paper-top:var(--paper);--text:Classics,Song,'Noto Serif CJK SC','Songti SC',serif;--ui:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;--offset:0px;--bar:60px;--size:calc(20px + var(--offset));--edge:clamp(18px,5vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:focus-visible,a:focus-visible{border-radius:3px}
+[hidden]{display:none!important}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.up{transform:rotate(-90deg)}.back{transform:rotate(180deg)}
+header{position:sticky;top:0;z-index:2;background:var(--paper-top);box-shadow:0 1px 0 var(--hair)}
+nav,.actions,.size,.home,.credits{display:flex;align-items:center}
+nav{max-width:1152px;padding:0 var(--edge);height:var(--bar);margin:auto;justify-content:space-between;font-size:14px}
+.home{font:600 17px var(--text);letter-spacing:.09em;white-space:nowrap}
+.home svg{width:29px;height:29px;color:var(--blue);margin-right:10px}
+.home span{font:13px var(--ui);color:var(--soft);letter-spacing:.05em;padding-left:18px;margin-left:16px;border-left:1px solid var(--hair)}
+.actions{gap:24px}.actions button{min-height:42px}
+.size{gap:1px;position:relative;padding-left:14px}
+.size:before{content:"";height:18px;border-left:1px solid var(--hair);position:absolute;left:0}
+.size button{width:39px;font:16px var(--text);gap:1px}
+.size sup{font:13px var(--ui);margin-top:-9px}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--blue);height:2px;width:100%;transform:scaleX(0);transform-origin:left}
+main{margin:auto;width:min(996px,100% - 2 * var(--edge))}
+.front{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;padding:29px 0 16px;border-bottom:1px solid var(--ink)}
+.titles{margin:0 0 24px 15%;font-family:var(--text);position:relative}
+.author{display:flex;align-items:center;gap:14px;letter-spacing:.2em;font-size:16px;color:var(--ink)}
+.author:before{content:'';width:40px;height:7px;background:radial-gradient(circle at 50% 50%,var(--oxide) 3px,transparent 3.5px),linear-gradient(var(--blue),var(--blue)) center/100% 1px no-repeat}
+h1{font:600 clamp(46px,6.45vw,72px)/1.3 var(--text);margin:12px 0 3px -.04em;letter-spacing:.075em}
+.greek-title{font:italic 25px/1.55 Classics,serif;letter-spacing:.035em;color:var(--blue)}
+.folio{display:flex;align-items:center;font:14px/1.5 var(--ui);letter-spacing:.13em;margin-top:29px}
+.folio span{margin-left:13px}.folio i{font:14px/1.1 var(--text);border-left:1px solid var(--hair);padding-left:16px;margin-left:14px;color:var(--soft);letter-spacing:.04em}
+figure{margin:0}
+#figure{width:96%;justify-self:center;max-width:500px}
+#figure>svg{display:block;width:100%;overflow:visible;user-select:none;text-anchor:middle}
+.construction{stroke:#aab6ce;stroke-width:.75}.register{stroke:#63799e;stroke-width:1.2}
+figcaption{display:flex;align-items:center;font:12px/1.6 var(--ui);letter-spacing:.045em;color:var(--soft);gap:12px}
+#figure figcaption{margin:1px 9% 0;justify-content:center}
+#figure figcaption span+span{padding-left:12px;border-left:1px solid var(--hair)}
+figcaption button{color:var(--blue);min-height:36px;gap:5px}
+figcaption button .icon{width:16px;height:16px}
+#replay{margin-left:auto}
+.legend{display:flex;align-items:center;justify-content:center;color:var(--soft);font:13px/1.5 var(--ui);letter-spacing:.04em;gap:9px;margin:19px 0 33px}
+.legend .icon{color:var(--blue);width:17px;height:17px}.legend span:before{content:'·';margin-right:9px}
+article{margin:auto;width:min(36.3em,100% - 256px);font:var(--size)/1.98 var(--text);letter-spacing:.025em}
+section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-bottom:1.9em}
+.ref{position:absolute;right:calc(100% + 30px);top:0;white-space:nowrap;font:14px/1 var(--text);height:calc(1.98 * var(--size));color:var(--blue);letter-spacing:.018em;scroll-margin-top:calc(var(--bar) + 24px)}
+.ref:after{content:'';position:absolute;width:16px;height:5px;left:calc(100% + 7px);top:calc(50% - 2px);background:radial-gradient(circle at 13px 50%,var(--blue) 2px,transparent 2.5px),linear-gradient(var(--blue),var(--blue)) left center/13px 1px no-repeat}
+.ref:before{content:attr(data-heading);font:12px/1.6 var(--ui);position:absolute;right:0;top:calc(100% - 3px);color:var(--soft);letter-spacing:.03em}
+.copy p{margin:0;text-align:justify;text-justify:inter-ideograph;line-break:strict;overflow-wrap:break-word}
+.copy p+p{margin-top:.46em}
+.word,.copy em{white-space:nowrap}
+.copy strong{font-weight:600}
+.copy p{text-wrap:pretty}
+.copy p:has(.word){text-align:left}
+.term{color:var(--blue);white-space:nowrap;font-size:.84em;letter-spacing:normal}
+.copy em{font-style:normal;text-decoration:underline dotted var(--oxide) 1.4px;text-underline-offset:.24em}
+[data-u]{cursor:pointer;border-radius:2px;transition:background-color .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;scroll-margin-block:calc(var(--bar) + 15px)}
+@media(hover:hover){button:not(:disabled):hover,a:hover{color:var(--blue)}[data-u]:hover,.ref:hover{background-color:#e7ecf8}#inside a:hover{background:#eff3fb}}
+[data-u].selected,button.selected{background-color:var(--lit)}
+::selection{background:#cfdffd;color:var(--ink)}
+.credits{border-top:1px solid var(--hair);padding:22px 0 38px;gap:22px;font:13px/1.8 var(--ui);color:var(--soft);flex-wrap:wrap}
+.credits>div{margin-right:auto}.credits span{color:var(--blue)}.credits a,.credits button{padding:5px 0}
+#panel{position:fixed;z-index:4;width:min(430px,100vw - 24px);display:flex;flex-direction:column;max-height:calc(100dvh - 18px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden;font:14px/1.65 var(--ui);outline:none}
+#panel.wide{width:min(535px,100vw - 24px)}
+#panel.narrow{width:min(340px,100vw - 24px)}
+.cap,#bar{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:43px;color:var(--blue)}
+.cap{border-bottom:1px solid var(--hair);padding-left:20px}
+.cap h2{font:500 14px/1.5 var(--ui);letter-spacing:.06em;margin:0}
+.cap button{width:44px;height:42px;color:var(--soft)}
+#inside{padding:17px 20px 19px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98a8c8 transparent;overflow-wrap:anywhere}
+#inside:focus-visible{outline-offset:-3px}
+#inside h3{margin:13px 0 3px;font:13px/1.55 var(--ui);color:var(--blue);letter-spacing:.11em}
+#inside h3:first-child{margin-top:0}
+#inside p{margin:0}
+#inside .reading{font:calc(var(--size) * .92)/1.65 var(--text)}
+#inside [lang=grc]{font:calc(var(--size) * .91)/1.6 var(--text)}
+#inside p[lang=en]{font:calc(var(--size) * .8)/1.54 var(--text);color:#343f55}
+#inside .manual p,#inside .note{font:calc(14px + var(--offset) * .4)/1.8 var(--ui);color:#485266}
+#inside .manual p+p{margin-top:.48em}
+#inside mark{background:#e4ecff;color:#173790;box-shadow:inset 0 -1px #89a2ea}
+#bar{border-top:1px solid var(--hair);padding:0 13px;font-size:13px}
+#bar button{gap:4px;min-height:43px}#bar .icon{width:16px}
+#inside .toc{margin:-10px -8px}
+.toc a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.toc a:last-child{border:none}.toc span{font:13px var(--text);color:var(--blue);width:86px;flex:none}
+.end{display:flex;margin:64px auto 50px;align-items:center;justify-content:center;gap:0;color:var(--blue)}
+.end b{width:7px;height:7px;border-radius:50%;background:var(--oxide);box-shadow:-44px 0 var(--blue),44px 0 var(--blue)}
+.end:before,.end:after{content:'';width:41px;height:1px;background:var(--blue)}
+@media(max-width:1050px){
+ article{width:min(35em,100% - 155px);margin-right:3%}
+ .ref{font-size:13px}.ref:before{letter-spacing:0}
+ .titles{margin-left:8%}.greek-title{font-size:22px}
+}
+@media(max-width:840px){
+ :root{--size:calc(19px + var(--offset))}
+ article{width:min(33em,100%);margin:auto}
+ .ref{position:static;height:34px;font-size:14px;gap:12px}.ref:before{position:static;order:1}.ref:after{position:static;order:0}
+ .titles{margin-left:4%}.front{padding:20px 0 11px}.greek-title{font-size:20px}
+ .legend{margin:17px 0 20px}.home span{display:none}section{margin-bottom:1.15em}
+ .actions{gap:18px}.folio{font-size:13px;letter-spacing:.06em;gap:8px;margin-top:18px}.folio i{font-size:13px;padding-left:9px}.folio span,.folio i{margin:0}
+ #figure figcaption{margin:0 4%;gap:8px}#figure figcaption span+span{padding-left:8px}
+}
+@media(max-width:680px){
+ :root{--size:calc(18px + var(--offset));--bar:53px}
+ nav{font-size:13px}.home{font-size:15px;letter-spacing:.03em}.home svg{width:24px;height:24px;margin-right:7px}
+ .actions{gap:13px}.actions button{gap:4px}.actions .icon{width:15px;height:15px}
+ .size{padding-left:7px}.size button{width:32px;font-size:14px;gap:1px}.size sup{font-size:12px}
+ .front{display:block;padding:24px 0 7px}
+ .titles{margin:0 auto 16px;display:grid;grid-template-columns:1fr max-content;align-items:center;max-width:462px}
+ .author{font-size:13px;gap:9px;letter-spacing:.13em;grid-column:1/-1}.author:before{width:27px}
+ h1{font-size:clamp(37px,10.4vw,49px);letter-spacing:.06em;margin:6px 0 0}
+ .greek-title{font-size:clamp(16px,4.4vw,20px);letter-spacing:.02em;grid-row:3}
+ .folio{align-self:end;grid-row:2/4;grid-column:2;display:grid;grid-template-columns:max-content max-content;gap:5px 10px;margin:0 0 5px;font-size:13px}
+ .folio i{grid-column:1/3;border:none;padding:0;font-size:12px;letter-spacing:.03em}
+ #figure{width:100%;max-width:410px;margin:0 auto}#figure figcaption{margin:3px 3% 0}
+
+
+ .legend{font-size:12px;letter-spacing:0;gap:6px;margin:14px 0}.legend span:before{margin-right:6px}
+ .legend .icon{width:15px;height:15px}article{letter-spacing:.012em;line-height:1.92}
+
+ .end{margin:42px auto}.credits{gap:10px 24px}.credits>div{width:100%}
+ #inside{padding:13px 16px 16px}.cap{padding-left:16px}
+
+}
+@media(max-width:480px){.actions button>.icon{display:none}}
+@media(max-width:370px){
+ :root{--edge:14px}.home svg{width:20px}.actions{gap:9px}.size{padding-left:4px}.size button{width:29px}
+ .folio{font-size:12px;gap:5px 9px}.folio i{font-size:11px}
+ .legend{font-size:11px}
+
+ #figure figcaption{font-size:11px;letter-spacing:0;gap:5px;margin-inline:1%}#figure figcaption span+span{padding-left:6px}
+ .term{letter-spacing:-.025em}
+
+}
+@media(prefers-reduced-motion:reduce){[data-u]{transition:none}}
+#panel.compact #inside{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 10px;align-items:baseline;padding-block:13px}
+#panel.compact #inside>p:first-child{grid-column:1/-1}
+#panel.compact #inside h3{font-size:12px;letter-spacing:.02em;margin:0}
+#panel.compact #inside .note{line-height:1.6}
+#panel.more #bar{box-shadow:0 -5px 9px #16265912;z-index:1}
+@media(max-height:430px){#bar,.cap{min-height:35px}#bar button,.cap button{min-height:35px;height:35px}}
+@media print{
+ header,.legend,#panel,footer,#figure{display:none!important}
+ main,article{width:auto;margin:0}.front{padding:0;display:block}.titles{margin:0 0 1em}.author,.greek-title,.folio{font-size:10pt}h1{font-size:20pt;margin:2pt 0}.folio{margin-top:4pt}
+ article{font:11pt/1.75 var(--text)}section{break-inside:avoid;margin:1em 0}.ref{position:static;height:auto}.ref::after{display:none}
+}
+
+.choices{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair);margin:0 5% 6px}
+.choices button{min-height:40px;font:14px/1.4 var(--ui);color:var(--soft);position:relative;letter-spacing:.06em}
+.choices button[aria-pressed=true]{color:var(--blue);font-weight:500}
+.choices button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;height:2px;width:4.3em;background:currentColor}
+#figure,#counter{user-select:none}
+#figure svg text{dominant-baseline:central;paint-order:stroke;stroke:var(--paper);stroke-width:10;stroke-linejoin:round;fill:var(--ink);font:23px var(--text)}
+#figure .line .beta,#figure .line .alpha{font-size:36px;font-weight:600}
+#figure .line .beta{fill:var(--blue)}#figure .line .alpha{fill:var(--oxide)}
+#figure .sense{color:var(--blue)}#figure .sense text{fill:currentColor;font:18px var(--text);letter-spacing:.08em}
+#figure .weave path{stroke-dasharray:1;stroke-width:1.28}
+#figure.invalid .weave path{stroke-dasharray:.026 .024;stroke-width:1.65}
+#figure.invalid .weave path:nth-child(even){display:none}
+#figure.invalid .sense{color:var(--oxide)}
+#figure.invalid .result{opacity:.76}
+#figure .limit-mark{display:none}
+#figure.limited .limit-mark{display:block;fill:var(--blue)}
+#figure figcaption{margin:0 6% 0;justify-content:space-between}
+#figure button{min-height:40px}
+#figure #replay{margin:0}
+#figure .spoken{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.pair{padding-right:4px;position:absolute;left:calc(100% + 24px);top:0;font:12px/1.5 var(--ui);letter-spacing:.04em;color:var(--soft);display:flex;align-items:center;gap:5px;white-space:nowrap;height:calc(1.98 * var(--size))}
+.pair .icon{width:16px;height:16px;color:var(--blue);transform:rotate(45deg)}
+.pair.return .icon{transform:rotate(-135deg)}
+#p01{margin-bottom:1.5em}
+section{margin-bottom:1.4em}
+#p06{border-top:1px solid var(--hair);padding-top:1.75em;margin-top:1.9em}
+.credits span{display:inline-block}
+.copy p:first-child:has(.term){text-align:left}
+#p01 .copy p{line-break:strict}
+#p01 .copy p:first-child{word-break:normal}
+#p06 .ref,#p06 .pair{top:calc(1.75 * var(--size))}
+.copy p+p{margin-top:.18em}
+.copy p span{scroll-margin-block:calc(var(--bar) + 14px)}
+article section:target .ref{background:var(--lit)}
+#counter{margin-top:1.25em;border-block:1px solid var(--hair);padding:.32em 0 .7em;break-inside:avoid;scroll-margin-top:calc(var(--bar) + 18px)}
+#counter figcaption{justify-content:space-between;margin:0 .85em;font-size:13px}
+#counter button{min-height:41px}
+#counter .scene{display:flex;align-items:center;justify-content:center;gap:6%;padding:6px 0 12px}
+#counter .scene>svg{width:40%;max-width:252px;flex:none;overflow:visible;font:20px var(--text)}
+#counter .outer{stroke:var(--blue);fill:#edf1fb}
+#counter .inner{stroke:var(--oxide);fill:var(--paper)}
+#counter .inner,#counter .outer{stroke-width:1.6}
+#counter .region{fill:var(--lit);opacity:1}
+#counter .region,#counter .inner,#counter .marker{transition:fill .4s,opacity .4s}
+#counter .marker{fill:var(--blue)}
+#counter.testing .region,#counter.testing .marker{opacity:0}
+#counter.testing .inner{fill:#f6e6dc}
+#counter .claim{font:calc(var(--size)*.94)/1.8 var(--text);letter-spacing:.02em;min-width:12em}
+#counter .claim small{display:block;color:var(--soft);font:13px/1.8 var(--ui);letter-spacing:.07em}
+#counter .claim strong{font-weight:600}
+#counter .claim div+div{margin-top:.58em}
+#counter.testing #verdict{color:var(--oxide)}
+@media(max-width:1050px){
+ .pair{position:static;float:right;margin-left:15px;height:calc(var(--size)*1.98)}
+ .choices{margin-inline:2%}
+ .choices button{font-size:13px;letter-spacing:0}
+}
+@media(min-width:681px) and (max-width:840px){#figure figcaption{margin:0 1%;letter-spacing:0}#figure .sense text{font-size:20px}}
+@media(max-width:840px){
+ .pair{height:34px;margin-left:0}.ref{letter-spacing:0}
+ section{margin-bottom:1.05em}#p06{padding-top:1.05em;margin-top:1.3em}
+ #counter .claim{min-width:11em}
+}
+@media(max-width:680px){
+ #figure figcaption{margin-inline:3%}.choices{margin:0 0 3px}
+ #figure .weave path:nth-child(even){display:none}#figure .weave path{stroke-width:1.65}
+ #figure .sense text{font-size:20px}.pair{font-size:12px}
+ #counter .scene{gap:4%}#counter figcaption{margin:0 .15em;font-size:12px}
+ #counter .claim{font-size:min(.94em,4.5vw);min-width:10em}
+ #counter .claim small{font-size:12px}#counter .scene>svg{width:43%;font-size:23px}
+}
+@media(max-width:370px){
+ .choices button{font-size:12px}.pair{font-size:11px;gap:1px}.ref{font-size:13px;gap:8px}
+ #figure figcaption{letter-spacing:0;font-size:12px;margin:0}
+ #counter .claim{font-size:14px;min-width:9.6em;letter-spacing:0}
+ #counter .scene>svg{font-size:26px}
+ .credits span{display:block}
+}
+@media(prefers-reduced-motion:reduce){#counter .region,#counter .inner,#counter .marker{transition:none}}
+@media print{.pair,#counter{display:none}.ref:before{position:static;margin-right:1em}}
+</style><link rel="stylesheet" href="../../书页/字体.css">
+<link rel="stylesheet" href="../../书页/版式.css">
+</head>
+<body class="sectionPage annotated" data-key="I.2" data-root="../../" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.5v14c4-1 7-1 10 1 3-2 6-2 10-1v-14C19 4 15 4 12 6v13.5"/></symbol>
+ <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+ <symbol id="ico-click" viewBox="0 0 24 24"><path d="M9 9l12 4-5 2 4 5-1 1-5-4-2 5ZM4 4l2 2M10 2v3M2 10h3M14 6l2-2M4 16l2-2"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M6 12h13m-6-6 6 6-6 6"/></symbol>
+ <symbol id="ico-switch" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+</svg>
+<a class="jumpText" href="#reading">跳到正文</a>
+<header class="barTop"><div class="tools">
+<button id="drawerOpen" aria-controls="contents" aria-expanded="false" aria-label="全书目录" title="全书目录"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>目录</span></button><div class="crumbs"><a href="../../index.html"><svg viewBox="0 0 32 32" class="seal" fill="none" aria-hidden="true"><path d="M3 10Q9 0 16 10M16 17Q23 7 29 17M3 22Q16 32 29 22" stroke="currentColor" stroke-width="1.75"/><g fill="currentColor"><circle cx="3" cy="10" r="2.5"/><circle cx="29" cy="17" r="2.5"/></g><path d="M16 10v7" stroke="var(--oxide)" stroke-width="1.4"/><g fill="var(--oxide)"><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="17" r="2.6"/></g></svg>前分析篇</a><a href="../index.html">第一卷</a><button id="menu" aria-haspopup="dialog" title="本节段落">第二节 ﹀</button></div>
+<div class="spring"></div><button id="guide" aria-haspopup="dialog">凡例</button><div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
+<div class="turns"><a class="earlier" href="../../第一卷/第一节/index.html" title="上一节　I.1　前提、词项与三段论" aria-label="上一节　I.1　前提、词项与三段论"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a class="later" href="../../第一卷/第三节/index.html" title="下一节　I.3　必然前提与可能前提的换位" aria-label="下一节　I.3　必然前提与可能前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></div><div id="progress"></div></header>
+<main class="leaf"><div id="position">
+<div id="trace"></div><div class="placeTitle"><a href="../../index.html#map-I.2" title="回到全书图式">定义与前提换位</a>
+<button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
+<div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
+<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第二节</div><h1>前提的换位</h1>
+<div class="measure">25a1 – 25a26<span>希腊文 278 词　·　英译 298 词</span></div></div><figure id="figure" aria-label="换位图示">
+   <div class="choices" role="group" aria-label="选择前提">
+    <button aria-pressed="false">全称否定</button><button aria-pressed="true">全称肯定</button><button aria-pressed="false">特称肯定</button><button aria-pressed="false">特称否定</button>
+   </div>
+   <svg viewBox="0 0 510 242" role="img" aria-labelledby="explanation" xmlns="http://www.w3.org/2000/svg">
+    <title id="explanation">所有乙都是甲，可推出有些甲是乙</title>
+    <defs>
+     <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse" x="10" y="1"><circle cx="0" cy="0" r="1.2" fill="#aab6ce"/></pattern>
+     <mask id="bridge"><rect width="510" height="242" fill="white"/><path id="crossing" stroke="black" stroke-width="32" fill="none"/></mask>
+    </defs>
+    <rect x="6" y="5" width="498" height="232" fill="url(#points)"/>
+    <path class="construction" d="M8 49H502 M8 193H502 M178 11V231 M418 11V231" fill="none" stroke-dasharray="3 4"/>
+    <path class="register" d="M173 12h10m-5-5v10 M413 12h10m-5-5v10 M173 230h10m-5-5v10 M413 230h10m-5-5v10"/>
+    <g class="line original" transform="translate(0 49)"><text x="73">所有</text><text x="178" class="beta">乙</text><text x="298">都是</text><text x="418" class="alpha">甲</text></g>
+    <g class="weave" fill="none"><g id="blue" mask="url(#bridge)" stroke="var(--blue)"></g><g id="red" stroke="var(--oxide)"></g></g>
+    <g class="sense" transform="translate(73 121)">
+     <path d="M0 -46V-20 M0 20V46m-6-7 6 7 6-7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+     <text>可推出</text>
+    </g>
+    <g class="line result" transform="translate(0 193)"><text x="73">有些</text><text x="178" class="alpha">甲</text><text x="298">是</text><text x="418" class="beta">乙</text><rect class="limit-mark" x="49" y="20" width="48" height="2.2"/></g>
+   </svg>
+   <figcaption><span>编辑图示 · 换位</span><button id="words"><svg class="icon"><use href="#ico-switch"/></svg><span>用原例</span></button><button id="replay"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg><span>重播</span></button></figcaption>
+   <div id="spoken" role="status" class="spoken"></div>
+  </figure></div>
+<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">中文精读</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
+<div id="translation"><div class="legend"><svg class="icon"><use href="#ico-click"/></svg>点正文看希腊文与英译<span>点页行号看整段</span></div>
+ <article aria-label="第二节中文试译">
+  <section id="p01" aria-label="第1段　前提的区分">
+   <button class="ref" data-heading="前提的区分" aria-label="25a1–5 整段对照" aria-haspopup="dialog">25a1–5</button>
+   <div class="copy">
+    <p><span data-u="1">每一个前提，或是<em>陈述</em>“属于”<span class="term" lang="grc">（ὑπάρχειν）</span>，或是<em>陈述</em><span class="word">“必然属于”</span>，或是<em>陈述</em><span class="word">“可能属于”</span>。</span></p>
+    <p><span data-u="2">每一种表述里，有的是肯定的，有的是否定的。</span></p>
+    <p><span data-u="3">肯定与否定之中，又有的是全称的，有的是特称的，有的是不定的。</span></p>
+   </div>
+  </section>
+  <section id="p02" aria-label="第2段　全称否定">
+   <button class="ref" data-heading="全称否定" aria-label="25a5–7 整段对照" aria-haspopup="dialog">25a5–7</button>
+   <a class="pair" href="#p06" aria-label="看论证，第6段">看论证<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1"><em>既然如此</em>，在<em>单纯</em>陈述“属于”的前提中，<strong>全称否定前提</strong>的词项必然可以换位<span class="term" lang="grc">（ἀντιστρέφειν）</span>。</span><span data-u="2">例如，如果没有任何快乐是善，</span><span data-u="3">那么也就没有任何善是快乐。</span></p>
+   </div>
+  </section>
+  <section id="p03" aria-label="第3段　全称肯定">
+   <button class="ref" data-heading="全称肯定" aria-label="25a7–10 整段对照" aria-haspopup="dialog">25a7–10</button>
+   <a class="pair" href="#p07" aria-label="看论证，第7段">看论证<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1"><strong>全称肯定前提</strong>也必然可以换位，但并非必然<em>转为</em>全称，而是<em>转为</em>特称。</span><span data-u="2">例如，如果所有快乐都是善，</span><span data-u="3">那么必然也有些善是快乐。</span></p>
+   </div>
+  </section>
+  <section id="p04" aria-label="第4段　特称肯定">
+   <button class="ref" data-heading="特称肯定" aria-label="25a10–12 整段对照" aria-haspopup="dialog">25a10–12</button>
+   <a class="pair" href="#p08" aria-label="看论证，第8段">看论证<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1">在<strong>特称前提</strong>中，<strong>肯定的</strong>必然可以换位为特称。</span><span data-u="2">因为如果有些快乐是善，</span><span data-u="3">那么也就有些善是快乐。</span></p>
+   </div>
+  </section>
+  <section id="p05" aria-label="第5段　特称否定">
+   <button class="ref" data-heading="特称否定" aria-label="25a12–13 整段对照" aria-haspopup="dialog">25a12–13</button>
+   <a class="pair" href="#p09" aria-label="看论证，第9段">看论证<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1">而<strong>特称否定前提</strong>则并非必然可以换位。</span><span data-u="2">因为即使有些动物不是人，也<em>推不出</em>有些人不是动物。</span></p>
+   </div>
+  </section>
+  <section id="p06" aria-label="第6段　全称否定的论证">
+   <button class="ref" data-heading="全称否定的论证" aria-label="25a14–17 整段对照" aria-haspopup="dialog">25a14–17</button>
+   <a class="pair return" href="#p02" aria-label="回原例，第2段">回原例<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1">首先，设以甲、乙为<em>词项</em>的前提是全称否定的。</span><span data-u="2">那么，如果没有任何乙是甲，</span><span data-u="3">也就没有任何甲是乙。</span></p>
+    <p><span data-u="4">倘若某个甲是乙，例如甲中的丙，</span><span data-u="5">那么“没有任何乙是甲”就不为真，</span><span data-u="6">因为丙是乙中的一个。</span></p>
+   </div>
+  </section>
+  <section id="p07" aria-label="第7段　全称肯定的论证">
+   <button class="ref" data-heading="全称肯定的论证" aria-label="25a17–19 整段对照" aria-haspopup="dialog">25a17–19</button>
+   <a class="pair return" href="#p03" aria-label="回原例，第3段">回原例<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1">但如果所有乙都是甲，</span><span data-u="2">那么也就有些甲是乙。</span></p>
+    <p><span data-u="3">倘若没有任何甲是乙，那么也就没有任何乙是甲；</span><span data-u="4">但先前已假定所有乙都是甲。</span></p>
+   </div>
+  </section>
+  <section id="p08" aria-label="第8段　特称肯定的论证">
+   <button class="ref" data-heading="特称肯定的论证" aria-label="25a20–22 整段对照" aria-haspopup="dialog">25a20–22</button>
+   <a class="pair return" href="#p04" aria-label="回原例，第4段">回原例<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1">如果前提是特称的，情形也是如此。</span></p>
+    <p><span data-u="2">因为如果有些乙是甲，</span><span data-u="3">那么必然也有些甲是乙；</span><span data-u="4">倘若没有任何甲是乙，那么也就没有任何乙是甲。</span></p>
+   </div>
+  </section>
+  <section id="p09" aria-label="第9段　人与动物">
+   <button class="ref" data-heading="人与动物" aria-label="25a22–26 整段对照" aria-haspopup="dialog">25a22–26</button>
+   <a class="pair return" href="#p05" aria-label="回原例，第5段">回原例<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+   <div class="copy">
+    <p><span data-u="1">不过，如果有些乙不是甲，并不必然<em>推出</em>有些甲不是乙。</span></p>
+    <p><span data-u="2">例如，<em>设</em>乙是动物、甲是人；</span><span data-u="3">因为并非所有动物都是人，</span><span data-u="4">而所有人都是动物。</span></p>
+   </div>
+   <figure id="counter">
+    <figcaption><span>编辑图示 · 人与动物</span><button id="try" aria-pressed="false"><svg class="icon"><use href="#ico-switch"/></svg><span>试换词项</span></button></figcaption>
+    <div class="scene">
+     <svg viewBox="0 0 254 156" role="img" aria-label="人的范围在动物的范围内。动物中有些不是人。">
+      <ellipse class="outer" cx="127" cy="78" rx="125" ry="76"/>
+      <ellipse class="region" cx="127" cy="78" rx="124" ry="75"/>
+      <ellipse class="inner" cx="164" cy="84" rx="62" ry="48"/>
+      <text x="71" y="65" fill="var(--blue)" text-anchor="middle">动物</text>
+      <circle class="marker" cx="69" cy="95" r="4.5"/>
+      <text x="164" y="91" fill="var(--oxide)" text-anchor="middle">人</text>
+     </svg>
+     <div class="claim" aria-live="polite" aria-atomic="true">
+      <div><small id="condition">原例</small><span id="claim">有些动物不是人</span></div>
+      <div><small id="verdict">原文给出的事实</small><span>所有人都是动物</span></div>
+     </div>
+    </div>
+   </figure>
+  </section>
+ </article>
+ </div><div id="sourceText"><div class="greekText" lang="grc"><div class="sourceName">W. D. Ross <span lang="zh-Hans">校本</span></div><span id="L25a1" class="verse"><a href="#L25a1" lang="en">25a1</a><span>Ἐπεὶ δὲ πᾶσα πρότασίς ἐστιν ἢ τοῦ ὑπάρχειν ἢ τοῦ ἐξ </span></span><span id="L25a2" class="verse"><a href="#L25a2" lang="en">25a2</a><span>ἀνάγκης ὑπάρχειν ἢ τοῦ ἐνδέχεσθαι ὑπάρχειν, τούτων δὲ αἱ </span></span><span id="L25a3" class="verse"><a href="#L25a3" lang="en">25a3</a><span>μὲν καταφατικαὶ αἱ δὲ ἀποφατικαὶ καθ᾽ ἑκάστην πρόσρησιν, </span></span><span id="L25a4" class="verse"><a href="#L25a4" lang="en">25a4</a><span>πάλιν δὲ τῶν καταφατικῶν καὶ ἀποφατικῶν αἱ μὲν καθόλου </span></span><span id="L25a5" class="verse"><a href="#L25a5" lang="en">25a5</a><span>αἱ δὲ ἐν μέρει αἱ δὲ ἀδιόριστοι, τὴν μὲν ἐν τῶι ὑπάρχειν κα<span class="breakHyphen">-</span></span></span><span id="L25a6" class="verse"><a href="#L25a6" lang="en">25a6</a><span>θόλου στερητικὴν ἀνάγκη τοῖς ὅροις ἀντιστρέφειν, οἷον εἰ μηδε<span class="breakHyphen">-</span></span></span><span id="L25a7" class="verse"><a href="#L25a7" lang="en">25a7</a><span>μία ἡδονὴ ἀγαθόν, οὐδ᾽ ἀγαθὸν οὐδὲν ἔσται ἡδονή· τὴν δὲ κατη<span class="breakHyphen">-</span></span></span><span id="L25a8" class="verse"><a href="#L25a8" lang="en">25a8</a><span>γορικὴν ἀντιστρέφειν μὲν ἀναγκαῖον, οὐ μὴν καθόλου ἀλλ᾽ ἐν </span></span><span id="L25a9" class="verse"><a href="#L25a9" lang="en">25a9</a><span>μέρει, οἷον εἰ πᾶσα ἡδονὴ ἀγαθόν, καὶ ἀγαθόν τι εἶναι ἡδο<span class="breakHyphen">-</span></span></span><span id="L25a10" class="verse"><a href="#L25a10" lang="en">25a10</a><span>νήν· τῶν δὲ ἐν μέρει τὴν μὲν καταφατικὴν ἀντιστρέφειν ἀνάγκη </span></span><span id="L25a11" class="verse"><a href="#L25a11" lang="en">25a11</a><span>κατὰ μέρος (εἰ γὰρ ἡδονή τις ἀγαθόν, καὶ ἀγαθόν τι ἔσται </span></span><span id="L25a12" class="verse"><a href="#L25a12" lang="en">25a12</a><span>ἡδονή), τὴν δὲ στερητικὴν οὐκ ἀναγκαῖον· (οὐ γὰρ εἰ ἄνθρωπος </span></span><span id="L25a13" class="verse"><a href="#L25a13" lang="en">25a13</a><span>μὴ ὑπάρχει τινὶ ζώιωι, καὶ ζῶιον οὐχ ὑπάρχει τινὶ ἀνθρώπωι). </span></span><span id="L25a14" class="verse"><a href="#L25a14" lang="en">25a14</a><span>Πρῶτον μὲν οὖν ἔστω στερητικὴ καθόλου ἡ Α Β πρότασις. </span></span><span id="L25a15" class="verse"><a href="#L25a15" lang="en">25a15</a><span>εἰ οὖν μηδενὶ τῶι Β τὸ Α ὑπάρχει, οὐδὲ τῶι Α οὐδενὶ ὑπάρξει </span></span><span id="L25a16" class="verse"><a href="#L25a16" lang="en">25a16</a><span>τὸ Β· εἰ γάρ τινι, οἷον τῶι Γ, οὐκ ἀληθὲς ἔσται τὸ μηδενὶ τῶι </span></span><span id="L25a17" class="verse"><a href="#L25a17" lang="en">25a17</a><span>Β τὸ Α ὑπάρχειν· τὸ γὰρ Γ τῶν Β τί ἐστιν. εἰ δὲ παντὶ τὸ </span></span><span id="L25a18" class="verse"><a href="#L25a18" lang="en">25a18</a><span>Α τῶι Β, καὶ τὸ Β τινὶ τῶι Α ὑπάρξει· εἰ γὰρ μηδενί, οὐδὲ </span></span><span id="L25a19" class="verse"><a href="#L25a19" lang="en">25a19</a><span>τὸ Α οὐδενὶ τῶι Β ὑπάρξει· ἀλλ᾽ ὑπέκειτο παντὶ ὑπάρχειν. </span></span><span id="L25a20" class="verse"><a href="#L25a20" lang="en">25a20</a><span>ὁμοίως δὲ καὶ εἰ κατὰ μέρος ἐστὶν ἡ πρότασις. εἰ γὰρ τὸ Α </span></span><span id="L25a21" class="verse"><a href="#L25a21" lang="en">25a21</a><span>τινὶ τῶι Β, καὶ τὸ Β τινὶ τῶι Α ἀνάγκη ὑπάρχειν· εἰ γὰρ </span></span><span id="L25a22" class="verse"><a href="#L25a22" lang="en">25a22</a><span>μηδενί, οὐδὲ τὸ Α οὐδενὶ τῶι Β. εἰ δέ γε τὸ Α τινὶ </span></span><span id="L25a23" class="verse"><a href="#L25a23" lang="en">25a23</a><span>τῶι Β μὴ ὑπάρχει, οὐκ ἀνάγκη καὶ τὸ Β τινὶ τῶι Α μὴ </span></span><span id="L25a24" class="verse"><a href="#L25a24" lang="en">25a24</a><span>ὑπάρχειν, οἷον εἰ τὸ μὲν Β ἐστὶ ζῶιον, τὸ δὲ Α ἄνθρωπος· </span></span><span id="L25a25" class="verse"><a href="#L25a25" lang="en">25a25</a><span>ἄνθρωπος μὲν γὰρ οὐ παντὶ ζώιωι, ζῶιον δὲ παντὶ ἀνθρώπωι </span></span><span id="L25a26" class="verse"><a href="#L25a26" lang="en">25a26</a><span>ὑπάρχει. </span></span></div>
+<div class="englishText" lang="en"><div class="sourceName">A. J. Jenkinson <span lang="zh-Hans">英译</span></div><p id="E1"><a href="#E1">01</a><span>Every premiss states that something either is or must be or may be the attribute of something else; of premisses of these three kinds some are affirmative, others negative, in respect of each of the three modes of attribution; again some affirmative and negative premisses are universal, others particular, others indefinite. It is necessary then that in universal attribution the terms of the negative premiss should be convertible, e.g. if no pleasure is good, then no good will be pleasure; the terms of the affirmative must be convertible, not however, universally, but in part, e.g. if every pleasure is good, some good must be pleasure; the particular affirmative must convert in part (for if some pleasure is good, then some good will be pleasure); but the particular negative need not convert, for if some animal is not man, it does not follow that some man is not animal.</span></p><p id="E2"><a href="#E2">02</a><span>First then take a universal negative with the terms A and B. If no B is A, neither can any A be B. For if some A (say C) were B, it would not be true that no B is A; for C is a B. But if every B is A then some A is B. For if no A were B, then no B could be A. But we assumed that every B is A. Similarly too, if the premiss is particular. For if some B is A, then some of the As must be B. For if none were, then no B would be A. But if some B is not A, there is no necessity that some of the As should not be B; e.g. let B stand for animal and A for man. Not every animal is a man; but every man is an animal.</span></p></div></div></div>
+<div class="notesLine"><a href="../../index.html#edition">编译说明</a><button id="about">版本与译校</button><a href="#top">回到节首 ↑</a></div>
+<div class="turnFoot"><a class="earlier" href="../../第一卷/第一节/index.html" title="上一节　I.1　前提、词项与三段论" aria-label="上一节　I.1　前提、词项与三段论"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>上一节　I.1</small>前提、词项与三段论</span></a><a class="later" href="../../第一卷/第三节/index.html" title="下一节　I.3　必然前提与可能前提的换位" aria-label="下一节　I.3　必然前提与可能前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>下一节　I.3</small>必然前提与可能前提的换位</span></a></div></main>
+<dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>第二节　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>
+<dialog id="contents" aria-label="全书目录"><div class="drawerHead"><strong>全书目录</strong><button id="pin" aria-pressed="false">固定目录</button><button id="dismissList" aria-label="关闭目录">×</button></div><div id="shelf"></div></dialog>
+<div id="panel" role="dialog" aria-labelledby="panelTitle" tabindex="-1" hidden>
+ <div class="cap"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="关闭"><svg class="icon"><use href="#ico-close"/></svg></button></div>
+ <div id="inside" tabindex="0"></div>
+ <div id="bar"><button id="prev"><svg class="icon back"><use href="#ico-arrow"/></svg>上一处</button><button id="whole">整段对照</button><button id="next">下一处<svg class="icon"><use href="#ico-arrow"/></svg></button></div>
+</div>
+<template id="instructions">
+ <div class="manual">
+  <h3>读法</h3>
+  <p>点中文看对应的希腊文和英译，点页行号看整段。用左右方向键逐处读，按 Esc 或点浮窗外收起。“看论证”和“回原例”连接本节前后两组段落。</p>
+  <h3>换位图示</h3>
+  <p>点节首四种前提，比较上下两行。每种颜色始终跟着同一词项走。换位时，两个词项互换主项和谓项的位置。点“用原例”把乙和甲换成本节里的词。</p>
+  <p>图示依照本节的推论。全称肯定一图在“有些”下画线。特称否定一图用虚线表示尝试换位，下行是原前提推不出的句子。篇末还可以在原例中试一次。</p>
+  <h3>译文与增补</h3>
+  <p>点线标出译者为行文补明的词语。承接上文省略的成分，在相应语句的浮窗中说明。段题、分段、希腊文括注、图示和跳转均由编辑添加。译校说明据译者附记和底本整理。</p>
+  <p>正文以甲、乙、丙对应 Α、Β、Γ。英译用 A、B、C。希腊文保留电子本的写法，如 τῶι 即 τῷ。</p>
+  <h3>版本与译校</h3>
+  <p>25a1–26 指贝克尔版第 25 页左栏第 1 至 26 行。相邻两段可能共用一行。原文两自然段，编为九段。</p>
+  <p>希腊文据 Bibliotheca Augustana 所录 W. D. Ross 校本，牛津，1964 年，第 4–5 页。英文取 A. J. Jenkinson 译本，<i lang="en">Prior Analytics</i> I.2，The Internet Classics Archive。英译例句中误置的逗号已删。</p>
+  <p>Gemini 翻译与修订，GPT 审校。中文采用第三稿，供读书会试读。</p>
+ </div>
+</template>
+<script>
+const paragraphs = [
+  {
+    "ref": "25a1–5",
+    "title": "前提的区分",
+    "units": [
+      {
+        "zh": "每一个前提，或是陈述“属于”，或是陈述“必然属于”，或是陈述“可能属于”。",
+        "gr": "Ἐπεὶ δὲ πᾶσα πρότασίς ἐστιν ἢ τοῦ ὑπάρχειν ἢ τοῦ ἐξ ἀνάγκης ὑπάρχειν ἢ τοῦ ἐνδέχεσθαι ὑπάρχειν,",
+        "en": "Every premiss states that something either is or must be or may be the attribute of something else;",
+        "note": "译者补“陈述”，用引号标出三种说法。开头的 Ἐπεὶ δὲ 到下段的“既然如此”才译出。"
+      },
+      {
+        "zh": "每一种表述里，有的是肯定的，有的是否定的。",
+        "gr": "τούτων δὲ αἱ μὲν καταφατικαὶ αἱ δὲ ἀποφατικαὶ καθ᾽ ἑκάστην πρόσρησιν,",
+        "en": "of premisses of these three kinds some are affirmative, others negative, in respect of each of the three modes of attribution;",
+        "note": "这里的“每一种”都可以是肯定的，也可以是否定的。英文在此重提三种表述。"
+      },
+      {
+        "zh": "肯定与否定之中，又有的是全称的，有的是特称的，有的是不定的。",
+        "gr": "πάλιν δὲ τῶν καταφατικῶν καὶ ἀποφατικῶν αἱ μὲν καθόλου αἱ δὲ ἐν μέρει αἱ δὲ ἀδιόριστοι,",
+        "en": "again some affirmative and negative premisses are universal, others particular, others indefinite."
+      }
+    ]
+  },
+  {
+    "ref": "25a5–7",
+    "title": "全称否定",
+    "units": [
+      {
+        "zh": "既然如此，在单纯陈述“属于”的前提中，全称否定前提的词项必然可以换位。",
+        "gr": "τὴν μὲν ἐν τῶι ὑπάρχειν καθόλου στερητικὴν ἀνάγκη τοῖς ὅροις ἀντιστρέφειν,",
+        "en": "It is necessary then that in universal attribution the terms of the negative premiss should be convertible,",
+        "note": "“既然如此”承上段。译者补“单纯”，点明这里取上段第一种说法。原文 τοῖς ὅροις 指明换位的是词项。"
+      },
+      {
+        "zh": "例如，如果没有任何快乐是善，",
+        "gr": "οἷον εἰ μηδεμία ἡδονὴ ἀγαθόν,",
+        "en": "e.g. if no pleasure is good,"
+      },
+      {
+        "zh": "那么也就没有任何善是快乐。",
+        "gr": "οὐδ᾽ ἀγαθὸν οὐδὲν ἔσται ἡδονή·",
+        "en": "then no good will be pleasure;",
+        "note": "ἔσται 是将来式。此处是推论，译文用“那么也就”承接上句。"
+      }
+    ]
+  },
+  {
+    "ref": "25a7–10",
+    "title": "全称肯定",
+    "units": [
+      {
+        "zh": "全称肯定前提也必然可以换位，但并非必然转为全称，而是转为特称。",
+        "gr": "τὴν δὲ κατηγορικὴν ἀντιστρέφειν μὲν ἀναγκαῖον, οὐ μὴν καθόλου ἀλλ᾽ ἐν μέρει,",
+        "en": "the terms of the affirmative must be convertible, not however, universally, but in part,",
+        "note": "“全称”和“前提”承上文。“并非必然”中的“必然”承接本句的 ἀναγκαῖον，译者用“转为”避免反复说“换位”。"
+      },
+      {
+        "zh": "例如，如果所有快乐都是善，",
+        "gr": "οἷον εἰ πᾶσα ἡδονὴ ἀγαθόν,",
+        "en": "e.g. if every pleasure is good,"
+      },
+      {
+        "zh": "那么必然也有些善是快乐。",
+        "gr": "καὶ ἀγαθόν τι εἶναι ἡδονήν·",
+        "en": "some good must be pleasure;",
+        "note": "εἶναι 与前文 ἀναγκαῖον 相连。“必然”说的是可以这样推出。"
+      }
+    ]
+  },
+  {
+    "ref": "25a10–12",
+    "title": "特称肯定",
+    "units": [
+      {
+        "zh": "在特称前提中，肯定的必然可以换位为特称。",
+        "gr": "τῶν δὲ ἐν μέρει τὴν μὲν καταφατικὴν ἀντιστρέφειν ἀνάγκη κατὰ μέρος",
+        "en": "the particular affirmative must convert in part",
+        "note": "“前提”承前文。ἐν μέρει 和 κατὰ μέρος 在这里都译作“特称”。"
+      },
+      {
+        "zh": "因为如果有些快乐是善，",
+        "gr": "(εἰ γὰρ ἡδονή τις ἀγαθόν,",
+        "en": "(for if some pleasure is good,"
+      },
+      {
+        "zh": "那么也就有些善是快乐。",
+        "gr": "καὶ ἀγαθόν τι ἔσται ἡδονή),",
+        "en": "then some good will be pleasure);"
+      }
+    ]
+  },
+  {
+    "ref": "25a12–13",
+    "title": "特称否定",
+    "units": [
+      {
+        "zh": "而特称否定前提则并非必然可以换位。",
+        "gr": "τὴν δὲ στερητικὴν οὐκ ἀναγκαῖον·",
+        "en": "but the particular negative need not convert,",
+        "note": "“特称”承上段开头，“前提”和“换位”从上文补足。οὐκ ἀναγκαῖον 否定的是必然性。"
+      },
+      {
+        "zh": "因为即使有些动物不是人，也推不出有些人不是动物。",
+        "gr": "(οὐ γὰρ εἰ ἄνθρωπος μὴ ὑπάρχει τινὶ ζώιωι, καὶ ζῶιον οὐχ ὑπάρχει τινὶ ἀνθρώπωι).",
+        "en": "for if some animal is not man, it does not follow that some man is not animal.",
+        "note": "原文以否定词统领条件句，译者用“推不出”标明否定范围。这里说“有些动物不是人”，末段说“并非所有动物都是人”。"
+      }
+    ]
+  },
+  {
+    "ref": "25a14–17",
+    "title": "全称否定的论证",
+    "units": [
+      {
+        "zh": "首先，设以甲、乙为词项的前提是全称否定的。",
+        "gr": "Πρῶτον μὲν οὖν ἔστω στερητικὴ καθόλου ἡ Α Β πρότασις.",
+        "en": "First then take a universal negative with the terms A and B.",
+        "note": "原文称“甲乙前提”。译者补“词项”。Α 是甲，Β 是乙。在这个前提里，乙是主项，甲是谓项。"
+      },
+      {
+        "zh": "那么，如果没有任何乙是甲，",
+        "gr": "εἰ οὖν μηδενὶ τῶι Β τὸ Α ὑπάρχει,",
+        "en": "If no B is A,",
+        "note": "这一句先写 Β，后写 Α。读作“没有任何乙是甲”。字母在句中出现的先后可以变。"
+      },
+      {
+        "zh": "也就没有任何甲是乙。",
+        "gr": "οὐδὲ τῶι Α οὐδενὶ ὑπάρξει τὸ Β·",
+        "en": "neither can any A be B."
+      },
+      {
+        "zh": "倘若某个甲是乙，例如甲中的丙，",
+        "gr": "εἰ γάρ τινι, οἷον τῶι Γ,",
+        "en": "For if some A (say C) were B,",
+        "note": "“甲是乙”和“甲中的”承前句省略的成分。希腊文 Γ 用丙表示，英译用 C。"
+      },
+      {
+        "zh": "那么“没有任何乙是甲”就不为真，",
+        "gr": "οὐκ ἀληθὲς ἔσται τὸ μηδενὶ τῶι Β τὸ Α ὑπάρχειν·",
+        "en": "it would not be true that no B is A;"
+      },
+      {
+        "zh": "因为丙是乙中的一个。",
+        "gr": "τὸ γὰρ Γ τῶν Β τί ἐστιν.",
+        "en": "for C is a B."
+      }
+    ]
+  },
+  {
+    "ref": "25a17–19",
+    "title": "全称肯定的论证",
+    "units": [
+      {
+        "zh": "但如果所有乙都是甲，",
+        "gr": "εἰ δὲ παντὶ τὸ Α τῶι Β,",
+        "en": "But if every B is A",
+        "note": "这里先写 Α，后写 Β。τῷ Β 指明主项是乙。电子本把 τῷ 写作 τῶι。"
+      },
+      {
+        "zh": "那么也就有些甲是乙。",
+        "gr": "καὶ τὸ Β τινὶ τῶι Α ὑπάρξει·",
+        "en": "then some A is B."
+      },
+      {
+        "zh": "倘若没有任何甲是乙，那么也就没有任何乙是甲；",
+        "gr": "εἰ γὰρ μηδενί, οὐδὲ τὸ Α οὐδενὶ τῶι Β ὑπάρξει·",
+        "en": "For if no A were B, then no B could be A.",
+        "note": "条件句只写 εἰ γὰρ μηδενί，译文依上句补出“甲是乙”。"
+      },
+      {
+        "zh": "但先前已假定所有乙都是甲。",
+        "gr": "ἀλλ᾽ ὑπέκειτο παντὶ ὑπάρχειν.",
+        "en": "But we assumed that every B is A.",
+        "note": "原文末尾只说 παντὶ ὑπάρχειν，两个词项“乙”和“甲”都从本段开头承接。"
+      }
+    ]
+  },
+  {
+    "ref": "25a20–22",
+    "title": "特称肯定的论证",
+    "units": [
+      {
+        "zh": "如果前提是特称的，情形也是如此。",
+        "gr": "ὁμοίως δὲ καὶ εἰ κατὰ μέρος ἐστὶν ἡ πρότασις.",
+        "en": "Similarly too, if the premiss is particular.",
+        "note": "段首只写“特称”。下句的例子是特称肯定前提。"
+      },
+      {
+        "zh": "因为如果有些乙是甲，",
+        "gr": "εἰ γὰρ τὸ Α τινὶ τῶι Β,",
+        "en": "For if some B is A,"
+      },
+      {
+        "zh": "那么必然也有些甲是乙；",
+        "gr": "καὶ τὸ Β τινὶ τῶι Α ἀνάγκη ὑπάρχειν·",
+        "en": "then some of the As must be B."
+      },
+      {
+        "zh": "倘若没有任何甲是乙，那么也就没有任何乙是甲。",
+        "gr": "εἰ γὰρ μηδενί, οὐδὲ τὸ Α οὐδενὶ τῶι Β.",
+        "en": "For if none were, then no B would be A.",
+        "note": "“甲是乙”承上句。后半句没有重写动词，论证到此为止。"
+      }
+    ]
+  },
+  {
+    "ref": "25a22–26",
+    "title": "人与动物",
+    "units": [
+      {
+        "zh": "不过，如果有些乙不是甲，并不必然推出有些甲不是乙。",
+        "gr": "εἰ δέ γε τὸ Α τινὶ τῶι Β μὴ ὑπάρχει, οὐκ ἀνάγκη καὶ τὸ Β τινὶ τῶι Α μὴ ὑπάρχειν,",
+        "en": "But if some B is not A, there is no necessity that some of the As should not be B;",
+        "note": "译者补出“推出”，以“并不必然”译 οὐκ ἀνάγκη。"
+      },
+      {
+        "zh": "例如，设乙是动物、甲是人；",
+        "gr": "οἷον εἰ τὸ μὲν Β ἐστὶ ζῶιον, τὸ δὲ Α ἄνθρωπος·",
+        "en": "e.g. let B stand for animal and A for man.",
+        "note": "οἷον εἰ 引入例子，译者补“设”。25a24 的 Β 在 Ross 影印本第 5 页可见，照录。"
+      },
+      {
+        "zh": "因为并非所有动物都是人，",
+        "gr": "ἄνθρωπος μὲν γὰρ οὐ παντὶ ζώιωι,",
+        "en": "Not every animal is a man;",
+        "note": "οὐ παντί 与前面例子中的 τινί 措辞有别。译文分别用“并非所有”和“有些”。"
+      },
+      {
+        "zh": "而所有人都是动物。",
+        "gr": "ζῶιον δὲ παντὶ ἀνθρώπωι ὑπάρχει.",
+        "en": "but every man is an animal."
+      }
+    ]
+  }
+];
+const $ = id => document.getElementById(id);
+const panel = $('panel'), inside = $('inside');
+const sections = [...document.querySelectorAll('article section')];
+const hits = '[data-u]';
+let anchor, mode, point, returnUnit;
+function prepare(node) {
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-haspopup', 'dialog');
+  node.tabIndex = 0;
+}
+document.querySelectorAll(hits).forEach(prepare);
+const visibleUnits = () => [...document.querySelectorAll(hits)].filter(t => t.getClientRects().length);
+const paragraph = node => paragraphs[sections.indexOf(node.closest('section'))];
+function wholeText(p) {
+  const join = (key, gap=' ') => p.units.map(u => u[key]).join(gap);
+  return {zh:join('zh',''),gr:join('gr'),en:join('en')};
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const figure = $('figure');
+const options = [...figure.querySelectorAll('.choices button')];
+const conclusion = figure.querySelector('.result');
+const bridge = figure.querySelector('.weave');
+const sense = figure.querySelector('.sense');
+let form = 1, examples = false;
+// Both ribbons follow the same two terms. The gap at the crossing belongs to the upper ribbon.
+function arc(from, to, shift) {
+  return `M ${from+shift} 78 C ${from+shift*4} 126 ${to+shift*4} 116 ${to+shift} 164`;
+}
+$('crossing').setAttribute('d',arc(418,178,0));
+for (let i = -6; i <= 6; i++) {
+  for (const [id, x, y] of [['red',418,178],['blue',178,418]]) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d', arc(x, y, i*1.8));
+    line.setAttribute('pathLength', '1');
+    $(id).append(line);
+  }
+}
+function replay() {
+  figure.getAnimations({subtree:true}).forEach(a => a.cancel());
+  if (reduce.matches) return;
+  const ease = 'cubic-bezier(.3,0,.24,1)';
+  if (form === 3) {
+    bridge.animate([{opacity:0},{opacity:1}], {duration:480});
+  } else {
+    bridge.querySelectorAll('path').forEach((path,i) => {
+      path.animate([{strokeDashoffset:1},{strokeDashoffset:0}],
+        {delay:(i%13)*30, duration:1050, easing:ease, fill:'backwards'});
+    });
+  }
+  const delay = form === 3 ? 360 : 840;
+  sense.animate([{opacity:0},{opacity:1}], {delay:delay*.45, duration:360, fill:'backwards'});
+  conclusion.animate([{opacity:0},{opacity:1}], {delay, duration:450, fill:'backwards'});
+  if (form === 1) conclusion.firstElementChild.animate([{opacity:0,transform:'translateY(-13px)'},{opacity:1,transform:'none'}],
+    {delay:delay+110,duration:490,fill:'backwards',easing:ease});
+}
+function renderForm(animate = true) {
+  const [b, a] = !examples ? ['乙','甲'] : form === 3 ? ['动物','人'] : ['快乐','善'];
+  const negative = form === 3;
+  const quantifier = examples ? '没有任何' : '没有一个';
+  const from = [[quantifier,b,'是',a],['所有',b,'都是',a],['有些',b,'是',a],['有些',b,'不是',a]][form];
+  const to = form === 0 ? [quantifier,a,'是',b] : ['有些',a,negative ? '不是' : '是',b];
+  const relation = negative ? '推不出' : '可推出';
+  const description = `${from.join('')}，${relation}“${to.join('')}”。`;
+  figure.classList.toggle('invalid',negative);
+  figure.classList.toggle('limited',form === 1);
+  sense.querySelector('text').textContent = relation;
+  sense.querySelector('path').setAttribute('d',negative ? 'M0 -46V-20 M0 20V42m-8 0h16' : 'M0 -46V-20 M0 20V46m-6-7 6 7 6-7');
+  $('explanation').textContent = description;
+  if (animate) $('spoken').textContent = description;
+  for (const [group, parts] of [[figure.querySelector('.original'),from],[conclusion,to]]) {
+    group.querySelectorAll('text').forEach((word,i) => {word.textContent=parts[i]});
+  }
+  options.forEach((btn,i) => btn.setAttribute('aria-pressed', String(i === form)));
+  $('words').querySelector('span').textContent = examples ? '用甲乙' : '用原例';
+  $('replay').hidden = reduce.matches;
+  if (animate) replay();
+}
+options.forEach((button,i) => button.onclick = () => {form=i; renderForm()});
+$('words').onclick = () => {examples=!examples; renderForm()};
+$('replay').onclick = replay;
+reduce.addEventListener('change', () => {
+  figure.getAnimations({subtree:true}).forEach(a => a.cancel());
+  renderForm(false);
+});
+renderForm(!location.hash || location.hash === '#top');
+$('try').onclick = () => {
+  const testing = $('counter').classList.toggle('testing');
+  $('try').setAttribute('aria-pressed',String(testing));
+  $('try').querySelector('span').textContent = testing ? '还原词项' : '试换词项';
+  $('condition').textContent = testing ? '换位后 · 推不出' : '原例';
+  $('claim').textContent = testing ? '有些人不是动物' : '有些动物不是人';
+  $('verdict').textContent = testing ? '与原文这句矛盾' : '原文给出的事实';
+  if (!reduce.matches) $('claim').animate([{opacity:.22},{opacity:1}],{duration:410});
+};
+function reading(item) {
+  return `<p class="reading">${item.zh}</p>
+    <h3>希腊文</h3><p lang="grc">${item.gr}</p>
+    <h3>英译</h3><p lang="en">${item.en}</p>
+    ${item.note ? `<h3>译校说明</h3><p class="note">${item.note}</p>` : ''}`;
+}
+function unselect() {
+  if (!anchor) return;
+  anchor.classList.remove('selected');
+  anchor.removeAttribute('aria-expanded');
+}
+function closePanel(focus = false) {
+  if (!anchor) return;
+  unselect();
+  panel.hidden = true;
+  if (focus) anchor.focus({preventScroll: true});
+  anchor = point = returnUnit = mode = null;
+}
+function showOverflow() {
+  panel.classList.toggle('more', inside.scrollHeight - inside.scrollTop > inside.clientHeight + 2);
+}
+inside.addEventListener('scroll', showOverflow, {passive:true});
+function place() {
+  if (!anchor) return;
+  const box = anchor.getBoundingClientRect();
+  const head = document.querySelector('header').offsetHeight;
+  const floor = anchor.closest('header') ? 0 : head;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  if (box.bottom < floor || box.top > vh || !anchor.getClientRects().length) return closePanel();
+  const gap = 11;
+  const above = box.top - floor - gap * 2;
+  const below = vh - box.bottom - gap * 2;
+  const fits = Math.max(above, below);
+  const available = vh - floor - 2 * gap;
+  // Keep the selected line visible. On very short screens allow the panel to overlap it.
+  panel.classList.toggle('compact', mode === 'unit' && fits < 480);
+  panel.style.maxHeight = Math.max(110, fits >= 234 ? Math.min(fits, available) : available) + 'px';
+  showOverflow();
+  const h = panel.offsetHeight, w = panel.offsetWidth;
+  const top = below >= h || below >= above ? box.bottom + gap : box.top - h - gap;
+  const center = point == null ? box.left + box.width / 2 : point;
+  panel.style.top = Math.max(floor + gap, Math.min(vh - h - gap, top)) + 'px';
+  panel.style.left = Math.max(10, Math.min(vw - w - 10, center - w / 2)) + 'px';
+}
+function show(node, kind, x = null) {
+  unselect();
+  anchor = node;
+  mode = kind;
+  point = x;
+  anchor.classList.add('selected');
+  anchor.setAttribute('aria-expanded','true');
+  let title, content;
+  const p = paragraph(node);
+  $('bar').hidden = kind !== 'unit' && kind !== 'full';
+  panel.className = kind === 'full' || kind === 'guide' ? 'wide' : kind === 'menu' ? 'narrow' : '';
+  if (kind === 'unit' || kind === 'full') {
+    const full = kind === 'full';
+    const list = full ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+    const index = list.indexOf(node);
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === list.length - 1;
+    $('whole').textContent = full ? (returnUnit && paragraph(returnUnit) === p ? '回到所选' : '逐处对照') : '整段对照';
+    title = p.ref + (full ? '　整段对照' : '　语句对照');
+    content = reading(full ? wholeText(p) : p.units[node.dataset.u - 1]);
+  } else if (kind === 'menu') {
+    title = '第一卷第二节 · 段落';
+    content = '<div class="toc">'+paragraphs.map((part,i) => `<a href="#${sections[i].id}"><span>${part.ref}</span>${part.title}</a>`).join('')+'</div>';
+  } else if (kind === 'guide') {
+    title = '凡例与版本';
+    content = $('instructions').innerHTML;
+  }
+  $('panelTitle').textContent = title;
+  inside.innerHTML = content;
+  panel.hidden = false;
+  inside.scrollTop = 0;
+  place();
+  if (!panel.hidden) {
+    panel.focus({preventScroll:true});
+  }
+}
+function moveTo(node, kind) {
+  const r = node.getBoundingClientRect();
+  if (r.top < 79 || r.bottom > innerHeight-16) node.scrollIntoView({block:'center',behavior:'instant'});
+  show(node,kind);
+}
+function step(direction) {
+  const list = mode === 'full' ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+  const target = list[list.indexOf(anchor) + direction];
+  if (target) moveTo(target,mode);
+}
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('whole').onclick = () => {
+  const sec = anchor.closest('section');
+  if (mode === 'unit') {
+    returnUnit = anchor;
+    moveTo(sec.querySelector('.ref'),'full');
+  } else {
+    const back = returnUnit && sec.contains(returnUnit) ? returnUnit : sec.querySelector('[data-u]');
+    moveTo(back, 'unit');
+  }
+};
+$('dismiss').onclick = () => closePanel(true);
+document.addEventListener('click', ev => {
+  if (panel.contains(ev.target)) {
+    const link = ev.target.closest('.toc a');
+    if (link) {
+      closePanel();
+      const sec = $(link.hash.slice(1));
+      sec.querySelector('.ref').focus({preventScroll:true});
+      sec.scrollIntoView();
+    }
+    return;
+  }
+  const node = ev.target.closest(hits+',.ref,#menu,#guide,#about');
+  if (node === anchor || !node) return closePanel();
+  if (ev.detail && !getSelection().isCollapsed && getSelection().containsNode(node,true)) return;
+  returnUnit = null;
+  const kind = node.matches(hits) ? 'unit' : node.matches('.ref') ? 'full' : node.id === 'menu' ? 'menu' : 'guide';
+  show(node,kind, ev.detail ? ev.clientX : null);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const hit = ev.target.closest(hits);
+  if (hit && (ev.key === 'Enter' || ev.key === ' ')) {
+    ev.preventDefault(); hit.click(); return;
+  }
+  if (panel.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closePanel(true); return; }
+  if (['unit','full'].includes(mode) && ['ArrowLeft','ArrowRight'].includes(ev.key)) {
+    ev.preventDefault(); step(ev.key === 'ArrowLeft' ? -1 : 1);
+  }
+  if (['PageUp','PageDown','ArrowUp','ArrowDown'].includes(ev.key) && inside.scrollHeight > inside.clientHeight) {
+    ev.preventDefault();
+    const jump = ev.key.startsWith('Page') ? inside.clientHeight * .85 : 40;
+    inside.scrollBy(0, ev.key.endsWith('Down') ? jump : -jump);
+  }
+  if (ev.key === 'Tab') {
+    const controls = [...panel.querySelectorAll('button:enabled, a, #inside')].filter(n => n.getClientRects().length);
+    if ((ev.shiftKey && [panel,controls[0]].includes(ev.target)) || (!ev.shiftKey && controls.at(-1) === ev.target)) {
+      ev.preventDefault(); controls[ev.shiftKey ? controls.length-1 : 0].focus();
+    }
+  }
+});
+let scale = 0;
+function resizeText(delta) {
+  const first = sections.find(s => s.getBoundingClientRect().bottom > 70);
+  const before = first?.getBoundingClientRect().top;
+  scale = Math.min(6, Math.max(-2, scale+delta));
+  document.documentElement.style.setProperty('--offset',scale+'px');
+  $('smaller').disabled = scale <= -2;
+  $('larger').disabled = scale >= 6;
+  if (first && before < 80) window.scrollBy(0,first.getBoundingClientRect().top - before);
+  update();
+}
+$('smaller').onclick = () => resizeText(-2);
+$('larger').onclick = () => resizeText(2);
+function update() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  $('progress').style.transform = `scaleX(${Math.min(1,Math.max(0,scrollY/Math.max(1,distance)))})`;
+  if (anchor) place();
+}
+window.addEventListener('resize',update);
+window.addEventListener('scroll',update,{passive:true});
+document.fonts.ready.then(update);
+
+</script>
+<script src="../../书页/目录.js"></script>
+<script src="../../书页/图式.js"></script>
+<script src="../../书页/阅读.js"></script>
+</body>
+</html>

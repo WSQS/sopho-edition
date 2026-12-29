@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一卷第一节　前提、词项与三段论 · 前分析篇</title>
+<style>
+:root{--paper:#fafaf7;--ink:#182137;--soft:#586275;--blue:#244ac0;--oxide:#bc461f;--hair:#d0d6e0;--shade:#eff2f8;--lit:#dbe6ff;--paper-top:var(--paper);--text:Classics,Song,'Noto Serif CJK SC','Songti SC',serif;--ui:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;--offset:0px;--bar:60px;--size:calc(20px + var(--offset));--edge:clamp(18px,5vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:focus-visible,a:focus-visible{border-radius:3px}
+[hidden]{display:none!important}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.up{transform:rotate(-90deg)}.back{transform:rotate(180deg)}
+header{position:sticky;top:0;z-index:2;background:var(--paper-top);box-shadow:0 1px 0 var(--hair)}
+nav,.actions,.size,.home,.credits{display:flex;align-items:center}
+nav{max-width:1152px;padding:0 var(--edge);height:var(--bar);margin:auto;justify-content:space-between;font-size:14px}
+.home{font:600 17px var(--text);letter-spacing:.09em;white-space:nowrap}
+.home svg{width:29px;height:29px;color:var(--blue);margin-right:10px}
+.home span{font:13px var(--ui);color:var(--soft);letter-spacing:.05em;padding-left:18px;margin-left:16px;border-left:1px solid var(--hair)}
+.actions{gap:24px}.actions button{min-height:42px}
+.size{gap:1px;position:relative;padding-left:14px}
+.size:before{content:"";height:18px;border-left:1px solid var(--hair);position:absolute;left:0}
+.size button{width:39px;font:16px var(--text);gap:1px}
+.size sup{font:13px var(--ui);margin-top:-9px}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--blue);height:2px;width:100%;transform:scaleX(0);transform-origin:left}
+main{margin:auto;width:min(996px,100% - 2 * var(--edge))}
+.front{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;padding:29px 0 16px;border-bottom:1px solid var(--ink)}
+.titles{margin:0 0 24px 15%;font-family:var(--text);position:relative}
+.author{display:flex;align-items:center;gap:14px;letter-spacing:.2em;font-size:16px;color:var(--ink)}
+.author:before{content:'';width:40px;height:7px;background:radial-gradient(circle at 50% 50%,var(--oxide) 3px,transparent 3.5px),linear-gradient(var(--blue),var(--blue)) center/100% 1px no-repeat}
+h1{font:600 clamp(46px,6.45vw,72px)/1.3 var(--text);margin:12px 0 3px -.04em;letter-spacing:.075em}
+.greek-title{font:italic 25px/1.55 Classics,serif;letter-spacing:.035em;color:var(--blue)}
+.folio{display:flex;align-items:center;font:14px/1.5 var(--ui);letter-spacing:.13em;margin-top:29px}
+.folio span{margin-left:13px}.folio i{font:14px/1.1 var(--text);border-left:1px solid var(--hair);padding-left:16px;margin-left:14px;color:var(--soft);letter-spacing:.04em}
+figure{margin:0}
+#figure{width:96%;justify-self:center;max-width:500px}
+#figure>svg{display:block;width:100%;overflow:visible;user-select:none;text-anchor:middle}
+.construction{stroke:#aab6ce;stroke-width:.75}.register{stroke:#63799e;stroke-width:1.2}
+.character{font:50px Classics,serif;fill:var(--blue);stroke:var(--paper);stroke-width:12;paint-order:stroke}
+.middle{fill:var(--oxide)}.joint{color:var(--oxide)}
+.phrase{fill:var(--ink);font:17px var(--text);letter-spacing:.06em;stroke:var(--paper);stroke-width:8;paint-order:stroke}
+.fan{fill:none;stroke:var(--blue);stroke-width:1.25}
+figcaption{display:flex;align-items:center;font:12px/1.6 var(--ui);letter-spacing:.045em;color:var(--soft);gap:12px}
+#figure figcaption{margin:1px 9% 0;justify-content:center}
+#figure figcaption span+span{padding-left:12px;border-left:1px solid var(--hair)}
+figcaption button{color:var(--blue);min-height:36px;gap:5px}
+figcaption button .icon{width:16px;height:16px}
+#replay{margin-left:auto}
+.legend{display:flex;align-items:center;justify-content:center;color:var(--soft);font:13px/1.5 var(--ui);letter-spacing:.04em;gap:9px;margin:19px 0 33px}
+.legend .icon{color:var(--blue);width:17px;height:17px}.legend span:before{content:'·';margin-right:9px}
+article{margin:auto;width:min(36.3em,100% - 256px);font:var(--size)/1.98 var(--text);letter-spacing:.025em}
+section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-bottom:1.9em}
+.ref{position:absolute;right:calc(100% + 30px);top:0;white-space:nowrap;font:14px/1 var(--text);height:calc(1.98 * var(--size));color:var(--blue);letter-spacing:.018em;scroll-margin-top:calc(var(--bar) + 24px)}
+.ref:after{content:'';position:absolute;width:16px;height:5px;left:calc(100% + 7px);top:calc(50% - 2px);background:radial-gradient(circle at 13px 50%,var(--blue) 2px,transparent 2.5px),linear-gradient(var(--blue),var(--blue)) left center/13px 1px no-repeat}
+.ref:before{content:attr(data-heading);font:12px/1.6 var(--ui);position:absolute;right:0;top:calc(100% - 3px);color:var(--soft);letter-spacing:.03em}
+.copy p{margin:0;text-align:justify;text-justify:inter-ideograph;line-break:strict;overflow-wrap:break-word}
+.copy p+p,.expansion{margin-top:.46em}
+.word,.copy em{white-space:nowrap}
+.copy strong{font-weight:600}
+.copy p{text-wrap:pretty}
+.copy p:has(.word){text-align:left}
+.term{color:var(--blue);white-space:nowrap;font-size:.84em;letter-spacing:normal}
+.copy em{font-style:normal;text-decoration:underline dotted var(--oxide) 1.4px;text-underline-offset:.24em}
+.sup{font:12px/1.6 var(--ui);letter-spacing:.02em;color:var(--oxide);vertical-align:super;margin-left:.16em;margin-right:.3em;position:relative}
+.sup::before{content:'〔'}.sup::after{content:'〕'}.sup{gap:0}
+[data-u],[data-form]{cursor:pointer;border-radius:2px;transition:background-color .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;scroll-margin-block:calc(var(--bar) + 15px)}
+@media(hover:hover){button:not(:disabled):hover,a:hover{color:var(--blue)}[data-u]:hover,[data-form]:hover,.ref:hover,.sup:hover{background-color:#e7ecf8}#inside a:hover{background:#eff3fb}}
+[data-u].selected,[data-form].selected,button.selected{background-color:var(--lit)}
+::selection{background:#cfdffd;color:var(--ink)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:1.12em 0 .26em;font:15px var(--ui);letter-spacing:.06em}
+#viewLabel{display:flex;gap:12px;align-items:center;font-weight:500}
+.switch small{font-weight:400;color:var(--blue);font-size:12px;letter-spacing:.05em;border-left:1px solid var(--hair);padding-left:10px}
+#toggle{font:13px var(--ui);min-height:38px;color:var(--blue)}
+#grid,#flow{border-top:1px solid #8797b3;border-bottom:1px solid #8797b3}
+#flow{padding:.85em 0}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:.91em;letter-spacing:.01em;line-height:1.72}
+tr{border-bottom:1px solid var(--hair)}
+th,td{padding:.65em .9em;vertical-align:middle;font-weight:normal}
+thead{background:var(--shade);color:var(--blue);font:14px var(--ui);letter-spacing:.12em}
+thead th:first-child{width:32%}
+tbody th{color:var(--ink)}table .term{font-size:.8em}
+.examples{font-size:.87em;padding:.7em .9em;background:transparent;line-height:1.9}
+.examples>span:not([data-u]){font:13px var(--ui);margin-right:1em;color:var(--blue);white-space:nowrap}
+.credits{border-top:1px solid var(--hair);padding:22px 0 38px;gap:22px;font:13px/1.8 var(--ui);color:var(--soft);flex-wrap:wrap}
+.credits>div{margin-right:auto}.credits span{color:var(--blue)}.credits a,.credits button{padding:5px 0}
+#panel{position:fixed;z-index:4;width:min(430px,100vw - 24px);display:flex;flex-direction:column;max-height:calc(100dvh - 18px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden;font:14px/1.65 var(--ui);outline:none}
+#panel.wide{width:min(535px,100vw - 24px)}
+#panel.narrow{width:min(340px,100vw - 24px)}
+.cap,#bar{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:43px;color:var(--blue)}
+.cap{border-bottom:1px solid var(--hair);padding-left:20px}
+.cap h2{font:500 14px/1.5 var(--ui);letter-spacing:.06em;margin:0}
+.cap button{width:44px;height:42px;color:var(--soft)}
+#inside{padding:17px 20px 19px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98a8c8 transparent;overflow-wrap:anywhere}
+#inside:focus-visible{outline-offset:-3px}
+#inside h3{margin:13px 0 3px;font:13px/1.55 var(--ui);color:var(--blue);letter-spacing:.11em}
+#inside h3:first-child{margin-top:0}
+#inside p{margin:0}
+#inside .reading{font:calc(var(--size) * .92)/1.65 var(--text)}
+#inside [lang=grc]{font:calc(var(--size) * .91)/1.6 var(--text)}
+#inside p[lang=en]{font:calc(var(--size) * .8)/1.54 var(--text);color:#343f55}
+#inside .manual p,#inside .note{font:calc(14px + var(--offset) * .4)/1.8 var(--ui);color:#485266}
+#inside .manual p+p{margin-top:.48em}
+#inside mark{background:#e4ecff;color:#173790;box-shadow:inset 0 -1px #89a2ea}
+#bar{border-top:1px solid var(--hair);padding:0 13px;font-size:13px}
+#bar button{gap:4px;min-height:43px}#bar .icon{width:16px}
+#inside .toc{margin:-10px -8px}
+.toc a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.toc a:last-child{border:none}.toc span{font:13px var(--text);color:var(--blue);width:86px;flex:none}
+/* The two terms keep their colour across word orders. */
+.subject,.predicate{display:inline-block;font-weight:600;line-height:1.32}
+.subject{color:var(--blue)}.predicate{color:var(--oxide)}
+#inside .order{position:relative;display:grid;grid-template-columns:max-content 1fr;align-items:baseline;column-gap:12px;row-gap:21px;padding:0 0 13px;margin:0 0 12px;border-bottom:1px solid var(--hair)}
+.order svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-width:1.3}
+.order .reading:has(.tail){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.order .tail{color:var(--soft);font-size:.8em;line-height:1.65;text-wrap:pretty}
+#inside .order h3{font:12px/1.4 var(--ui);margin:0;letter-spacing:.04em}
+#panel.compact .order{grid-column:1/-1;margin:0;padding-bottom:10px;row-gap:18px;column-gap:10px}
+#panel.compact .order h3{letter-spacing:.02em}
+#panel.compact .order .reading{font-size:calc(var(--size) * .88)}
+#panel:not(.compact) .order+h3{margin-top:0}
+#terms{margin:1em 0 .1em;border-block:1px solid var(--hair);padding:.15em .85em .85em;background:var(--shade)}
+#terms figcaption{justify-content:space-between;color:var(--soft)}
+#terms button{font-size:13px}
+#example,.roles{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;align-items:center;width:min(96%,var(--size) * 23);margin:auto}
+#example{font:600 1.35em/1.6 var(--text);position:relative;isolation:isolate}
+#example:before{content:'';position:absolute;width:66.66%;height:1px;background:var(--hair);left:16.66%;z-index:-1}
+#example span{justify-self:center;background:var(--shade);padding:0 .38em}
+#linkWord{font-size:.82em;font-weight:400;white-space:nowrap}
+.roles{font:13px var(--ui);color:var(--soft);margin-top:.35em;letter-spacing:.04em}
+.roles span+span{grid-column:3}
+#p07 .expansion{position:relative;border-left:0;padding:0}
+.expansion p{position:relative;margin-left:1.5em}
+.expansion p+p{margin-left:3em}
+.expansion p:before{position:absolute;content:'';border:solid var(--blue);border-width:0 0 1px 1px;height:1.28em;width:.7em;top:-.29em;left:-1.1em}
+#p08 p{padding-left:1.15em;position:relative}
+#p08 p:before{content:'';width:.39em;height:.39em;position:absolute;left:.1em;top:.76em;box-sizing:border-box;background:var(--blue);border:1px solid var(--blue);border-radius:50%}
+#p08 p+p:before{background:transparent}
+#p08 p+p{margin-top:.72em}
+#p09{padding-top:1em;border-top:1px solid var(--hair)}#p09 .ref{top:var(--size)}
+#grid strong{font-weight:600}
+#grid tbody tr:has(.selected){background:var(--shade)}
+#grid tbody .term{display:block;font-size:.84em}
+@media(min-width:681px) and (max-width:960px){#figure figcaption{font-size:11px;letter-spacing:0}#figure figcaption button{gap:3px}.phrase{font-size:19px;letter-spacing:.01em}}
+td+td,thead th+th{border-left:1px solid var(--hair)}tbody th{border-right:1px solid var(--hair)}
+#grid thead{color:var(--blue);background:var(--shade)}
+#grid .examples{background:none}
+.end{display:flex;margin:64px auto 50px;align-items:center;justify-content:center;gap:0;color:var(--blue)}
+.end b{width:7px;height:7px;border-radius:50%;background:var(--oxide);box-shadow:-44px 0 var(--blue),44px 0 var(--blue)}
+.end:before,.end:after{content:'';width:41px;height:1px;background:var(--blue)}
+@media(max-width:1050px){
+ article{width:min(35em,100% - 155px);margin-right:3%}
+ .ref{font-size:13px}.ref:before{letter-spacing:0}
+ .titles{margin-left:8%}.greek-title{font-size:22px}
+}
+@media(max-width:840px){
+ :root{--size:calc(19px + var(--offset))}
+ article{width:min(33em,100%);margin:auto}
+ .ref{position:static;height:34px;font-size:14px;gap:12px}.ref:before{position:static;order:1}.ref:after{position:static;order:0}
+ .titles{margin-left:4%}.front{padding:20px 0 11px}.greek-title{font-size:20px}
+ .legend{margin:17px 0 20px}.home span{display:none}section{margin-bottom:1.15em}
+ .actions{gap:18px}.folio{font-size:13px;letter-spacing:.06em;gap:8px;margin-top:18px}.folio i{font-size:13px;padding-left:9px}.folio span,.folio i{margin:0}
+ #figure figcaption{margin:0 4%;gap:8px}#figure figcaption span+span{padding-left:8px}
+}
+@media(max-width:680px){
+ :root{--size:calc(18px + var(--offset));--bar:53px}
+ nav{font-size:13px}.home{font-size:15px;letter-spacing:.03em}.home svg{width:24px;height:24px;margin-right:7px}
+ .actions{gap:13px}.actions button{gap:4px}.actions .icon{width:15px;height:15px}
+ .size{padding-left:7px}.size button{width:32px;font-size:14px;gap:1px}.size sup{font-size:12px}
+ .front{display:block;padding:24px 0 7px}
+ .titles{margin:0 auto 16px;display:grid;grid-template-columns:1fr max-content;align-items:center;max-width:462px}
+ .author{font-size:13px;gap:9px;letter-spacing:.13em;grid-column:1/-1}.author:before{width:27px}
+ h1{font-size:clamp(37px,10.4vw,49px);letter-spacing:.06em;margin:6px 0 0}
+ .greek-title{font-size:clamp(16px,4.4vw,20px);letter-spacing:.02em;grid-row:3}
+ .folio{align-self:end;grid-row:2/4;grid-column:2;display:grid;grid-template-columns:max-content max-content;gap:5px 10px;margin:0 0 5px;font-size:13px}
+ .folio i{grid-column:1/3;border:none;padding:0;font-size:12px;letter-spacing:.03em}
+ #figure{width:100%;max-width:410px;margin:0 auto}#figure figcaption{margin:3px 3% 0}
+ .phrase{font-size:19px;letter-spacing:.01em}
+ .fan path:nth-child(even){display:none}.fan{stroke-width:1.65}
+ .legend{font-size:12px;letter-spacing:0;gap:6px;margin:14px 0}.legend span:before{margin-right:6px}
+ .legend .icon{width:15px;height:15px}article{letter-spacing:.012em;line-height:1.92}
+ .sup{min-height:22px}
+ .switch{font-size:14px;letter-spacing:.02em}#toggle{font-size:12px;gap:4px}#toggle .icon{width:16px}
+ #viewLabel{gap:8px}.switch small{padding-left:8px}
+ table{font-size:min(.94em,4.14vw);line-height:1.82}
+ th,td{padding:.72em .28em}thead{font-size:13px}thead th:first-child{width:27%}thead th:nth-child(2){width:31%}
+ #grid tbody .term{font-size:.78em;letter-spacing:-.035em}.examples{padding:.67em .42em;font-size:.9em}
+ .examples>span:not([data-u]){font-size:12px;margin-right:.55em}
+ .end{margin:42px auto}.credits{gap:10px 24px}.credits>div{width:100%}
+ #inside{padding:13px 16px 16px}.cap{padding-left:16px}
+ #terms{padding:.12em .45em .8em}#example,.roles{width:100%}
+}
+@media(max-width:480px){.actions button>.icon{display:none}}
+@media(max-width:370px){
+ :root{--edge:14px}.home svg{width:20px}.actions{gap:9px}.size{padding-left:4px}.size button{width:29px}
+ .folio{font-size:12px;gap:5px 9px}.folio i{font-size:11px}
+ .legend{font-size:11px}.switch{font-size:13px}.switch small{font-size:11px}
+ #viewLabel{gap:5px}.switch small{padding-left:5px}#toggle{gap:1px}
+ #figure figcaption{font-size:11px;letter-spacing:0;gap:5px;margin-inline:1%}#figure figcaption span+span{padding-left:6px}.phrase{font-size:20px}
+ .term{letter-spacing:-.025em}
+ .roles{font-size:12px}#example{font-size:1.22em}
+}
+@media(prefers-reduced-motion:reduce){[data-u],[data-form]{transition:none}}
+#panel.compact #inside{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 10px;align-items:baseline;padding-block:13px}
+#panel.compact #inside>p:first-child{grid-column:1/-1}
+#panel.compact #inside h3{font-size:12px;letter-spacing:.02em;margin:0}
+#panel.compact #inside .note{line-height:1.6}
+#panel.more #bar{box-shadow:0 -5px 9px #16265912;z-index:1}
+@media(max-height:430px){#bar,.cap{min-height:35px}#bar button,.cap button{min-height:35px;height:35px}}
+@media print{
+ header,.legend,.switch button,#panel,footer,.sup,#figure,#terms button{display:none!important}
+ main,article{width:auto;margin:0}.front{padding:0;display:block}.titles{margin:0 0 1em}.author,.greek-title,.folio{font-size:10pt}h1{font-size:20pt;margin:2pt 0}.folio{margin-top:4pt}
+ article{font:11pt/1.75 var(--text)}section{break-inside:avoid;margin:1em 0}.ref{position:static;height:auto}.ref::after{display:none}
+}
+
+</style><link rel="stylesheet" href="../../书页/字体.css">
+<link rel="stylesheet" href="../../书页/版式.css">
+</head>
+<body class="sectionPage annotated" data-key="I.1" data-root="../../" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.5v14c4-1 7-1 10 1 3-2 6-2 10-1v-14C19 4 15 4 12 6v13.5"/></symbol>
+ <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+ <symbol id="ico-click" viewBox="0 0 24 24"><path d="M9 9l12 4-5 2 4 5-1 1-5-4-2 5ZM4 4l2 2M10 2v3M2 10h3M14 6l2-2M4 16l2-2"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M6 12h13m-6-6 6 6-6 6"/></symbol>
+ <symbol id="ico-switch" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+</svg>
+<a class="jumpText" href="#reading">跳到正文</a>
+<header class="barTop"><div class="tools">
+<button id="drawerOpen" aria-controls="contents" aria-expanded="false" aria-label="全书目录" title="全书目录"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>目录</span></button><div class="crumbs"><a href="../../index.html"><svg viewBox="0 0 32 32" class="seal" fill="none" aria-hidden="true"><path d="M3 10Q9 0 16 10M16 17Q23 7 29 17M3 22Q16 32 29 22" stroke="currentColor" stroke-width="1.75"/><g fill="currentColor"><circle cx="3" cy="10" r="2.5"/><circle cx="29" cy="17" r="2.5"/></g><path d="M16 10v7" stroke="var(--oxide)" stroke-width="1.4"/><g fill="var(--oxide)"><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="17" r="2.6"/></g></svg>前分析篇</a><a href="../index.html">第一卷</a><button id="menu" aria-haspopup="dialog" title="本节段落">第一节 ﹀</button></div>
+<div class="spring"></div><button id="guide" aria-haspopup="dialog">凡例</button><div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
+<div class="turns"><span class="earlier absent" aria-hidden="true"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span><a class="later" href="../../第一卷/第二节/index.html" title="下一节　I.2　前提的换位" aria-label="下一节　I.2　前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></div><div id="progress"></div></header>
+<main class="leaf"><div id="position">
+<div id="trace"></div><div class="placeTitle"><a href="../../index.html#map-I.1" title="回到全书图式">定义与前提换位</a>
+<button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
+<div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
+<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第一节</div><h1>前提、词项与三段论</h1>
+<div class="measure">24a10 – 24b30<span>希腊文 396 词　·　英译 571 词</span></div></div><figure id="figure">
+   <svg viewBox="0 0 520 292" role="img" aria-labelledby="figureTitle figureText" xmlns="http://www.w3.org/2000/svg">
+    <title id="figureTitle">第一格中的全称肯定式</title>
+    <desc id="figureText">所有乙都是甲。所有丙都是乙。所以，所有丙都是甲。Α 代表甲，Β 代表乙，Γ 代表丙。中项 Β 在两条前提中上下对齐，不在结论中出现。</desc>
+    <defs>
+     <path id="cross" d="M-5 0H5M0 -5V5"/>
+     <pattern id="draft" width="26" height="26" patternUnits="userSpaceOnUse" y="4"><circle cx="0.9" cy="0.9" r=".85" fill="#27457f" opacity=".2"/></pattern>
+    </defs>
+    <g aria-hidden="true">
+     <rect x="3" y="3" width="514" height="286" fill="url(#draft)"/>
+     <g class="construction" fill="none">
+      <path stroke-dasharray="3 4" d="M52 8V275M468 8V275M260 10V286M8 82H512M8 160H512M8 212H512"/>
+      <path d="M13 186H507"/>
+      <g class="register"><use href="#cross" x="52" y="160"/><use href="#cross" x="468" y="82"/><use href="#cross" x="260" y="212"/><use href="#cross" x="52" y="30"/><use href="#cross" x="468" y="30"/><use href="#cross" x="52" y="264"/><use href="#cross" x="468" y="264"/></g>
+     </g>
+     <g class="relation first">
+      <g class="fan" data-fan="upper"></g>
+      <text class="character" x="52" y="100">Α</text>
+      <text class="character middle" x="260" y="100">Β</text>
+      <text class="phrase" x="156" y="89">所有乙都是甲</text>
+     </g>
+     <g class="relation second">
+      <g class="fan" data-fan="upper" transform="translate(208 78)"></g>
+      <text class="character middle" x="260" y="178">Β</text>
+      <text class="character" x="468" y="178">Γ</text>
+      <text class="phrase" x="364" y="167">所有丙都是乙</text>
+     </g>
+     <g class="joint" stroke="currentColor"><path d="M260 106V136"/><circle cx="260" cy="121" r="3.3" fill="currentColor"/></g>
+     <g class="relation conclusion">
+      <g class="fan" data-fan="lower"></g>
+      <text class="character" x="52" y="230">Α</text><text class="character" x="468" y="230">Γ</text>
+      <text class="phrase" x="260" y="219">所有丙都是甲</text>
+     </g>
+    </g>
+   </svg>
+   <figcaption><span>编辑图示</span><span>第四节 · 第一格全称肯定式</span>
+    <button id="replay" aria-label="重播节首图示"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg><span>重播</span></button>
+   </figcaption>
+  </figure></div>
+<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">中文精读</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
+<div id="translation"><div class="legend"><svg class="icon"><use href="#ico-click"/></svg>点正文看希腊文与英译<span>点页行号看整段</span></div>
+ <article aria-label="第一节中文试译">
+  <section id="p01" aria-label="第1段　考察的对象">
+   <button class="ref" data-heading="考察的对象" aria-label="24a10–15 整段对照" aria-haspopup="dialog">24a10–15</button>
+   <div class="copy">
+    <p><span data-u="1">首先要说明这项考察探讨什么，又归属于什么：</span><span data-u="2">它探讨证明，归属于证明科学。</span><span data-u="3">其次要界定什么是前提、什么是词项、什么是三段论，</span><span data-u="4">以及怎样的三段论是完全的，怎样的是不完全的。</span><span data-u="5">在这之后，还要说明什么是一物整个包含或不整个包含在另一物之中，</span><span data-u="6">以及我们所说的“谓述于全体”或“谓述于无一”是什么意思。</span></p>
+   </div>
+  </section>
+  <section id="p02" aria-label="第2段　前提的定义与分类">
+   <button class="ref" data-heading="前提的定义与分类" aria-label="24a16–22 整段对照" aria-haspopup="dialog">24a16–22</button>
+   <div class="copy">
+    <p><span data-u="1"><span class="word"><strong>前提</strong><span class="term">（<span lang="grc">πρότασις</span>）</span></span>是一种<span class="word"><strong>语句</strong><span class="term">（<span lang="grc">λόγος</span>）</span></span>。它可以表示肯定，<em>如“甲是乙”</em>，也可以表示否定，<em>如“甲不是乙”</em>。</span><button class="sup" data-note="added" aria-haspopup="dialog">译者补例</button></p>
+    <p><span data-u="2">这样的语句或是全称的，或是特称的，或是不定的。</span></p>
+    <div class="switch"><span id="viewLabel">前提的分类<small>编辑整理</small></span><button id="toggle" aria-controls="grid flow"><svg class="icon"><use href="#ico-switch"/></svg><span>读连续译文</span></button></div>
+    <div id="grid">
+     <table aria-label="编辑整理的前提分类表"><thead><tr><th scope="col">类别</th><th scope="col">肯定</th><th scope="col">否定</th></tr></thead>
+      <tbody><tr><th scope="row"><span data-u="3"><span class="word"><strong>全称</strong><span class="term">（<span lang="grc">καθόλου</span>）</span></span></span></th><td><span data-form="1">所有甲都是乙</span></td><td><span data-form="2">没有一个甲是乙</span></td></tr>
+       <tr><th scope="row"><span data-u="4"><span class="word"><strong>特称</strong><span class="term">（<span lang="grc">ἐν μέρει</span>）</span></span></span></th><td><span data-form="3">有些甲是乙</span></td><td><span data-form="4">有些甲不是乙</span><br><span data-form="5">并非所有甲都是乙</span></td></tr>
+       <tr><th scope="row"><span data-u="5"><span class="word"><strong>不定</strong><span class="term">（<span lang="grc">ἀδιόριστος</span>）</span></span></span></th><td><span data-form="6">甲是乙</span></td><td><span data-form="7">甲不是乙</span></td></tr></tbody>
+     </table>
+     <div class="examples"><span>不定前提</span><span data-u="6">不指明是全称还是特称。</span><br><span>原文举例</span><span data-u="7">“相反者属于同一门科学”，</span><span data-u="8">或“快乐不是善”。</span></div>
+    </div>
+    <div id="flow" hidden><p><span data-u="3">所谓<span class="word"><strong>全称</strong><span class="term">（<span lang="grc">καθόλου</span>）</span></span>，是指</span><span data-form="1">所有甲都是乙</span>，或<span data-form="2">没有一个甲是乙</span>。</p><p><span data-u="4">所谓<span class="word"><strong>特称</strong><span class="term">（<span lang="grc">ἐν μέρει</span>）</span></span>，是指</span><span data-form="3">有些甲是乙</span>，或<span data-form="4">有些甲不是乙</span>，或<span data-form="5">并非所有甲都是乙</span>。</p><p><span data-u="5">所谓<span class="word"><strong>不定</strong><span class="term">（<span lang="grc">ἀδιόριστος</span>）</span></span>，是指</span><span data-form="6">甲是乙</span>，或<span data-form="7">甲不是乙</span>，<span data-u="6">而不指明是全称还是特称，</span><span data-u="7">例如“相反者属于同一门科学”，</span><span data-u="8">或“快乐不是善”。</span></p></div>
+   </div>
+  </section>
+  <section id="p03" aria-label="第3段　证明与辩证">
+   <button class="ref" data-heading="证明与辩证" aria-label="24a22–28 整段对照" aria-haspopup="dialog">24a22–28</button>
+   <div class="copy">
+    <p><span data-u="1"><strong>证明前提</strong>与<strong>辩证前提</strong>的区别在于：</span><span data-u="2">证明前提是选取相互矛盾的两个说法中的一方</span><span data-u="3">（因为证明者不提问，而是自行将这一方作为前提），</span><span data-u="4">辩证前提则是把相互矛盾的两个说法作为问题提出。</span></p>
+    <p><span data-u="5">但这对于两者各自构成三段论并无任何差别。</span><span data-u="6">因为无论是证明者还是提问者，都是先以一物属于或不属于另一物为前提，再进行三段论推理的。</span></p>
+   </div>
+  </section>
+  <section id="p04" aria-label="第4段　三种前提">
+   <button class="ref" data-heading="三种前提" aria-label="24a28–24b12 整段对照" aria-haspopup="dialog">24a28–24b12</button>
+   <div class="copy">
+    <p><span data-u="1">因此，不加限定的<strong>三段论前提</strong>，就是按照上述方式就一物肯定或否定另一物。</span></p>
+    <p><span data-u="2">如果它为真，并且是通过最初的假定获得的，便是<strong>证明前提</strong>。</span></p>
+    <p><span data-u="3">至于<strong>辩证前提</strong>，在询问时是把相互矛盾的两个说法作为问题提出，</span><span data-u="4">在进行三段论推理时，则是采纳看似如此且广受认可的意见，</span><span data-u="5">正如在《论题篇》中所说过的那样。</span></p>
+   </div>
+  </section>
+  <section id="p05" aria-label="第5段　界定的限度">
+   <button class="ref" data-heading="界定的限度" aria-label="24b12–15 整段对照" aria-haspopup="dialog">24b12–15</button>
+   <div class="copy">
+    <p><span data-u="1">那么，什么是前提，以及三段论前提、证明前提和辩证前提有何区别，</span><span data-u="2">下文会精确说明；</span><span data-u="3">但就眼下的需要而言，我们暂且界定到此便算充分。</span></p>
+   </div>
+  </section>
+  <section id="p06" aria-label="第6段　词项">
+   <button class="ref" data-heading="词项" aria-label="24b16–18 整段对照" aria-haspopup="dialog">24b16–18</button>
+   <div class="copy">
+    <p><span data-u="1">我把前提分解出的成分称为<span class="word"><strong>词项</strong><span class="term">（<span lang="grc">ὅρος</span>）</span></span>，</span><span data-u="2">例如谓项和它所谓述的对象，</span><span data-u="3">而<span class="word">“是”</span>或<span class="word">“不是”</span>则是附加在二者之上的。</span><button class="sup" data-note="ross6" aria-haspopup="dialog">校记</button></p>
+    <figure id="terms" aria-label="编辑示例，肯定与否定中的词项">
+     <figcaption><span>编辑示例</span><button id="negate" aria-controls="example"><svg class="icon"><use href="#ico-switch"/></svg><span>改作否定</span></button></figcaption>
+     <div id="example" aria-live="polite" aria-atomic="true"><span class="subject">甲</span><span id="linkWord">是</span><span class="predicate">乙</span></div>
+     <div class="roles"><span>谓述的对象</span><span>谓项</span></div>
+    </figure>
+   </div>
+  </section>
+  <section id="p07" aria-label="第7段　三段论">
+   <button class="ref" data-heading="三段论" aria-label="24b18–22 整段对照" aria-haspopup="dialog">24b18–22</button>
+   <div class="copy">
+    <p><span data-u="1"><span class="word"><strong>三段论</strong><span class="term">（<span lang="grc">συλλογισμός</span>）</span></span>是这样一段<span class="word"><strong>话语</strong><span class="term">（<span lang="grc">λόγος</span>）</span></span>：</span><span data-u="2">在其中设定了若干<em>陈述</em>，</span><span data-u="3">由于这些设定成立，</span><span data-u="4">便必然得出另一个不同于原设定的<em>陈述</em>。</span><button class="sup" data-note="added7" aria-haspopup="dialog">译者补词</button></p>
+    <div class="expansion"><p><span data-u="5">我所说的“由于这些设定成立”，是指由这些设定得出。</span></p><p><span data-u="6">所谓“由这些设定得出”，</span><span data-u="7">是指无需从外部再添任何词项，这种必然性便已成立。</span></p></div>
+   </div>
+  </section>
+  <section id="p08" aria-label="第8段　完全与不完全">
+   <button class="ref" data-heading="完全与不完全" aria-label="24b22–26 整段对照" aria-haspopup="dialog">24b22–26</button>
+   <div class="copy">
+    <p><span data-u="1">那么，我把这样的三段论称为<span class="word"><strong>完全的</strong><span class="term">（<span lang="grc">τέλειος</span>）</span></span>三段论：</span><span data-u="2">在已采纳的内容之外，无需任何补充，就能显明这种必然性。</span></p>
+    <p><span data-u="3">至于还需要一项或多项补充的，我称为<span class="word"><strong>不完全的</strong><span class="term">（<span lang="grc">ἀτελής</span>）</span></span>三段论；</span><span data-u="4">这些补充固然因所设定的词项而必然成立，</span><span data-u="5">却并未作为前提采纳。</span></p>
+   </div>
+  </section>
+  <section id="p09" aria-label="第9段　谓述于全体与无一">
+   <button class="ref" data-heading="谓述于全体与无一" aria-label="24b26–30 整段对照" aria-haspopup="dialog">24b26–30</button>
+   <div class="copy">
+    <p><span data-u="1">一物整个包含在另一物之中，与后者谓述于前者的全体，是同一回事。</span></p>
+    <p><span data-u="2">我们所说的“<strong>谓述于全体</strong>”，</span><span data-u="3">是指在前者之中找不出任何一个不被后者谓述的。</span><button class="sup" data-note="ross9" aria-haspopup="dialog">校记</button><span data-u="4">“<strong>谓述于无一</strong>”同理。</span></p>
+   </div>
+  </section>
+ </article>
+ </div><div id="sourceText"><div class="greekText" lang="grc"><div class="sourceName">W. D. Ross <span lang="zh-Hans">校本</span></div><span id="L24a10" class="verse"><a href="#L24a10" lang="en">24a10</a><span>Πρῶτον εἰπεῖν περὶ τί καὶ τίνος ἐστὶν ἡ σκέψις, ὅτι περὶ </span></span><span id="L24a11" class="verse"><a href="#L24a11" lang="en">24a11</a><span>ἀπόδειξιν καὶ ἐπιστήμης ἀποδεικτικῆς· εἶτα διορίσαι τί </span></span><span id="L24a12" class="verse"><a href="#L24a12" lang="en">24a12</a><span>ἐστι πρότασις καὶ τί ὅρος καὶ τί συλλογισμός, καὶ ποῖος </span></span><span id="L24a13" class="verse"><a href="#L24a13" lang="en">24a13</a><span>τέλειος καὶ ποῖος ἀτελής, μετὰ δὲ ταῦτα τί τὸ ἐν ὅλωι εἶ<span class="breakHyphen">-</span></span></span><span id="L24a14" class="verse"><a href="#L24a14" lang="en">24a14</a><span>ναι ἢ μὴ εἶναι τόδε τῶιδε, καὶ τί λέγομεν τὸ κατὰ παντὸς </span></span><span id="L24a15" class="verse"><a href="#L24a15" lang="en">24a15</a><span>ἢ μηδενὸς κατηγορεῖσθαι. </span></span><span id="L24a16" class="verse"><a href="#L24a16" lang="en">24a16</a><span>Πρότασις μὲν οὖν ἐστὶ λόγος καταφατικὸς ἢ ἀποφατικός </span></span><span id="L24a17" class="verse"><a href="#L24a17" lang="en">24a17</a><span>τινος κατά τινος· οὗτος δὲ ἢ καθόλου ἢ ἐν μέρει ἢ ἀδιόριστος. </span></span><span id="L24a18" class="verse"><a href="#L24a18" lang="en">24a18</a><span>λέγω δὲ καθόλου μὲν τὸ παντὶ ἢ μηδενὶ ὑπάρχειν, ἐν μέρει </span></span><span id="L24a19" class="verse"><a href="#L24a19" lang="en">24a19</a><span>δὲ τὸ τινὶ ἢ μὴ τινὶ ἢ μὴ παντὶ ὑπάρχειν, ἀδιόριστον δὲ τὸ </span></span><span id="L24a20" class="verse"><a href="#L24a20" lang="en">24a20</a><span>ὑπάρχειν ἢ μὴ ὑπάρχειν ἄνευ τοῦ καθόλου ἢ κατὰ μέρος, οἷον </span></span><span id="L24a21" class="verse"><a href="#L24a21" lang="en">24a21</a><span>τὸ τῶν ἐναντίων εἶναι τὴν αὐτὴν ἐπιστήμην ἢ τὸ τὴν ἡδονὴν μὴ εἶ<span class="breakHyphen">-</span></span></span><span id="L24a22" class="verse"><a href="#L24a22" lang="en">24a22</a><span>ναι ἀγαθόν. διαφέρει δὲ ἡ ἀποδεικτικὴ πρότασις τῆς διαλε<span class="breakHyphen">-</span></span></span><span id="L24a23" class="verse"><a href="#L24a23" lang="en">24a23</a><span>κτικῆς, ὅτι ἡ μὲν ἀποδεικτικὴ λῆψις θατέρου μορίου τῆς ἀντιφά<span class="breakHyphen">-</span></span></span><span id="L24a24" class="verse"><a href="#L24a24" lang="en">24a24</a><span>σεώς ἐστιν (οὐ γὰρ ἐρωτᾶι ἀλλὰ λαμβάνει ὁ ἀποδεικνύων), ἡ δὲ </span></span><span id="L24a25" class="verse"><a href="#L24a25" lang="en">24a25</a><span>διαλεκτικὴ ἐρώτησις ἀντιφάσεώς ἐστιν. οὐδὲν δὲ διοίσει πρὸς τὸ </span></span><span id="L24a26" class="verse"><a href="#L24a26" lang="en">24a26</a><span>γενέσθαι τὸν ἑκατέρου συλλογισμόν· καὶ γὰρ ὁ ἀποδεικνύων </span></span><span id="L24a27" class="verse"><a href="#L24a27" lang="en">24a27</a><span>καὶ ὁ ἐρωτῶν συλλογίζεται λαβών τι κατά τινος ὑπάρχειν </span></span><span id="L24a28" class="verse"><a href="#L24a28" lang="en">24a28</a><span>ἢ μὴ ὑπάρχειν. ὥστε ἔσται συλλογιστικὴ μὲν πρότασις ἁπλῶς </span></span><span id="L24a29" class="verse"><a href="#L24a29" lang="en">24a29</a><span>κατάφασις ἢ ἀπόφασίς τινος κατά τινος τὸν εἰρημένον τρό<span class="breakHyphen">-</span></span></span><span id="L24a30" class="verse"><a href="#L24a30" lang="en">24a30</a><span>πον, ἀποδεικτικὴ δέ, ἐὰν ἀληθὴς ἦι καὶ διὰ τῶν ἐξ ἀρχῆς </span></span><span id="L24b10" class="verse"><a href="#L24b10" lang="en">24b10</a><span>ὑποθέσεων εἰλημμένη, διαλεκτικὴ δὲ πυνθανομένωι μὲν ἐρώ<span class="breakHyphen">-</span></span></span><span id="L24b11" class="verse"><a href="#L24b11" lang="en">24b11</a><span>τησις ἀντιφάσεως, συλλογιζομένωι δὲ λῆψις τοῦ φαινομένου </span></span><span id="L24b12" class="verse"><a href="#L24b12" lang="en">24b12</a><span>καὶ ἐνδόξου, καθάπερ ἐν τοῖς Τοπικοῖς εἴρηται. τί μὲν οὖν ἐστὶ </span></span><span id="L24b13" class="verse"><a href="#L24b13" lang="en">24b13</a><span>πρότασις, καὶ τί διαφέρει συλλογιστικὴ καὶ ἀποδεικτικὴ καὶ </span></span><span id="L24b14" class="verse"><a href="#L24b14" lang="en">24b14</a><span>διαλεκτική, δι᾽ ἀκριβείας μὲν ἐν τοῖς ἑπομένοις ῥηθήσεται, </span></span><span id="L24b15" class="verse"><a href="#L24b15" lang="en">24b15</a><span>πρὸς δὲ τὴν παροῦσαν χρείαν ἱκανῶς ἡμῖν διωρίσθω τὰ νῦν. </span></span><span id="L24b16" class="verse"><a href="#L24b16" lang="en">24b16</a><span>Ὅρον δὲ καλῶ εἰς ὃν διαλύεται ἡ πρότασις, οἷον τό τε κατη<span class="breakHyphen">-</span></span></span><span id="L24b17" class="verse"><a href="#L24b17" lang="en">24b17</a><span>γορούμενον καὶ τὸ καθ᾽ οὗ κατηγορεῖται, προστιθεμένου [ἢ διαι<span class="breakHyphen">-</span></span></span><span id="L24b18" class="verse"><a href="#L24b18" lang="en">24b18</a><span>ρουμένου] τοῦ εἶναι ἢ μὴ εἶναι. συλλογισμὸς δέ ἐστι λόγος ἐν </span></span><span id="L24b19" class="verse"><a href="#L24b19" lang="en">24b19</a><span>ὧι τεθέντων τινῶν ἕτερόν τι τῶν κειμένων ἐξ ἀνάγκης συμβαί<span class="breakHyphen">-</span></span></span><span id="L24b20" class="verse"><a href="#L24b20" lang="en">24b20</a><span>νει τῶι ταῦτα εἶναι. λέγω δὲ τῶι ταῦτα εἶναι τὸ διὰ ταῦτα </span></span><span id="L24b21" class="verse"><a href="#L24b21" lang="en">24b21</a><span>συμβαίνειν, τὸ δὲ διὰ ταῦτα συμβαίνειν τὸ μηδενὸς ἔξωθεν </span></span><span id="L24b22" class="verse"><a href="#L24b22" lang="en">24b22</a><span>ὅρου προσδεῖν πρὸς τὸ γενέσθαι τὸ ἀναγκαῖον. τέλειον μὲν οὖν </span></span><span id="L24b23" class="verse"><a href="#L24b23" lang="en">24b23</a><span>καλῶ συλλογισμὸν τὸν μηδενὸς ἄλλου προσδεόμενον παρὰ τὰ </span></span><span id="L24b24" class="verse"><a href="#L24b24" lang="en">24b24</a><span>εἰλημμένα πρὸς τὸ φανῆναι τὸ ἀναγκαῖον, ἀτελῆ δὲ τὸν προσ<span class="breakHyphen">-</span></span></span><span id="L24b25" class="verse"><a href="#L24b25" lang="en">24b25</a><span>δεόμενον ἢ ἑνὸς ἢ πλειόνων, ἃ ἔστι μὲν ἀναγκαῖα διὰ τῶν </span></span><span id="L24b26" class="verse"><a href="#L24b26" lang="en">24b26</a><span>ὑποκειμένων ὅρων, οὐ μὴν εἴληπται διὰ προτάσεων. τὸ δὲ ἐν </span></span><span id="L24b27" class="verse"><a href="#L24b27" lang="en">24b27</a><span>ὅλωι εἶναι ἕτερον ἑτέρωι καὶ τὸ κατὰ παντὸς κατηγορεῖσθαι </span></span><span id="L24b28" class="verse"><a href="#L24b28" lang="en">24b28</a><span>θατέρου θάτερον ταὐτόν ἐστιν. λέγομεν δὲ τὸ κατὰ παντὸς </span></span><span id="L24b29" class="verse"><a href="#L24b29" lang="en">24b29</a><span>κατηγορεῖσθαι ὅταν μηδὲν ἦι λαβεῖν [τοῦ ὑποκειμένου] </span></span><span id="L24b30" class="verse"><a href="#L24b30" lang="en">24b30</a><span>καθ᾽ οὗ θάτερον οὐ λεχθήσεται· καὶ τὸ κατὰ μηδενὸς ὡσαύτως. </span></span></div>
+<div class="englishText" lang="en"><div class="sourceName">A. J. Jenkinson <span lang="zh-Hans">英译</span></div><p id="E1"><a href="#E1">01</a><span>We must first state the subject of our inquiry and the faculty to which it belongs: its subject is demonstration and the faculty that carries it out demonstrative science. We must next define a premiss, a term, and a syllogism, and the nature of a perfect and of an imperfect syllogism; and after that, the inclusion or noninclusion of one term in another as in a whole, and what we mean by predicating one term of all, or none, of another.</span></p><p id="E2"><a href="#E2">02</a><span>A premiss then is a sentence affirming or denying one thing of another. This is either universal or particular or indefinite. By universal I mean the statement that something belongs to all or none of something else; by particular that it belongs to some or not to some or not to all; by indefinite that it does or does not belong, without any mark to show whether it is universal or particular, e.g. &#x27;contraries are subjects of the same science&#x27;, or &#x27;pleasure is not good&#x27;. The demonstrative premiss differs from the dialectical, because the demonstrative premiss is the assertion of one of two contradictory statements (the demonstrator does not ask for his premiss, but lays it down), whereas the dialectical premiss depends on the adversary&#x27;s choice between two contradictories. But this will make no difference to the production of a syllogism in either case; for both the demonstrator and the dialectician argue syllogistically after stating that something does or does not belong to something else. Therefore a syllogistic premiss without qualification will be an affirmation or denial of something concerning something else in the way we have described; it will be demonstrative, if it is true and obtained through the first principles of its science; while a dialectical premiss is the giving of a choice between two contradictories, when a man is proceeding by question, but when he is syllogizing it is the assertion of that which is apparent and generally admitted, as has been said in the Topics. The nature then of a premiss and the difference between syllogistic, demonstrative, and dialectical premisses, may be taken as sufficiently defined by us in relation to our present need, but will be stated accurately in the sequel.</span></p><p id="E3"><a href="#E3">03</a><span>I call that a term into which the premiss is resolved, i.e. both the predicate and that of which it is predicated, &#x27;being&#x27; being added and &#x27;not being&#x27; removed, or vice versa.</span></p><p id="E4"><a href="#E4">04</a><span>A syllogism is discourse in which, certain things being stated, something other than what is stated follows of necessity from their being so. I mean by the last phrase that they produce the consequence, and by this, that no further term is required from without in order to make the consequence necessary.</span></p><p id="E5"><a href="#E5">05</a><span>I call that a perfect syllogism which needs nothing other than what has been stated to make plain what necessarily follows; a syllogism is imperfect, if it needs either one or more propositions, which are indeed the necessary consequences of the terms set down, but have not been expressly stated as premisses.</span></p><p id="E6"><a href="#E6">06</a><span>That one term should be included in another as in a whole is the same as for the other to be predicated of all of the first. And we say that one term is predicated of all of another, whenever no instance of the subject can be found of which the other term cannot be asserted: &#x27;to be predicated of none&#x27; must be understood in the same way.</span></p></div></div></div>
+<div class="notesLine"><a href="../../index.html#edition">编译说明</a><button id="about">版本与译校</button><a href="#top">回到节首 ↑</a></div>
+<div class="turnFoot"><a class="earlier" href="../index.html"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span>回到第一卷目录</span></a><a class="later" href="../../第一卷/第二节/index.html" title="下一节　I.2　前提的换位" aria-label="下一节　I.2　前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>下一节　I.2</small>前提的换位</span></a></div></main>
+<dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>第一节　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>
+<dialog id="contents" aria-label="全书目录"><div class="drawerHead"><strong>全书目录</strong><button id="pin" aria-pressed="false">固定目录</button><button id="dismissList" aria-label="关闭目录">×</button></div><div id="shelf"></div></dialog>
+<div id="panel" role="dialog" aria-labelledby="panelTitle" tabindex="-1" hidden>
+ <div class="cap"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="关闭"><svg class="icon"><use href="#ico-close"/></svg></button></div>
+ <div id="inside" tabindex="0"></div>
+ <div id="bar"><button id="prev"><svg class="icon back"><use href="#ico-arrow"/></svg>上一处</button><button id="whole">整段对照</button><button id="next">下一处<svg class="icon"><use href="#ico-arrow"/></svg></button></div>
+</div>
+<template id="instructions">
+ <div class="manual">
+  <h3>读法</h3>
+  <p>点中文或表中任一式，原文与英译会在附近展开。点页行号可核对整段。用左右方向键逐处读，按 Esc 或点浮窗外收起。</p>
+  <h3>节首与词项示例</h3>
+  <p>节首图由编辑据第一卷第四节的第一格绘制。Α、Β、Γ 分别代表甲、乙、丙。两条前提共用中项 Β，横线下是结论。点“重播”可再看一次。系统设为减少动态效果时，可逐步看图。</p>
+  <p>第二段点开表中任一式，可用颜色跟读甲和乙。两行的语序不同，甲仍是主项，乙仍是谓项。第六段的编辑示例可在肯定与否定之间切换。</p>
+  <h3>译文与增补</h3>
+  <p>点线标出译者补的例子和词语。第二段的甲、乙也是译者采用的代号。词后的希腊文括注、段落题名和分类表由编辑添加。括注用词典形式，浮窗保留原文词形。</p>
+  <p>表中各式的对照保留并列成分，着色处标明对应的词。译注和原文结构依译者附记整理。方括号标出 Ross 主张删去的词，中文从其校断。</p>
+  <h3>版本与译校</h3>
+  <p>贝克尔页行号标明页、栏、行。24a16–22 指第 24 页左栏第 16 至 22 行。相邻两段可能共用一行。</p>
+  <p>希腊文据 Bibliotheca Augustana 所录 W. D. Ross 校本，牛津，1964 年，第 3–4 页。英文取 A. J. Jenkinson 译本，<i lang="en">Prior Analytics</i> I.1，The Internet Classics Archive。</p>
+  <p>Gemini 翻译与修订，GPT 审校。第二段采用共读修订稿，其他八段沿用第四稿。全文供试读。</p>
+ </div>
+</template>
+<script>
+'use strict';
+const paragraphs = [
+  {
+    "title": "考察的对象",
+    "ref": "24a10–15",
+    "units": [
+      {
+        "zh": "首先要说明这项考察探讨什么，又归属于什么：",
+        "gr": "Πρῶτον εἰπεῖν περὶ τί καὶ τίνος ἐστὶν ἡ σκέψις,",
+        "en": "We must first state the subject of our inquiry and the faculty to which it belongs:",
+        "note": "英译用 faculty 补明归属。希腊文只问 τίνος，中文也保留这个问法。"
+      },
+      {
+        "zh": "它探讨证明，归属于证明科学。",
+        "gr": "ὅτι περὶ ἀπόδειξιν καὶ ἐπιστήμης ἀποδεικτικῆς·",
+        "en": "its subject is demonstration and the faculty that carries it out demonstrative science.",
+        "note": "“证明科学”对应 ἐπιστήμη ἀποδεικτική。这里的“科学”与下段“相反者属于同一门科学”用的是同一个词。"
+      },
+      {
+        "zh": "其次要界定什么是前提、什么是词项、什么是三段论，",
+        "gr": "εἶτα διορίσαι τί ἐστι πρότασις καὶ τί ὅρος καὶ τί συλλογισμός,",
+        "en": "We must next define a premiss, a term, and a syllogism,"
+      },
+      {
+        "zh": "以及怎样的三段论是完全的，怎样的是不完全的。",
+        "gr": "καὶ ποῖος τέλειος καὶ ποῖος ἀτελής,",
+        "en": "and the nature of a perfect and of an imperfect syllogism;"
+      },
+      {
+        "zh": "在这之后，还要说明什么是一物整个包含或不整个包含在另一物之中，",
+        "gr": "μετὰ δὲ ταῦτα τί τὸ ἐν ὅλωι εἶναι ἢ μὴ εἶναι τόδε τῶιδε,",
+        "en": "and after that, the inclusion or noninclusion of one term in another as in a whole,"
+      },
+      {
+        "zh": "以及我们所说的“谓述于全体”或“谓述于无一”是什么意思。",
+        "gr": "καὶ τί λέγομεν τὸ κατὰ παντὸς ἢ μηδενὸς κατηγορεῖσθαι.",
+        "en": "and what we mean by predicating one term of all, or none, of another."
+      }
+    ]
+  },
+  {
+    "title": "前提的定义与分类",
+    "ref": "24a16–22",
+    "units": [
+      {
+        "zh": "前提是一种语句。它可以表示肯定，如“甲是乙”，也可以表示否定，如“甲不是乙”。",
+        "gr": "Πρότασις μὲν οὖν ἐστὶ λόγος καταφατικὸς ἢ ἀποφατικός τινος κατά τινος·",
+        "en": "A premiss then is a sentence affirming or denying one thing of another.",
+        "literal": "那么，前提是就一物肯定或否定另一物的语句。",
+        "note": "希腊文用一句话界定前提，肯定、否定必居其一。中文分作两句，略去承接上文的“那么”。“如”字引出的两例是译者所补，只示意肯定与否定。"
+      },
+      {
+        "zh": "这样的语句或是全称的，或是特称的，或是不定的。",
+        "gr": "οὗτος δὲ ἢ καθόλου ἢ ἐν μέρει ἢ ἀδιόριστος.",
+        "en": "This is either universal or particular or indefinite.",
+        "note": "三处 ἢ 分列三种情形。下文用甲指主项，用乙指谓项。原文没有这两个代号。"
+      },
+      {
+        "zh": "所谓全称，是指所有甲都是乙，或没有一个甲是乙。",
+        "gr": "λέγω δὲ καθόλου μὲν τὸ παντὶ ἢ μηδενὶ ὑπάρχειν,",
+        "en": "By universal I mean the statement that something belongs to all or none of something else;",
+        "note": "λέγω δὲ 统领全称、特称和不定三组。中文在每组开头重述为“所谓”。"
+      },
+      {
+        "zh": "所谓特称，是指有些甲是乙，或有些甲不是乙，或并非所有甲都是乙。",
+        "gr": "ἐν μέρει δὲ τὸ τινὶ ἢ μὴ τινὶ ἢ μὴ παντὶ ὑπάρχειν,",
+        "en": "by particular that it belongs to some or not to some or not to all;",
+        "note": "特称有两种否定说法，原句中的两个 μὴ 分别写出。"
+      },
+      {
+        "zh": "所谓不定，是指甲是乙，或甲不是乙，",
+        "gr": "ἀδιόριστον δὲ τὸ ὑπάρχειν ἢ μὴ ὑπάρχειν",
+        "en": "by indefinite that it does or does not belong,",
+        "note": "“不定”一组两次写出动词。紧接着的限定语同时修饰肯定式和否定式。"
+      },
+      {
+        "zh": "而不指明是全称还是特称，",
+        "gr": "ἄνευ τοῦ καθόλου ἢ κατὰ μέρος,",
+        "en": "without any mark to show whether it is universal or particular,",
+        "note": "这个限定同时用在“甲是乙”和“甲不是乙”两式上。"
+      },
+      {
+        "zh": "例如“相反者属于同一门科学”，",
+        "gr": "οἷον τὸ τῶν ἐναντίων εἶναι τὴν αὐτὴν ἐπιστήμην",
+        "en": "e.g. 'contraries are subjects of the same science',",
+        "note": "这是亚里士多德为不定前提所举的例子。"
+      },
+      {
+        "zh": "或“快乐不是善”。",
+        "gr": "ἢ τὸ τὴν ἡδονὴν μὴ εἶναι ἀγαθόν.",
+        "en": "or 'pleasure is not good'.",
+        "note": "这是亚里士多德为不定前提所举的例子。"
+      }
+    ]
+  },
+  {
+    "title": "证明与辩证",
+    "ref": "24a22–28",
+    "units": [
+      {
+        "zh": "证明前提与辩证前提的区别在于：",
+        "gr": "διαφέρει δὲ ἡ ἀποδεικτικὴ πρότασις τῆς διαλεκτικῆς,",
+        "en": "The demonstrative premiss differs from the dialectical,"
+      },
+      {
+        "zh": "证明前提是选取相互矛盾的两个说法中的一方",
+        "gr": "ὅτι ἡ μὲν ἀποδεικτικὴ λῆψις θατέρου μορίου τῆς ἀντιφάσεώς ἐστιν",
+        "en": "because the demonstrative premiss is the assertion of one of two contradictory statements"
+      },
+      {
+        "zh": "（因为证明者不提问，而是自行将这一方作为前提），",
+        "gr": "(οὐ γὰρ ἐρωτᾶι ἀλλὰ λαμβάνει ὁ ἀποδεικνύων),",
+        "en": "(the demonstrator does not ask for his premiss, but lays it down),"
+      },
+      {
+        "zh": "辩证前提则是把相互矛盾的两个说法作为问题提出。",
+        "gr": "ἡ δὲ διαλεκτικὴ ἐρώτησις ἀντιφάσεώς ἐστιν.",
+        "en": "whereas the dialectical premiss depends on the adversary's choice between two contradictories.",
+        "note": "希腊文说的是把矛盾双方作为问题提出。英译进一步说到了对方的选择。"
+      },
+      {
+        "zh": "但这对于两者各自构成三段论并无任何差别。",
+        "gr": "οὐδὲν δὲ διοίσει πρὸς τὸ γενέσθαι τὸν ἑκατέρου συλλογισμόν·",
+        "en": "But this will make no difference to the production of a syllogism in either case;"
+      },
+      {
+        "zh": "因为无论是证明者还是提问者，都是先以一物属于或不属于另一物为前提，再进行三段论推理的。",
+        "gr": "καὶ γὰρ ὁ ἀποδεικνύων καὶ ὁ ἐρωτῶν συλλογίζεται λαβών τι κατά τινος ὑπάρχειν ἢ μὴ ὑπάρχειν.",
+        "en": "for both the demonstrator and the dialectician argue syllogistically after stating that something does or does not belong to something else."
+      }
+    ]
+  },
+  {
+    "title": "三种前提",
+    "ref": "24a28–24b12",
+    "units": [
+      {
+        "zh": "因此，不加限定的三段论前提，就是按照上述方式就一物肯定或否定另一物。",
+        "gr": "ὥστε ἔσται συλλογιστικὴ μὲν πρότασις ἁπλῶς κατάφασις ἢ ἀπόφασίς τινος κατά τινος τὸν εἰρημένον τρόπον,",
+        "en": "Therefore a syllogistic premiss without qualification will be an affirmation or denial of something concerning something else in the way we have described;"
+      },
+      {
+        "zh": "如果它为真，并且是通过最初的假定获得的，便是证明前提。",
+        "gr": "ἀποδεικτικὴ δέ, ἐὰν ἀληθὴς ἦι καὶ διὰ τῶν ἐξ ἀρχῆς ὑποθέσεων εἰλημμένη,",
+        "en": "it will be demonstrative, if it is true and obtained through the first principles of its science;",
+        "note": "中文依照 ὑποθέσεων 译作“假定”。英译在此用 first principles of its science。"
+      },
+      {
+        "zh": "至于辩证前提，在询问时是把相互矛盾的两个说法作为问题提出，",
+        "gr": "διαλεκτικὴ δὲ πυνθανομένωι μὲν ἐρώτησις ἀντιφάσεως,",
+        "en": "while a dialectical premiss is the giving of a choice between two contradictories, when a man is proceeding by question,"
+      },
+      {
+        "zh": "在进行三段论推理时，则是采纳看似如此且广受认可的意见，",
+        "gr": "συλλογιζομένωι δὲ λῆψις τοῦ φαινομένου καὶ ἐνδόξου,",
+        "en": "but when he is syllogizing it is the assertion of that which is apparent and generally admitted,"
+      },
+      {
+        "zh": "正如在《论题篇》中所说过的那样。",
+        "gr": "καθάπερ ἐν τοῖς Τοπικοῖς εἴρηται.",
+        "en": "as has been said in the Topics."
+      }
+    ]
+  },
+  {
+    "title": "界定的限度",
+    "ref": "24b12–15",
+    "units": [
+      {
+        "zh": "那么，什么是前提，以及三段论前提、证明前提和辩证前提有何区别，",
+        "gr": "τί μὲν οὖν ἐστὶ πρότασις, καὶ τί διαφέρει συλλογιστικὴ καὶ ἀποδεικτικὴ καὶ διαλεκτική,",
+        "en": "The nature then of a premiss and the difference between syllogistic, demonstrative, and dialectical premisses,"
+      },
+      {
+        "zh": "下文会精确说明；",
+        "gr": "δι᾽ ἀκριβείας μὲν ἐν τοῖς ἑπομένοις ῥηθήσεται,",
+        "en": "but will be stated accurately in the sequel.",
+        "note": "本段中译保留希腊文的先后次序，英译把这句话放在段末。"
+      },
+      {
+        "zh": "但就眼下的需要而言，我们暂且界定到此便算充分。",
+        "gr": "πρὸς δὲ τὴν παροῦσαν χρείαν ἱκανῶς ἡμῖν διωρίσθω τὰ νῦν.",
+        "en": "may be taken as sufficiently defined by us in relation to our present need,"
+      }
+    ],
+    "englishOrder": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "title": "词项",
+    "ref": "24b16–18",
+    "units": [
+      {
+        "zh": "我把前提分解出的成分称为词项，",
+        "gr": "Ὅρον δὲ καλῶ εἰς ὃν διαλύεται ἡ πρότασις,",
+        "en": "I call that a term into which the premiss is resolved,"
+      },
+      {
+        "zh": "例如谓项和它所谓述的对象，",
+        "gr": "οἷον τό τε κατηγορούμενον καὶ τὸ καθ᾽ οὗ κατηγορεῖται,",
+        "en": "i.e. both the predicate and that of which it is predicated,"
+      },
+      {
+        "zh": "而“是”或“不是”则是附加在二者之上的。",
+        "gr": "προστιθεμένου [ἢ διαιρουμένου] τοῦ εἶναι ἢ μὴ εἶναι.",
+        "en": "'being' being added and 'not being' removed, or vice versa.",
+        "note": "Ross 主张删去方括号中的 ἢ διαιρουμένου（或被去掉）。中文从其校断，英译保留了这层意思。"
+      }
+    ]
+  },
+  {
+    "title": "三段论",
+    "ref": "24b18–22",
+    "units": [
+      {
+        "zh": "三段论是这样一段话语：",
+        "gr": "συλλογισμὸς δέ ἐστι λόγος",
+        "en": "A syllogism is discourse",
+        "note": "这里的 λόγος 指整段推理，译成“话语”。前提的定义用的也是 λόγος，在那里译成“语句”。"
+      },
+      {
+        "zh": "在其中设定了若干陈述，",
+        "gr": "ἐν ὧι τεθέντων τινῶν",
+        "en": "in which, certain things being stated,",
+        "note": "τινῶν 与 ἕτερόν τι 未明说所指，译者据上下文补出“陈述”。“由于这些设定成立”在下一句有复述。"
+      },
+      {
+        "zh": "由于这些设定成立，",
+        "gr": "τῶι ταῦτα εἶναι.",
+        "en": "from their being so.",
+        "note": "原文把这几个字放在句尾。下句由亚里士多德自己复述这层意思。"
+      },
+      {
+        "zh": "便必然得出另一个不同于原设定的陈述。",
+        "gr": "ἕτερόν τι τῶν κειμένων ἐξ ἀνάγκης συμβαίνει",
+        "en": "something other than what is stated follows of necessity"
+      },
+      {
+        "zh": "我所说的“由于这些设定成立”，是指由这些设定得出。",
+        "gr": "λέγω δὲ τῶι ταῦτα εἶναι τὸ διὰ ταῦτα συμβαίνειν,",
+        "en": "I mean by the last phrase that they produce the consequence,"
+      },
+      {
+        "zh": "所谓“由这些设定得出”，",
+        "gr": "τὸ δὲ διὰ ταῦτα συμβαίνειν",
+        "en": "and by this,"
+      },
+      {
+        "zh": "是指无需从外部再添任何词项，这种必然性便已成立。",
+        "gr": "τὸ μηδενὸς ἔξωθεν ὅρου προσδεῖν πρὸς τὸ γενέσθαι τὸ ἀναγκαῖον.",
+        "en": "that no further term is required from without in order to make the consequence necessary.",
+        "note": "这里用 γενέσθαι，译作“成立”。下段用 φανῆναι，译作“显明”。"
+      }
+    ],
+    "greekOrder": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      5,
+      6
+    ],
+    "englishOrder": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      5,
+      6
+    ]
+  },
+  {
+    "title": "完全与不完全",
+    "ref": "24b22–26",
+    "units": [
+      {
+        "zh": "那么，我把这样的三段论称为完全的三段论：",
+        "gr": "τέλειον μὲν οὖν καλῶ συλλογισμὸν",
+        "en": "I call that a perfect syllogism"
+      },
+      {
+        "zh": "在已采纳的内容之外，无需任何补充，就能显明这种必然性。",
+        "gr": "τὸν μηδενὸς ἄλλου προσδεόμενον παρὰ τὰ εἰλημμένα πρὸς τὸ φανῆναι τὸ ἀναγκαῖον,",
+        "en": "which needs nothing other than what has been stated to make plain what necessarily follows;",
+        "note": "这里的 φανῆναι 是“显明”。上段末尾的 γενέσθαι 译作“成立”。"
+      },
+      {
+        "zh": "至于还需要一项或多项补充的，我称为不完全的三段论；",
+        "gr": "ἀτελῆ δὲ τὸν προσδεόμενον ἢ ἑνὸς ἢ πλειόνων,",
+        "en": "a syllogism is imperfect, if it needs either one or more propositions,",
+        "note": "英译补出了 propositions。中文用“一项或多项”，保留希腊文未明说的地方。"
+      },
+      {
+        "zh": "这些补充固然因所设定的词项而必然成立，",
+        "gr": "ἃ ἔστι μὲν ἀναγκαῖα διὰ τῶν ὑποκειμένων ὅρων,",
+        "en": "which are indeed the necessary consequences of the terms set down,"
+      },
+      {
+        "zh": "却并未作为前提采纳。",
+        "gr": "οὐ μὴν εἴληπται διὰ προτάσεων.",
+        "en": "but have not been expressly stated as premisses."
+      }
+    ]
+  },
+  {
+    "title": "谓述于全体与无一",
+    "ref": "24b26–30",
+    "units": [
+      {
+        "zh": "一物整个包含在另一物之中，与后者谓述于前者的全体，是同一回事。",
+        "gr": "τὸ δὲ ἐν ὅλωι εἶναι ἕτερον ἑτέρωι καὶ τὸ κατὰ παντὸς κατηγορεῖσθαι θατέρου θάτερον ταὐτόν ἐστιν.",
+        "en": "That one term should be included in another as in a whole is the same as for the other to be predicated of all of the first."
+      },
+      {
+        "zh": "我们所说的“谓述于全体”，",
+        "gr": "λέγομεν δὲ τὸ κατὰ παντὸς κατηγορεῖσθαι",
+        "en": "And we say that one term is predicated of all of another,"
+      },
+      {
+        "zh": "是指在前者之中找不出任何一个不被后者谓述的。",
+        "gr": "ὅταν μηδὲν ἦι λαβεῖν [τοῦ ὑποκειμένου] καθ᾽ οὗ θάτερον οὐ λεχθήσεται·",
+        "en": "whenever no instance of the subject can be found of which the other term cannot be asserted:",
+        "note": "Ross 主张删去方括号中的 τοῦ ὑποκειμένου（主项的）。中文沿用上句的“前者”，英译有 of the subject。"
+      },
+      {
+        "zh": "“谓述于无一”同理。",
+        "gr": "καὶ τὸ κατὰ μηδενὸς ὡσαύτως.",
+        "en": "'to be predicated of none' must be understood in the same way."
+      }
+    ]
+  }
+];
+const formulas = [
+  {
+    "zh": "所有甲都是乙",
+    "gr": "{παντὶ} ἢ μηδενὶ {ὑπάρχειν}",
+    "en": "something {belongs to all} or none of something else",
+    "literal": "乙属于每一个甲"
+  },
+  {
+    "zh": "没有一个甲是乙",
+    "gr": "παντὶ ἢ {μηδενὶ ὑπάρχειν}",
+    "en": "something {belongs to} all or {none} of something else",
+    "literal": "乙不属于任何一个甲"
+  },
+  {
+    "zh": "有些甲是乙",
+    "gr": "{τινὶ} ἢ μὴ τινὶ ἢ μὴ παντὶ {ὑπάρχειν}",
+    "en": "it {belongs to some} or not to some or not to all",
+    "literal": "乙属于某些甲"
+  },
+  {
+    "zh": "有些甲不是乙",
+    "gr": "τινὶ ἢ {μὴ τινὶ} ἢ μὴ παντὶ {ὑπάρχειν}",
+    "en": "it {belongs} to some or {not to some} or not to all",
+    "literal": "乙对某些甲不属于"
+  },
+  {
+    "zh": "并非所有甲都是乙",
+    "gr": "τινὶ ἢ μὴ τινὶ ἢ {μὴ παντὶ ὑπάρχειν}",
+    "en": "it {belongs} to some or not to some or {not to all}",
+    "literal": "乙并非属于每一个甲"
+  },
+  {
+    "zh": "甲是乙",
+    "gr": "{ὑπάρχειν} ἢ μὴ ὑπάρχειν",
+    "en": "it {does} or does not {belong}",
+    "literal": "乙属于甲，而不带全称或特称"
+  },
+  {
+    "zh": "甲不是乙",
+    "gr": "ὑπάρχειν ἢ {μὴ ὑπάρχειν}",
+    "en": "it does or {does not belong}",
+    "literal": "乙不属于甲，而不带全称或特称"
+  }
+];
+const $ = id => document.getElementById(id);
+const panel = $('panel'), inside = $('inside');
+const sections = [...document.querySelectorAll('article section')];
+const hits = '[data-u],[data-form]';
+let anchor, mode, point, returnUnit;
+function prepare(node) {
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-haspopup', 'dialog');
+  node.tabIndex = 0;
+}
+document.querySelectorAll(hits).forEach(prepare);
+const visibleUnits = () => [...document.querySelectorAll(hits)].filter(t => t.getClientRects().length);
+const paragraph = node => paragraphs[sections.indexOf(node.closest('section'))];
+function wholeText(p) {
+  const join = (key, order, gap = ' ') => (order ? order.map(j => p.units[j]) : p.units).map(u => u[key]).join(gap);
+  return { zh: join('zh', null, ''), gr: join('gr', p.greekOrder), en: join('en', p.englishOrder) };
+}
+function formula(n) {
+  const item = {...formulas[n-1]};
+  if (n < 6) {
+    const quantifier = n < 3 ? '全称两式' : '特称三式';
+    item.note = quantifier + '共用末尾的 ὑπάρχειν（属于）。甲、乙是译者所补。';
+  } else {
+    const limit = paragraphs[1].units[5];
+    item.gr += ' {' + limit.gr + '}';
+    item.en += ', {' + limit.en + '}';
+    item.zh += '，而不指明是全称还是特称';
+    item.note = '两式各自写出 ὑπάρχειν，共用后面的限定语。甲、乙是译者所补。';
+  }
+  return item;
+}
+// The two premises have the same span. The conclusion spans both outer terms.
+const figure = $('figure');
+for (const fan of figure.querySelectorAll('.fan')) {
+  const upper = fan.dataset.fan === 'upper';
+  const [x, y, width, rise, count] = upper ? [58, 56, 196, -44, 19] : [57, 237, 406, 48, 23];
+  for (let i = 0; i < count; i++) {
+    const t = i / (count-1);
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const h = rise * (1.25 - t * 1.06);
+    line.setAttribute('d', `M${x} ${y} c${width*(.07+t*.44)} ${h*1.22} ${width*(.56+t*.37)} ${h*.8} ${width} 0`);
+    line.setAttribute('pathLength','1');
+    fan.append(line);
+  }
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const movements = ['.first','.second','.conclusion'].map(s => figure.querySelector(s));
+let frame = 0;
+function drawProof() {
+  figure.getAnimations({subtree:true}).forEach(a => a.cancel());
+  const ease = 'cubic-bezier(.22,.65,.24,1)';
+  movements.forEach((row, i) => {
+    const delay = i * 1120;
+    row.animate([{opacity:.12}, {opacity:1}], {duration:540, delay, fill:'backwards'});
+    row.querySelectorAll('.fan path').forEach((line,j) => {
+      line.animate([{strokeDasharray:'0 1'}, {strokeDasharray:'1 1'}],
+        {duration:900, delay:delay + j*21, fill:'backwards', easing:ease});
+    });
+    row.querySelector('.middle')?.animate([{transform:`translateX(${i ? -38 : 38}px)`},{transform:'none'}],
+      {duration:850, delay:1050, easing:ease, fill:'backwards'});
+  });
+  figure.querySelector('.joint').animate([{opacity:0},{opacity:1}], {duration:350, delay:1760, fill:'backwards'});
+}
+function selectFrame(n) {
+  frame = n;
+  movements.forEach((row,i) => row.style.opacity = n && i+1 !== n ? '.16' : '1');
+  figure.querySelector('.joint').style.opacity = !n || n === 2 ? '1' : '.16';
+  const next = ['看大前提','看小前提','看结论','看全图'][n];
+  $('replay').setAttribute('aria-label',reduce.matches ? next : '重播节首图示');
+  $('replay').querySelector('span').textContent = reduce.matches ? next : '重播';
+}
+$('replay').onclick = () => reduce.matches ? selectFrame((frame+1)%4) : drawProof();
+function applyMotionSetting() {
+  if (reduce.matches) document.getAnimations().forEach(a => a.cancel());
+  selectFrame(0);
+}
+reduce.addEventListener('change',applyMotionSetting);
+applyMotionSetting();
+if (!reduce.matches && (!location.hash || location.hash === '#top')) drawProof();
+$('negate').onclick = () => {
+  const affirmative = $('linkWord').textContent === '是';
+  $('linkWord').textContent = affirmative ? '不是' : '是';
+  $('negate').querySelector('span').textContent = affirmative ? '改作肯定' : '改作否定';
+  if (!reduce.matches) $('linkWord').animate([{opacity:.15,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:320});
+};
+
+// Preserve the complete sentence in each row, even with motion disabled.
+function showTerms(text) {
+  const [phrase, qualifier] = text.split(/，(.*)/, 2);
+  const terms = phrase.replace(/甲/g,'<span class="subject">甲</span>').replace(/乙/g,'<span class="predicate">乙</span>');
+  return qualifier ? `<span>${terms}，</span><span class="tail">${qualifier}</span>` : terms;
+}
+function followTerms() {
+  const order = inside.querySelector('.order');
+  if (!order || panel.hidden) return;
+  const rows = order.querySelectorAll('p');
+  const svg = order.querySelector('svg');
+  const box = order.getBoundingClientRect();
+  for (const term of ['.subject','.predicate']) {
+    const start = rows[0].querySelector(term).getBoundingClientRect();
+    const end = rows[1].querySelector(term).getBoundingClientRect();
+    const x = start.left+start.width/2-box.left, y = start.bottom-box.top+1;
+    const u = end.left+end.width/2-box.left, v = end.top-box.top-1;
+    const path = svg.querySelector(term);
+    const bend = (v - y) * .41;
+    const d = `M${x} ${y} C${x} ${y+bend} ${u} ${v-bend} ${u} ${v}`;
+    if (path.getAttribute('d') === d) continue;
+    path.setAttribute('d',d);
+    if (!reduce.matches) path.animate([{strokeDashoffset:1},{strokeDashoffset:0}],
+      {duration:660,easing:'ease-in-out',delay:term==='.predicate'?110:0,fill:'backwards'});
+  }
+}
+new ResizeObserver(followTerms).observe(inside);
+
+const highlight = text => text.replace(/\{([^{}]+)\}/g, '<mark>$1</mark>');
+function reading(item, isFormula) {
+  const opening = isFormula ? `<div class="order">
+    <h3>阅读译文</h3><p class="reading">${showTerms(item.zh)}</p>
+    <h3>原文结构</h3><p class="reading">${showTerms(item.literal)}</p>
+    <svg aria-hidden="true" stroke-dasharray="1 1">
+      <path class="subject" stroke="var(--blue)" pathLength="1"/><path class="predicate" stroke="var(--oxide)" pathLength="1"/>
+    </svg>
+  </div>` : `<p class="reading">${item.zh}</p>`;
+  return `${opening}
+    <h3>希腊文</h3><p lang="grc">${highlight(item.gr)}</p>
+    ${item.literal && !isFormula ? `<h3>原文结构</h3><p class="reading">${item.literal}</p>` : ''}
+    <h3>英译</h3><p lang="en">${highlight(item.en)}</p>
+    ${item.note ? `<h3>译注</h3><p class="note">${item.note}</p>` : ''}`;
+}
+function notes(name) {
+  const notesByName = {
+    added: ['译注 · 甲与乙', `<p>开头带点线的两例由译者补入，只说明肯定与否定。这里尚未区分全称、特称和不定。凡是前提，总要在肯定和否定中取其一。</p>
+    <p>甲是主项，乙是谓项。希腊文没有使用这两个代号。希腊语说“乙属于每一个甲”，中文说“所有甲都是乙”。</p>
+    <p>“相反者属于同一门科学”和“快乐不是善”才是原文的例子，两例都说明不定前提。</p>`],
+    added7: ['译注 · 陈述','<p>译者把 τινῶν 补明为“若干陈述”，把 ἕτερόν τι τῶν κειμένων 补明为“另一个不同于原设定的陈述”。希腊文没有明写“陈述”一词。</p>'],
+    ross6: ['校记 · 24b17–18',`<p>${paragraphs[5].units[2].note}</p>`],
+    ross9: ['校记 · 24b29',`<p>${paragraphs[8].units[2].note}</p>`]
+  };
+  return notesByName[name];
+}
+function unselect() {
+  if (!anchor) return;
+  anchor.classList.remove('selected');
+  anchor.removeAttribute('aria-expanded');
+}
+function closePanel(focus = false) {
+  if (!anchor) return;
+  unselect();
+  panel.hidden = true;
+  if (focus) anchor.focus({preventScroll: true});
+  anchor = point = returnUnit = mode = null;
+}
+function showOverflow() {
+  panel.classList.toggle('more', inside.scrollHeight - inside.scrollTop > inside.clientHeight + 2);
+}
+inside.addEventListener('scroll', showOverflow, {passive:true});
+function place() {
+  if (!anchor) return;
+  const box = anchor.getBoundingClientRect();
+  const head = document.querySelector('header').offsetHeight;
+  const floor = anchor.closest('header') ? 0 : head;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  if (box.bottom < floor || box.top > vh || !anchor.getClientRects().length) return closePanel();
+  const gap = 11;
+  const above = box.top - floor - gap * 2;
+  const below = vh - box.bottom - gap * 2;
+  const fits = Math.max(above, below);
+  const available = vh - floor - 2 * gap;
+  // Keep the selected line visible. On very short screens allow the panel to overlap it.
+  panel.classList.toggle('compact', mode === 'unit' && fits < 480);
+  panel.style.maxHeight = Math.max(110, fits >= 234 ? Math.min(fits, available) : available) + 'px';
+  showOverflow();
+  const h = panel.offsetHeight, w = panel.offsetWidth;
+  const top = below >= h || below >= above ? box.bottom + gap : box.top - h - gap;
+  const center = point == null ? box.left + box.width / 2 : point;
+  panel.style.top = Math.max(floor + gap, Math.min(vh - h - gap, top)) + 'px';
+  panel.style.left = Math.max(10, Math.min(vw - w - 10, center - w / 2)) + 'px';
+}
+function show(node, kind, x = null) {
+  unselect();
+  anchor = node;
+  mode = kind;
+  point = x;
+  anchor.classList.add('selected');
+  anchor.setAttribute('aria-expanded','true');
+  let title, content;
+  const p = paragraph(node);
+  $('bar').hidden = kind !== 'unit' && kind !== 'full';
+  panel.className = kind === 'full' || kind === 'guide' ? 'wide' : kind === 'menu' ? 'narrow' : '';
+  if (kind === 'unit' || kind === 'full') {
+    const full = kind === 'full';
+    const list = full ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+    const index = list.indexOf(node);
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === list.length - 1;
+    $('whole').textContent = full ? (returnUnit && paragraph(returnUnit) === p ? '回到所选' : '逐处对照') : '整段对照';
+    title = p.ref + (full ? '　整段对照' : '　语句对照');
+    const item = full ? wholeText(p) : node.dataset.form ? formula(Number(node.dataset.form)) : p.units[node.dataset.u - 1];
+    content = reading(item, !!node.dataset.form);
+  } else if (kind === 'menu') {
+    title = '第一卷第一节 · 段落';
+    content = '<div class="toc">'+paragraphs.map((part,i) => `<a href="#${sections[i].id}"><span>${part.ref}</span>${part.title}</a>`).join('')+'</div>';
+  } else if (kind === 'guide') {
+    title = '凡例与版本';
+    content = $('instructions').innerHTML;
+  } else {
+    [title,content] = notes(node.dataset.note);
+    content = `<div class="manual">${content}</div>`;
+  }
+  $('panelTitle').textContent = title;
+  inside.innerHTML = content;
+  panel.hidden = false;
+  inside.scrollTop = 0;
+  place();
+  if (!panel.hidden) {
+    panel.focus({preventScroll:true});
+    followTerms();
+  }
+}
+function moveTo(node, kind) {
+  const r = node.getBoundingClientRect();
+  if (r.top < 79 || r.bottom > innerHeight-16) node.scrollIntoView({block:'center',behavior:'instant'});
+  show(node,kind);
+}
+function step(direction) {
+  const list = mode === 'full' ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+  const target = list[list.indexOf(anchor) + direction];
+  if (target) moveTo(target,mode);
+}
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('whole').onclick = () => {
+  const sec = anchor.closest('section');
+  if (mode === 'unit') {
+    returnUnit = anchor;
+    moveTo(sec.querySelector('.ref'),'full');
+  } else {
+    const back = returnUnit && sec.contains(returnUnit) ? returnUnit : sec.querySelector('[data-u]');
+    moveTo(back, 'unit');
+  }
+};
+$('dismiss').onclick = () => closePanel(true);
+document.addEventListener('click', ev => {
+  if (panel.contains(ev.target)) {
+    const link = ev.target.closest('.toc a');
+    if (link) {
+      closePanel();
+      const sec = $(link.hash.slice(1));
+      sec.querySelector('.ref').focus({preventScroll:true});
+      sec.scrollIntoView();
+    }
+    return;
+  }
+  const node = ev.target.closest(hits+',.ref,[data-note],#menu,#guide,#about');
+  if (node === anchor || !node) return closePanel();
+  if (ev.detail && !getSelection().isCollapsed && getSelection().containsNode(node,true)) return;
+  returnUnit = null;
+  const kind = node.matches(hits) ? 'unit' : node.matches('.ref') ? 'full' : node.dataset.note ? 'note' : node.id === 'menu' ? 'menu' : 'guide';
+  show(node,kind, ev.detail ? ev.clientX : null);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const hit = ev.target.closest(hits);
+  if (hit && (ev.key === 'Enter' || ev.key === ' ')) {
+    ev.preventDefault(); hit.click(); return;
+  }
+  if (panel.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closePanel(true); return; }
+  if (['unit','full'].includes(mode) && ['ArrowLeft','ArrowRight'].includes(ev.key)) {
+    ev.preventDefault(); step(ev.key === 'ArrowLeft' ? -1 : 1);
+  }
+  if (['PageUp','PageDown','ArrowUp','ArrowDown'].includes(ev.key) && inside.scrollHeight > inside.clientHeight) {
+    ev.preventDefault();
+    const jump = ev.key.startsWith('Page') ? inside.clientHeight * .85 : 40;
+    inside.scrollBy(0, ev.key.endsWith('Down') ? jump : -jump);
+  }
+  if (ev.key === 'Tab') {
+    const controls = [...panel.querySelectorAll('button:enabled, a, #inside')].filter(n => n.getClientRects().length);
+    if ((ev.shiftKey && [panel,controls[0]].includes(ev.target)) || (!ev.shiftKey && controls.at(-1) === ev.target)) {
+      ev.preventDefault(); controls[ev.shiftKey ? controls.length-1 : 0].focus();
+    }
+  }
+});
+$('toggle').onclick = () => {
+  closePanel();
+  const toText = $('flow').hidden;
+  $('flow').hidden = !toText;
+  $('grid').hidden = toText;
+  $('viewLabel').innerHTML = toText ? '前提的分类<small>连续译文</small>' : '前提的分类<small>编辑整理</small>';
+  $('toggle').querySelector('span').textContent = toText ? '看分类表' : '读连续译文';
+};
+let scale = 0;
+function resizeText(delta) {
+  const first = sections.find(s => s.getBoundingClientRect().bottom > 70);
+  const before = first?.getBoundingClientRect().top;
+  scale = Math.min(6, Math.max(-2, scale+delta));
+  document.documentElement.style.setProperty('--offset',scale+'px');
+  $('smaller').disabled = scale <= -2;
+  $('larger').disabled = scale >= 6;
+  if (first && before < 80) window.scrollBy(0,first.getBoundingClientRect().top - before);
+  update();
+}
+$('smaller').onclick = () => resizeText(-2);
+$('larger').onclick = () => resizeText(2);
+function update() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  $('progress').style.transform = `scaleX(${Math.min(1,Math.max(0,scrollY/Math.max(1,distance)))})`;
+  if (anchor) place();
+}
+window.addEventListener('resize',update);
+window.addEventListener('scroll',update,{passive:true});
+document.fonts.ready.then(update);
+
+</script>
+<script src="../../书页/目录.js"></script>
+<script src="../../书页/图式.js"></script>
+<script src="../../书页/阅读.js"></script>
+</body>
+</html>
