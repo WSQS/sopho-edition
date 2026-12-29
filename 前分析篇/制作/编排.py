@@ -5,6 +5,7 @@ import re
 from html import escape as esc
 from pathlib import Path
 
+import 初稿
 import 精读
 
 WORK = Path(__file__).resolve().parent
@@ -27,6 +28,7 @@ volumes = {'I': '第一卷', 'II': '第二卷'}
 # 前两节沿用独立试读本。其余精读页从采用的译稿和编注排入。
 features = {'I.1': None, 'I.2': '第二节论证', 'I.3': '第三节图示', 'I.4': '第四节图示'}
 assert keys == [f'{v}.{n+1}' for v, count in zip(volumes, (46, 27)) for n in range(count)]
+drafts = 初稿.load({k: t for k, t in texts.items() if k not in features})
 
 
 def numeral(n):
@@ -135,7 +137,7 @@ def title_page(v=None):
     items = volume_items(v) if v else list(chapters.values())
     path = root and f'{name}/index.html' or 'index.html'
     parent = f'<a class="wordmark" href="{root}index.html">{SEAL}前分析篇</a>' if v else f'<a class="wordmark" href="../index.html">{SEAL}Sopho Edition</a>'
-    label = f'卷　{v}' if v else '亚里士多德'
+    label = (f'卷　{v}' if v else '亚里士多德') + '　·　中文初稿'
     subtitle = 'Ἀναλυτικὰ πρότερα' if not v else ('Βιβλίον Αʹ' if v == 'I' else 'Βιβλίον Βʹ')
     alternate = ('第二卷' if v == 'I' else '第一卷') if v else '编译说明'
     target = f'../{alternate}/index.html' if v else '#edition'
@@ -154,9 +156,9 @@ def title_page(v=None):
             chapter_list += f'''<a class="volumeLink" href="{volume}/index.html"><span>{key}</span><b>{volume}</b><i>{limits(seq)}</i><small>{metadata(seq)}</small>{ARROW}</a>'''
         chapter_list += '''<div id="map" class="blockTitle"><h2>全书图式</h2><span>编辑分组　·　选论题，再选节号查看联系</span></div>
 <div id="explorer"><div id="groupList"></div><div id="selectedGroup"></div></div>
-<div id="edition" class="blockTitle"><h2>编译说明</h2><span>整书试读本</span></div>
+<div id="edition" class="blockTitle"><h2>编译说明</h2><span>两卷 73 节　·　中文初稿</span></div>
 <div class="imprint"><div><h3>底本与参照</h3><p>亚里士多德《前分析篇》两卷。希腊文据 Bibliotheca Augustana 所录 W. D. Ross 校本（牛津，1964）。英译据 A. J. Jenkinson 的 <i>Prior Analytics</i>，取自 The Internet Classics Archive。英文保留原译分段，按节与希腊文对照。</p><p>页行依贝克尔本。已核查节界及部分异文，尚未逐字校勘全部影印页。<a href="制作/底本/版本核查.md">版本核查 ↗</a></p></div>
-<div><h3>译校与图式</h3><p>第一卷第一至第四节有中文试译，由 Gemini 据希腊文译写和修订，GPT 审校。其余各节收录希腊文和英译。节题、论题、图式与提要均由编辑整理，可随共读修订。</p><p>书序依原书。图中两卷分列，线条分别标记后文回顾前文和实际运用前文规则的地方。<a href="制作/理论结构/审读.html">审读记录 ↗</a></p></div></div>'''
+<div><h3>译校与图式</h3><p>两卷均有中文，Gemini 据希腊文翻译和修订，GPT 审校。第一卷前四节可逐句精读，余下 69 节为按段对照的初稿，尚待共读校订。点段旁页行号可展开希腊原文，校本删括另列附译。<a href="制作/初稿/README.md">初稿与核查记录 ↗</a></p><p>节题、论题、图式与提要均由编辑整理，可随共读修订。</p><p>书序依原书。图中两卷分列，线条分别标记后文回顾前文和实际运用前文规则的地方。<a href="制作/理论结构/审读.html">审读记录 ↗</a></p></div></div>'''
     title = name if v else '亚里士多德'
     body = f'''<header class="barTop"><div class="tools">{parent}<div class="spring"></div><a href="{jump}">{'卷内目录' if v else '全书图式'}</a><a href="{target}">{alternate}</a>{TOOLS}</div></header>
 <main id="reading" class="titlePage">
@@ -184,7 +186,7 @@ def trial_pages(key):
 
 def close_reading(key):
     if key not in features:
-        return ('',) * 5
+        return '', '', '', 初稿.render(drafts[key]), ''
     if key in ('I.1', 'I.2'):
         styles, icons, art, copy, panel = trial_pages(key)
     else:
@@ -228,7 +230,7 @@ def reader(index, key):
     styles, icons, art, copy, panel = close_reading(key)
     # 中文精读的段落与凡例仍使用原浮窗，底本另有按语言生成的段落表。
     manual = '<button id="guide" aria-haspopup="dialog">凡例</button>' if close else ''
-    chinese = '<button data-mode="zh" aria-pressed="true">中文精读</button>' if close else ''
+    chinese = '中文精读' if close else '中文初稿'
     actions = '<button id="about">版本与译校</button>' if close else ''
     group = groups[item['group']]
     location = f'''<div id="position">
@@ -247,7 +249,7 @@ def reader(index, key):
 <div class="spring"></div>{manual}<div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
 <div class="turns">{direction(index,-1)}{direction(index,1)}</div></div><div id="progress"></div></header>
 <main class="leaf">{location}<div class="front">{details}{art}</div>
-<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本">{chinese}<button data-mode="gr" aria-pressed="{str(not close).lower()}">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" {'hidden' if close else ''}>连续读</button></div>
+<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">{chinese}</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
 <div id="translation">{copy}</div>{source_columns(texts[key])}</div>
 <div class="notesLine"><a href="../../index.html#edition">编译说明</a>{actions}<a href="#top">回到节首 ↑</a></div>
 <div class="turnFoot">{direction(index,-1,True)}{direction(index,1,True)}</div></main>

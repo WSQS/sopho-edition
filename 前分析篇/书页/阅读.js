@@ -85,8 +85,8 @@
       if(source.classList.contains('flowing')) lines.click();
     }
     else if(id && /^E\d+$/.test(id)) read('en');
-    else if(annotated && id && /^p\d+$/.test(id)) read('zh');
-    else if(!mode) read(annotated?'zh':'gr');
+    else if(id && /^p\d+$/.test(id)) read('zh');
+    else if(!mode || !id) read('zh');
     else return;
     if(anchor) anchor.scrollIntoView({block:'start'});
   }
@@ -111,8 +111,14 @@
 
   // 原精读段落表只在读中文时启用，其他模式按希文的页栏、英文的自然段定位。
   menu.addEventListener('click',event=>{
-    if(mode==='zh')return;
+    if(mode==='zh' && annotated)return;
     event.stopPropagation();
+    if(mode==='zh') {
+      get('paragraphLinks').innerHTML=all('.draftPassage').map(node=>
+        `<a href="#${node.id}"><i>${node.querySelector('summary').textContent}</i><span>${esc(node.querySelector('p').textContent)}</span></a>`).join('');
+      dlg.showModal();
+      return;
+    }
     const passages=marks.filter((mark,i)=>i===0||/([ab]1|[ab]\d*0)$/.test(mark.id));
     get('paragraphLinks').innerHTML=[['希腊文',passages],['英译',paragraphs]].map(([title,nodes])=>
       `<h3>${title}</h3>${nodes.map(node=>`<a href="#${node.id}"><i>${node.firstElementChild.textContent}</i><span>${esc(node.lastElementChild.textContent)}</span></a>`).join('')}`).join('');
@@ -126,7 +132,7 @@
   if(!annotated) {
     let size=0;
     const resize=delta=>{
-      const current=all('.verse,.englishText p').find(node=>node.getBoundingClientRect().bottom>70);
+      const current=all('.draftPassage,.verse,.englishText p').find(node=>node.getBoundingClientRect().bottom>70);
       const y=current?.getBoundingClientRect().top;
       size=Math.max(-2,Math.min(6,size+delta));
       document.documentElement.style.setProperty('--offset',size+'px');
