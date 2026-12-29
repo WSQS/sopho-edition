@@ -4,29 +4,703 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第一卷第三节　必然前提与可能前提的换位 · 前分析篇</title>
+<style>
+:root{--paper:#fafaf7;--ink:#182137;--soft:#586275;--blue:#244ac0;--oxide:#bc461f;--hair:#d0d6e0;--shade:#eff2f8;--lit:#dbe6ff;--paper-top:var(--paper);--text:Classics,Song,'Noto Serif CJK SC','Songti SC',serif;--ui:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;--offset:0px;--bar:60px;--size:calc(20px + var(--offset));--edge:clamp(18px,5vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:focus-visible,a:focus-visible{border-radius:3px}
+[hidden]{display:none!important}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.up{transform:rotate(-90deg)}.back{transform:rotate(180deg)}
+header{position:sticky;top:0;z-index:2;background:var(--paper-top);box-shadow:0 1px 0 var(--hair)}
+nav,.actions,.size,.home,.credits{display:flex;align-items:center}
+nav{max-width:1152px;padding:0 var(--edge);height:var(--bar);margin:auto;justify-content:space-between;font-size:14px}
+.home{font:600 17px var(--text);letter-spacing:.09em;white-space:nowrap}
+.home svg{width:29px;height:29px;color:var(--blue);margin-right:10px}
+.home span{font:13px var(--ui);color:var(--soft);letter-spacing:.05em;padding-left:18px;margin-left:16px;border-left:1px solid var(--hair)}
+.actions{gap:24px}.actions button{min-height:42px}
+.size{gap:1px;position:relative;padding-left:14px}
+.size:before{content:"";height:18px;border-left:1px solid var(--hair);position:absolute;left:0}
+.size button{width:39px;font:16px var(--text);gap:1px}
+.size sup{font:13px var(--ui);margin-top:-9px}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--blue);height:2px;width:100%;transform:scaleX(0);transform-origin:left}
+main{margin:auto;width:min(996px,100% - 2 * var(--edge))}
+.front{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;padding:29px 0 16px;border-bottom:1px solid var(--ink)}
+.titles{margin:0 0 24px 15%;font-family:var(--text);position:relative}
+.author{display:flex;align-items:center;gap:14px;letter-spacing:.2em;font-size:16px;color:var(--ink)}
+.author:before{content:'';width:40px;height:7px;background:radial-gradient(circle at 50% 50%,var(--oxide) 3px,transparent 3.5px),linear-gradient(var(--blue),var(--blue)) center/100% 1px no-repeat}
+h1{font:600 clamp(46px,6.45vw,72px)/1.3 var(--text);margin:12px 0 3px -.04em;letter-spacing:.075em}
+.greek-title{font:italic 25px/1.55 Classics,serif;letter-spacing:.035em;color:var(--blue)}
+.folio{display:flex;align-items:center;font:14px/1.5 var(--ui);letter-spacing:.13em;margin-top:29px}
+.folio span{margin-left:13px}.folio i{font:14px/1.1 var(--text);border-left:1px solid var(--hair);padding-left:16px;margin-left:14px;color:var(--soft);letter-spacing:.04em}
+figure{margin:0}
+#figure{width:96%;justify-self:center;max-width:500px}
+#figure>svg{display:block;width:100%;overflow:visible;user-select:none;text-anchor:middle}
+.construction{stroke:#aab6ce;stroke-width:.75}.register{stroke:#63799e;stroke-width:1.2}
+figcaption{display:flex;align-items:center;font:12px/1.6 var(--ui);letter-spacing:.045em;color:var(--soft);gap:12px}
+#figure figcaption{margin:1px 9% 0;justify-content:center}
+#figure figcaption span+span{padding-left:12px;border-left:1px solid var(--hair)}
+figcaption button{color:var(--blue);min-height:36px;gap:5px}
+figcaption button .icon{width:16px;height:16px}
+#replay{margin-left:auto}
+.legend{display:flex;align-items:center;justify-content:center;color:var(--soft);font:13px/1.5 var(--ui);letter-spacing:.04em;gap:9px;margin:19px 0 33px}
+.legend .icon{color:var(--blue);width:17px;height:17px}.legend span:before{content:'·';margin-right:9px}
+article{margin:auto;width:min(36.3em,100% - 256px);font:var(--size)/1.98 var(--text);letter-spacing:.025em}
+section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-bottom:1.9em}
+.ref{position:absolute;right:calc(100% + 30px);top:0;white-space:nowrap;font:14px/1 var(--text);height:calc(1.98 * var(--size));color:var(--blue);letter-spacing:.018em;scroll-margin-top:calc(var(--bar) + 24px)}
+.ref:after{content:'';position:absolute;width:16px;height:5px;left:calc(100% + 7px);top:calc(50% - 2px);background:radial-gradient(circle at 13px 50%,var(--blue) 2px,transparent 2.5px),linear-gradient(var(--blue),var(--blue)) left center/13px 1px no-repeat}
+.ref:before{content:attr(data-heading);font:12px/1.6 var(--ui);position:absolute;right:0;top:calc(100% - 3px);color:var(--soft);letter-spacing:.03em}
+.copy p{margin:0;text-align:justify;text-justify:inter-ideograph;line-break:strict;overflow-wrap:break-word}
+.copy p+p{margin-top:.46em}
+.word,.copy em{white-space:nowrap}
+.copy strong{font-weight:600}
+.copy p{text-wrap:pretty}
+.copy p:has(.word){text-align:left}
+.term{color:var(--blue);white-space:nowrap;font-size:.84em;letter-spacing:normal}
+.copy em{font-style:normal;text-decoration:underline dotted var(--oxide) 1.4px;text-underline-offset:.24em}
+[data-u]{cursor:pointer;border-radius:2px;transition:background-color .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;scroll-margin-block:calc(var(--bar) + 15px)}
+@media(hover:hover){button:not(:disabled):hover,a:hover{color:var(--blue)}[data-u]:hover,.ref:hover{background-color:#e7ecf8}#inside a:hover{background:#eff3fb}}
+[data-u].selected,button.selected{background-color:var(--lit)}
+::selection{background:#cfdffd;color:var(--ink)}
+.credits{border-top:1px solid var(--hair);padding:22px 0 38px;gap:22px;font:13px/1.8 var(--ui);color:var(--soft);flex-wrap:wrap}
+.credits>div{margin-right:auto}.credits span{color:var(--blue)}.credits a,.credits button{padding:5px 0}
+#panel{position:fixed;z-index:4;width:min(430px,100vw - 24px);display:flex;flex-direction:column;max-height:calc(100dvh - 18px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden;font:14px/1.65 var(--ui);outline:none}
+#panel.wide{width:min(535px,100vw - 24px)}
+#panel.narrow{width:min(340px,100vw - 24px)}
+.cap,#bar{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:43px;color:var(--blue)}
+.cap{border-bottom:1px solid var(--hair);padding-left:20px}
+.cap h2{font:500 14px/1.5 var(--ui);letter-spacing:.06em;margin:0}
+.cap button{width:44px;height:42px;color:var(--soft)}
+#inside{padding:17px 20px 19px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98a8c8 transparent;overflow-wrap:anywhere}
+#inside:focus-visible{outline-offset:-3px}
+#inside h3{margin:13px 0 3px;font:13px/1.55 var(--ui);color:var(--blue);letter-spacing:.11em}
+#inside h3:first-child{margin-top:0}
+#inside p{margin:0}
+#inside .reading{font:calc(var(--size) * .92)/1.65 var(--text)}
+#inside [lang=grc]{font:calc(var(--size) * .91)/1.6 var(--text)}
+#inside p[lang=en]{font:calc(var(--size) * .8)/1.54 var(--text);color:#343f55}
+#inside .manual p,#inside .note{font:calc(14px + var(--offset) * .4)/1.8 var(--ui);color:#485266}
+#inside .manual p+p{margin-top:.48em}
+#inside mark{background:#e4ecff;color:#173790;box-shadow:inset 0 -1px #89a2ea}
+#bar{border-top:1px solid var(--hair);padding:0 13px;font-size:13px}
+#bar button{gap:4px;min-height:43px}#bar .icon{width:16px}
+#inside .toc{margin:-10px -8px}
+.toc a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.toc a:last-child{border:none}.toc span{font:13px var(--text);color:var(--blue);width:86px;flex:none}
+.end{display:flex;margin:64px auto 50px;align-items:center;justify-content:center;gap:0;color:var(--blue)}
+.end b{width:7px;height:7px;border-radius:50%;background:var(--oxide);box-shadow:-44px 0 var(--blue),44px 0 var(--blue)}
+.end:before,.end:after{content:'';width:41px;height:1px;background:var(--blue)}
+@media(max-width:1050px){
+ article{width:min(35em,100% - 155px);margin-right:3%}
+ .ref{font-size:13px}.ref:before{letter-spacing:0}
+ .titles{margin-left:8%}.greek-title{font-size:22px}
+}
+@media(max-width:840px){
+ :root{--size:calc(19px + var(--offset))}
+ article{width:min(33em,100%);margin:auto}
+ .ref{position:static;height:34px;font-size:14px;gap:12px}.ref:before{position:static;order:1}.ref:after{position:static;order:0}
+ .titles{margin-left:4%}.front{padding:20px 0 11px}.greek-title{font-size:20px}
+ .legend{margin:17px 0 20px}.home span{display:none}section{margin-bottom:1.15em}
+ .actions{gap:18px}.folio{font-size:13px;letter-spacing:.06em;gap:8px;margin-top:18px}.folio i{font-size:13px;padding-left:9px}.folio span,.folio i{margin:0}
+ #figure figcaption{margin:0 4%;gap:8px}#figure figcaption span+span{padding-left:8px}
+}
+@media(max-width:680px){
+ :root{--size:calc(18px + var(--offset));--bar:53px}
+ nav{font-size:13px}.home{font-size:15px;letter-spacing:.03em}.home svg{width:24px;height:24px;margin-right:7px}
+ .actions{gap:13px}.actions button{gap:4px}.actions .icon{width:15px;height:15px}
+ .size{padding-left:7px}.size button{width:32px;font-size:14px;gap:1px}.size sup{font-size:12px}
+ .front{display:block;padding:24px 0 7px}
+ .titles{margin:0 auto 16px;display:grid;grid-template-columns:1fr max-content;align-items:center;max-width:462px}
+ .author{font-size:13px;gap:9px;letter-spacing:.13em;grid-column:1/-1}.author:before{width:27px}
+ h1{font-size:clamp(37px,10.4vw,49px);letter-spacing:.06em;margin:6px 0 0}
+ .greek-title{font-size:clamp(16px,4.4vw,20px);letter-spacing:.02em;grid-row:3}
+ .folio{align-self:end;grid-row:2/4;grid-column:2;display:grid;grid-template-columns:max-content max-content;gap:5px 10px;margin:0 0 5px;font-size:13px}
+ .folio i{grid-column:1/3;border:none;padding:0;font-size:12px;letter-spacing:.03em}
+ #figure{width:100%;max-width:410px;margin:0 auto}#figure figcaption{margin:3px 3% 0}
+
+
+ .legend{font-size:12px;letter-spacing:0;gap:6px;margin:14px 0}.legend span:before{margin-right:6px}
+ .legend .icon{width:15px;height:15px}article{letter-spacing:.012em;line-height:1.92}
+
+ .end{margin:42px auto}.credits{gap:10px 24px}.credits>div{width:100%}
+ #inside{padding:13px 16px 16px}.cap{padding-left:16px}
+
+}
+@media(max-width:480px){.actions button>.icon{display:none}}
+@media(max-width:370px){
+ :root{--edge:14px}.home svg{width:20px}.actions{gap:9px}.size{padding-left:4px}.size button{width:29px}
+ .folio{font-size:12px;gap:5px 9px}.folio i{font-size:11px}
+ .legend{font-size:11px}
+
+ #figure figcaption{font-size:11px;letter-spacing:0;gap:5px;margin-inline:1%}#figure figcaption span+span{padding-left:6px}
+ .term{letter-spacing:-.025em}
+
+}
+@media(prefers-reduced-motion:reduce){[data-u]{transition:none}}
+#panel.compact #inside{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 10px;align-items:baseline;padding-block:13px}
+#panel.compact #inside>p:first-child{grid-column:1/-1}
+#panel.compact #inside h3{font-size:12px;letter-spacing:.02em;margin:0}
+#panel.compact #inside .note{line-height:1.6}
+#panel.more #bar{box-shadow:0 -5px 9px #16265912;z-index:1}
+@media(max-height:430px){#bar,.cap{min-height:35px}#bar button,.cap button{min-height:35px;height:35px}}
+@media print{
+ header,.legend,#panel,footer,#figure{display:none!important}
+ main,article{width:auto;margin:0}.front{padding:0;display:block}.titles{margin:0 0 1em}.author,.greek-title,.folio{font-size:10pt}h1{font-size:20pt;margin:2pt 0}.folio{margin-top:4pt}
+ article{font:11pt/1.75 var(--text)}section{break-inside:avoid;margin:1em 0}.ref{position:static;height:auto}.ref::after{display:none}
+}
+
+</style>
+<link rel="stylesheet" href="../../书页/精读.css">
+<link rel="stylesheet" href="../../书页/第三节图示.css">
 <link rel="stylesheet" href="../../书页/字体.css">
 <link rel="stylesheet" href="../../书页/版式.css">
 </head>
-<body class="sectionPage baseText" data-key="I.3" data-root="../../" id="top">
+<body class="sectionPage annotated" data-key="I.3" data-root="../../" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.5v14c4-1 7-1 10 1 3-2 6-2 10-1v-14C19 4 15 4 12 6v13.5"/></symbol>
+ <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+ <symbol id="ico-click" viewBox="0 0 24 24"><path d="M9 9l12 4-5 2 4 5-1 1-5-4-2 5ZM4 4l2 2M10 2v3M2 10h3M14 6l2-2M4 16l2-2"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M6 12h13m-6-6 6 6-6 6"/></symbol>
+ <symbol id="ico-switch" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+</svg>
 <a class="jumpText" href="#reading">跳到正文</a>
 <header class="barTop"><div class="tools">
 <button id="drawerOpen" aria-controls="contents" aria-expanded="false" aria-label="全书目录" title="全书目录"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>目录</span></button><div class="crumbs"><a href="../../index.html"><svg viewBox="0 0 32 32" class="seal" fill="none" aria-hidden="true"><path d="M3 10Q9 0 16 10M16 17Q23 7 29 17M3 22Q16 32 29 22" stroke="currentColor" stroke-width="1.75"/><g fill="currentColor"><circle cx="3" cy="10" r="2.5"/><circle cx="29" cy="17" r="2.5"/></g><path d="M16 10v7" stroke="var(--oxide)" stroke-width="1.4"/><g fill="var(--oxide)"><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="17" r="2.6"/></g></svg>前分析篇</a><a href="../index.html">第一卷</a><button id="menu" aria-haspopup="dialog" title="本节段落">第三节 ﹀</button></div>
-<div class="spring"></div><div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
+<div class="spring"></div><button id="guide" aria-haspopup="dialog">凡例</button><div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
 <div class="turns"><a class="earlier" href="../../第一卷/第二节/index.html" title="上一节　I.2　前提的换位" aria-label="上一节　I.2　前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a class="later" href="../../第一卷/第四节/index.html" title="下一节　I.4　第一格的成立条件与四种结论" aria-label="下一节　I.4　第一格的成立条件与四种结论"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></div><div id="progress"></div></header>
 <main class="leaf"><div id="position">
 <div id="trace"></div><div class="placeTitle"><a href="../../index.html#map-I.3" title="回到全书图式">定义与前提换位</a>
 <button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
 <div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
-<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第三节</div><h1>必然前提与可能前提的换位</h1>
-<div class="measure">25a27 – 25b25<span>希腊文 389 词　·　英译 519 词</span></div></div></div>
-<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="gr" aria-pressed="true">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" >连续读</button></div>
-<div id="translation"></div><div id="sourceText"><div class="greekText" lang="grc"><div class="sourceName">W. D. Ross <span lang="zh-Hans">校本</span></div><span id="L25a27" class="verse"><a href="#L25a27" lang="en">25a27</a><span>Τὸν αὐτὸν δὲ τρόπον ἕξει καὶ ἐπὶ τῶν ἀναγκαίων προ<span class="breakHyphen">-</span></span></span><span id="L25a28" class="verse"><a href="#L25a28" lang="en">25a28</a><span>τάσεων. ἡ μὲν γὰρ καθόλου στερητικὴ καθόλου ἀντιστρέφει, τῶν </span></span><span id="L25a29" class="verse"><a href="#L25a29" lang="en">25a29</a><span>δὲ καταφατικῶν ἑκατέρα κατὰ μέρος. εἰ μὲν γὰρ ἀνάγκη </span></span><span id="L25a30" class="verse"><a href="#L25a30" lang="en">25a30</a><span>τὸ Α τῶι Β μηδενὶ ὑπάρχειν, ἀνάγκη καὶ τὸ Β τῶι Α μη<span class="breakHyphen">-</span></span></span><span id="L25a31" class="verse"><a href="#L25a31" lang="en">25a31</a><span>δενὶ ὑπάρχειν· εἰ γὰρ τινὶ ἐνδέχεται, καὶ τὸ Α τῶι Β τινὶ ἐν<span class="breakHyphen">-</span></span></span><span id="L25a32" class="verse"><a href="#L25a32" lang="en">25a32</a><span>δέχοιτο ἄν. εἰ δὲ ἐξ ἀνάγκης τὸ Α παντὶ ἢ τινὶ τῶι Β ὑπάρ<span class="breakHyphen">-</span></span></span><span id="L25a33" class="verse"><a href="#L25a33" lang="en">25a33</a><span>χει, καὶ τὸ Β τινὶ τῶι Α ἀνάγκη ὑπάρχειν· εἰ γὰρ μὴ </span></span><span id="L25a34" class="verse"><a href="#L25a34" lang="en">25a34</a><span>ἀνάγκη, οὐδ᾽ ἂν τὸ Α τινὶ τῶι Β ἐξ ἀνάγκης ὑπάρχοι. τὸ δ᾽ </span></span><span id="L25a35" class="verse"><a href="#L25a35" lang="en">25a35</a><span>ἐν μέρει στερητικὸν οὐκ ἀντιστρέφει, διὰ τὴν αὐτὴν αἰτίαν δι᾽ ἣν </span></span><span id="L25a36" class="verse"><a href="#L25a36" lang="en">25a36</a><span>καὶ πρότερον ἔφαμεν. </span></span><span id="L25a37" class="verse"><a href="#L25a37" lang="en">25a37</a><span>Ἐπὶ δὲ τῶν ἐνδεχομένων, ἐπειδὴ πολλαχῶς λέγεται </span></span><span id="L25a38" class="verse"><a href="#L25a38" lang="en">25a38</a><span>τὸ ἐνδέχεσθαι (καὶ γὰρ τὸ ἀναγκαῖον καὶ τὸ μὴ ἀναγκαῖον </span></span><span id="L25a39" class="verse"><a href="#L25a39" lang="en">25a39</a><span>καὶ τὸ δυνατὸν ἐνδέχεσθαι λέγομεν), ἐν μὲν τοῖς καταφατικοῖς </span></span><span id="L25a40" class="verse"><a href="#L25a40" lang="en">25a40</a><span>ὁμοίως ἕξει κατὰ τὴν ἀντιστροφὴν ἐν ἅπασιν. εἰ γὰρ τὸ Α </span></span><span id="L25b1" class="verse"><a href="#L25b1" lang="en">25b1</a><span>παντὶ ἢ τινὶ τῶι Β ἐνδέχεται, καὶ τὸ Β τινὶ τῶι Α ἐνδέχοιτο </span></span><span id="L25b2" class="verse"><a href="#L25b2" lang="en">25b2</a><span>ἄν· εἰ γὰρ μηδενί, οὐδ᾽ ἂν τὸ Α οὐδενὶ τῶι Β· δέδεικται γὰρ </span></span><span id="L25b3" class="verse"><a href="#L25b3" lang="en">25b3</a><span>τοῦτο πρότερον. ἐν δὲ τοῖς ἀποφατικοῖς οὐχ ὡσαύτως, ἀλλ᾽ </span></span><span id="L25b4" class="verse"><a href="#L25b4" lang="en">25b4</a><span>ὅσα μὲν ἐνδέχεσθαι λέγεται τῶι ἐξ ἀνάγκης ὑπάρχειν </span></span><span id="L25b5" class="verse"><a href="#L25b5" lang="en">25b5</a><span>ἢ τῶι μὴ ἐξ ἀνάγκης μὴ ὑπάρχειν, ὁμοίως, οἷον εἴ τις φαίη τὸν </span></span><span id="L25b6" class="verse"><a href="#L25b6" lang="en">25b6</a><span>ἄνθρωπον ἐνδέχεσθαι μὴ εἶναι ἵππον ἢ τὸ λευκὸν μηδενὶ ἱμα<span class="breakHyphen">-</span></span></span><span id="L25b7" class="verse"><a href="#L25b7" lang="en">25b7</a><span>τίωι ὑπάρχειν (τούτων γὰρ τὸ μὲν ἐξ ἀνάγκης οὐχ ὑπάρχει, </span></span><span id="L25b8" class="verse"><a href="#L25b8" lang="en">25b8</a><span>τὸ δὲ οὐκ ἀνάγκη ὑπάρχειν, καὶ ὁμοίως ἀντιστρέφει ἡ πρό<span class="breakHyphen">-</span></span></span><span id="L25b9" class="verse"><a href="#L25b9" lang="en">25b9</a><span>τασις· εἰ γὰρ ἐνδέχεται μηδενὶ ἀνθρώπωι ἵππον, καὶ ἄνθρω<span class="breakHyphen">-</span></span></span><span id="L25b10" class="verse"><a href="#L25b10" lang="en">25b10</a><span>πον ἐγχωρεῖ μηδενὶ ἵππωι· καὶ εἰ τὸ λευκὸν ἐγχωρεῖ μηδενὶ </span></span><span id="L25b11" class="verse"><a href="#L25b11" lang="en">25b11</a><span>ἱματίωι, καὶ τὸ ἱμάτιον ἐγχωρεῖ μηδενὶ λευκῶι· εἰ γάρ τινι </span></span><span id="L25b12" class="verse"><a href="#L25b12" lang="en">25b12</a><span>ἀνάγκη, καὶ τὸ λευκὸν ἱματίωι τινὶ ἔσται ἐξ ἀνάγκης· τοῦτο </span></span><span id="L25b13" class="verse"><a href="#L25b13" lang="en">25b13</a><span>γὰρ δέδεικται πρότερον), ὁμοίως δὲ καὶ ἐπὶ τῆς ἐν μέρει ἀπο<span class="breakHyphen">-</span></span></span><span id="L25b14" class="verse"><a href="#L25b14" lang="en">25b14</a><span>φατικῆς· ὅσα δὲ τῶι ὡς ἐπὶ τὸ πολὺ καὶ τῶι πεφυκέναι λέγεται </span></span><span id="L25b15" class="verse"><a href="#L25b15" lang="en">25b15</a><span>ἐνδέχεσθαι, καθ᾽ ὃν τρόπον διορίζομεν τὸ ἐνδεχόμενον, οὐχ </span></span><span id="L25b16" class="verse"><a href="#L25b16" lang="en">25b16</a><span>ὁμοίως ἕξει ἐν ταῖς στερητικαῖς ἀντιστροφαῖς, ἀλλ᾽ ἡ μὲν κα<span class="breakHyphen">-</span></span></span><span id="L25b17" class="verse"><a href="#L25b17" lang="en">25b17</a><span>θόλου στερητικὴ πρότασις οὐκ ἀντιστρέφει, ἡ δὲ ἐν μέρει ἀντι<span class="breakHyphen">-</span></span></span><span id="L25b18" class="verse"><a href="#L25b18" lang="en">25b18</a><span>στρέφει. τοῦτο δὲ ἔσται φανερὸν ὅταν περὶ τοῦ ἐνδεχομένου </span></span><span id="L25b19" class="verse"><a href="#L25b19" lang="en">25b19</a><span>λέγωμεν. νῦν δὲ τοσοῦτον ἡμῖν ἔστω πρὸς τοῖς εἰρημένοις δῆ<span class="breakHyphen">-</span></span></span><span id="L25b20" class="verse"><a href="#L25b20" lang="en">25b20</a><span>λον, ὅτι τὸ ἐνδέχεσθαι μηδενὶ ἢ τινὶ μὴ ὑπάρχειν καταφατι<span class="breakHyphen">-</span></span></span><span id="L25b21" class="verse"><a href="#L25b21" lang="en">25b21</a><span>κὸν ἔχει τὸ σχῆμα (τὸ γὰρ ἐνδέχεται τῶι ἔστιν ὁμοίως τάτ<span class="breakHyphen">-</span></span></span><span id="L25b22" class="verse"><a href="#L25b22" lang="en">25b22</a><span>τεται, τὸ δὲ ἔστιν, οἷς ἂν προσκατηγορῆται, κατάφασιν ἀεὶ </span></span><span id="L25b23" class="verse"><a href="#L25b23" lang="en">25b23</a><span>ποιεῖ καὶ πάντως, οἷον τὸ ἔστιν οὐκ ἀγαθόν ἢ ἔστιν οὐ λευκόν ἢ </span></span><span id="L25b24" class="verse"><a href="#L25b24" lang="en">25b24</a><span>ἁπλῶς τὸ ἔστιν οὐ τοῦτο· δειχθήσεται δὲ καὶ τοῦτο διὰ τῶν ἑπο<span class="breakHyphen">-</span></span></span><span id="L25b25" class="verse"><a href="#L25b25" lang="en">25b25</a><span>μένων), κατὰ δὲ τὰς ἀντιστροφὰς ὁμοίως ἕξουσι ταῖς ἄλλαις. </span></span></div>
+<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第三节</div><h1><span>必然前提</span><span>与可能前提的换位</span></h1>
+<div class="measure">25a27 – 25b25<span>希腊文 389 词　·　英译 519 词</span></div></div><figure id="figure" class="modalities" aria-label="编辑图示 · 比较否定前提的换位">
+ <div class="modalKinds" role="group" aria-label="前提的用法">
+  <button type="button" aria-pressed="true">必然</button>
+  <button type="button" aria-pressed="false">可能 · 两个原例</button>
+  <button type="button" aria-pressed="false">可能 · 通常与本性</button>
+ </div>
+ <div class="modalLines" aria-hidden="true">
+  <span>全称否定</span><span>特称否定</span>
+  <svg viewBox="0 0 240 124" preserveAspectRatio="none"><g></g><g></g></svg>
+  <span>可换位</span><span>不换位</span>
+ </div>
+ <div class="modalNote" role="status" aria-atomic="true"></div>
+ <figcaption>
+  <span>编辑图示 · 否定前提</span>
+  <a href="#p01">25a27–36</a>
+  <button type="button" id="replay" aria-label="重播否定前提换位图示" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg>重播</button>
+ </figcaption>
+</figure>
+</div>
+<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">中文精读</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
+<div id="translation"><div class="legend"><svg class="icon"><use href="#ico-click"/></svg>点正文看希腊文与英译<span>点页行号看整段</span></div>
+ <article aria-label="第三节中文试译">
+  <section id="p01" aria-label="第1段　必然前提">
+   <button class="ref" data-heading="必然前提" aria-label="25a27–32 整段对照" aria-haspopup="dialog">25a27–32</button>
+   <div class="copy">
+    <p><span data-u="1">在<strong>必然前提</strong><span class="term">（<span lang="grc">ἀναγκαῖαι προτάσεις</span>）</span>上，<em>换位</em>也同样如此：</span><span data-u="2">全称否定前提作全称换位，两类肯定前提各自作特称换位。</span></p>
+    <p><span data-u="3">如果必然“没有任何乙是甲”，那么也必然“没有任何甲是乙”；</span><span data-u="4">因为要是可能“<em>有某个甲是乙</em>”，也就可能“有某个乙是甲”。</span></p>
+   </div>
+  </section>
+  <section id="p02" aria-label="第2段　肯定与特称否定">
+   <button class="ref" data-heading="肯定与特称否定" aria-label="25a32–36 整段对照" aria-haspopup="dialog">25a32–36</button>
+   <div class="copy">
+    <p><span data-u="1">而如果必然“所有乙都是甲”，或者必然“有某个乙是甲”，那么也必然“有某个甲是乙”；</span><span data-u="2">因为要是并非必然“<em>有某个甲是乙</em>”，也就并非必然“有某个乙是甲”。</span><span data-u="3">特称否定前提则不换位，原因与我们前面所说的相同。</span></p>
+   </div>
+  </section>
+  <section id="p03" aria-label="第3段　可能的几种用法">
+   <button class="ref" data-heading="可能的几种用法" aria-label="25a37–25b3 整段对照" aria-haspopup="dialog">25a37–25b3</button>
+   <div class="copy">
+    <p><span data-u="1">至于<strong>可能前提</strong><span class="term">（<span lang="grc">ἐνδεχόμεναι προτάσεις</span>）</span>，既然“可能”有多种说法（因为我们把必然的、不必然的以及潜在的都说成是可能的），</span><span data-u="2">肯定前提的换位便全都同样如此：</span></p>
+    <p><span data-u="3">如果可能“所有乙都是甲”，或者可能“有某个乙是甲”，那么也就可能“有某个甲是乙”；</span><span data-u="4">因为要是不可能“<em>有甲是乙</em>”，也就不可能“有乙是甲”，</span><span data-u="5">这一点前面已经证明过了。</span></p>
+   </div>
+  </section>
+  <section id="p04" aria-label="第4段　否定前提的两例">
+   <button class="ref" data-heading="否定前提的两例" aria-label="25b3–9 整段对照" aria-haspopup="dialog">25b3–9</button>
+   <div class="copy">
+    <p><span data-u="1">但在否定前提中，情况就不一样了：</span><span data-u="2">凡是因必然属于、或因并非必然不属于而被称为可能的，都同样如此，</span></p>
+    <p><span data-u="3">例如有人说，人可能不是马，或者白可能不属于任何衣服。</span><span data-u="4">因为在这两者中，前者是必然不属于，后者是并非必然属于，而且前提也同样换位：</span></p>
+   </div>
+<figure class="scopeLines" aria-label="编辑图示 · 否定词的位置">
+ <figcaption><span>编辑图示 · 否定词的位置</span><button type="button" aria-pressed="false">对照两例</button></figcaption>
+ <div class="scopeGroup" data-example="false"><span>概说　25b4</span><div lang="grc">ἐξ ἀνάγκης ὑπάρχειν</div>必然属于</div>
+ <div class="scopeGroup" data-example="false"><span>概说　25b5</span><div lang="grc"><mark>μὴ</mark> ἐξ ἀνάγκης <mark>μὴ</mark> ὑπάρχειν</div>并<mark>非</mark>必然<mark>不</mark>属于</div>
+ <div class="scopeGroup" data-example="true" hidden><span>人与马　25b7</span><div lang="grc">ἐξ ἀνάγκης <mark>οὐχ</mark> ὑπάρχει</div>必然<mark>不</mark>属于</div>
+ <div class="scopeGroup" data-example="true" hidden><span>衣服与白　25b8</span><div lang="grc"><mark>οὐκ</mark> ἀνάγκη ὑπάρχειν</div>并<mark>非</mark>必然属于</div>
+</figure>
+  </section>
+  <section id="p05" aria-label="第5段　人与马，白与衣服">
+   <button class="ref" data-heading="人与马，白与衣服" aria-label="25b9–14 整段对照" aria-haspopup="dialog">25b9–14</button>
+   <div class="copy">
+    <p><span data-u="1">如果可能“没有任何人是马”，也就可能“没有任何马是人”。</span></p>
+    <p><span data-u="2">又如果可能“没有任何衣服是白的”，也就可能“没有任何白的东西是衣服”；</span><span data-u="3">因为要是必然“<em>有某个白的东西是衣服</em>”，也就必然“有某件衣服是白的”，</span><span data-u="4">这一点前面已经证明过了。</span></p>
+    <p><span data-u="5">在特称否定前提上，也同样如此。</span></p>
+   </div>
+  </section>
+  <section id="p06" aria-label="第6段　通常与本性">
+   <button class="ref" data-heading="通常与本性" aria-label="25b14–19 整段对照" aria-haspopup="dialog">25b14–19</button>
+   <div class="copy">
+    <p><span data-u="1">而凡是因大多如此、本性使然而被称为可能的（我们正是这样界定“可能”的），在否定换位上便不再同样如此，</span><span data-u="2">而是全称否定前提不换位，特称的却换位。</span><span data-u="3">等我们讨论“可能”的时候，这一点就会清楚。</span></p>
+   </div>
+  </section>
+  <section id="p07" aria-label="第7段　表达的形式">
+   <button class="ref" data-heading="表达的形式" aria-label="25b19–25 整段对照" aria-haspopup="dialog">25b19–25</button>
+   <div class="copy">
+    <p><span data-u="1">眼下，除前面所说之外，有一点我们可以先明确：“可能不属于任何事物”或“可能不属于某个事物”，具有肯定的形式。</span></p>
+    <p><span data-u="2">因为<strong>“可能”</strong><span class="term">（<span lang="grc">ἐνδέχεται</span>）</span>与“是”处于同样的位置；而“是”无论附加在什么之上作述说，总是并且在一切情况下都构成肯定，</span><span data-u="3">例如“是‘非善’”，或“是‘非白’”，或简单地说“是‘非这个’”。</span><span data-u="4">这一点也将通过后面的内容得到证明。</span></p>
+    <p><span data-u="5">至于换位，<em>这类前提</em>与其他前提的情况将是同样的。</span></p>
+   </div>
+  </section>
+ </article></div><div id="sourceText"><div class="greekText" lang="grc"><div class="sourceName">W. D. Ross <span lang="zh-Hans">校本</span></div><span id="L25a27" class="verse"><a href="#L25a27" lang="en">25a27</a><span>Τὸν αὐτὸν δὲ τρόπον ἕξει καὶ ἐπὶ τῶν ἀναγκαίων προ<span class="breakHyphen">-</span></span></span><span id="L25a28" class="verse"><a href="#L25a28" lang="en">25a28</a><span>τάσεων. ἡ μὲν γὰρ καθόλου στερητικὴ καθόλου ἀντιστρέφει, τῶν </span></span><span id="L25a29" class="verse"><a href="#L25a29" lang="en">25a29</a><span>δὲ καταφατικῶν ἑκατέρα κατὰ μέρος. εἰ μὲν γὰρ ἀνάγκη </span></span><span id="L25a30" class="verse"><a href="#L25a30" lang="en">25a30</a><span>τὸ Α τῶι Β μηδενὶ ὑπάρχειν, ἀνάγκη καὶ τὸ Β τῶι Α μη<span class="breakHyphen">-</span></span></span><span id="L25a31" class="verse"><a href="#L25a31" lang="en">25a31</a><span>δενὶ ὑπάρχειν· εἰ γὰρ τινὶ ἐνδέχεται, καὶ τὸ Α τῶι Β τινὶ ἐν<span class="breakHyphen">-</span></span></span><span id="L25a32" class="verse"><a href="#L25a32" lang="en">25a32</a><span>δέχοιτο ἄν. εἰ δὲ ἐξ ἀνάγκης τὸ Α παντὶ ἢ τινὶ τῶι Β ὑπάρ<span class="breakHyphen">-</span></span></span><span id="L25a33" class="verse"><a href="#L25a33" lang="en">25a33</a><span>χει, καὶ τὸ Β τινὶ τῶι Α ἀνάγκη ὑπάρχειν· εἰ γὰρ μὴ </span></span><span id="L25a34" class="verse"><a href="#L25a34" lang="en">25a34</a><span>ἀνάγκη, οὐδ᾽ ἂν τὸ Α τινὶ τῶι Β ἐξ ἀνάγκης ὑπάρχοι. τὸ δ᾽ </span></span><span id="L25a35" class="verse"><a href="#L25a35" lang="en">25a35</a><span>ἐν μέρει στερητικὸν οὐκ ἀντιστρέφει, διὰ τὴν αὐτὴν αἰτίαν δι᾽ ἣν </span></span><span id="L25a36" class="verse"><a href="#L25a36" lang="en">25a36</a><span>καὶ πρότερον ἔφαμεν. </span></span><span id="L25a37" class="verse"><a href="#L25a37" lang="en">25a37</a><span>Ἐπὶ δὲ τῶν ἐνδεχομένων, ἐπειδὴ πολλαχῶς λέγεται </span></span><span id="L25a38" class="verse"><a href="#L25a38" lang="en">25a38</a><span>τὸ ἐνδέχεσθαι (καὶ γὰρ τὸ ἀναγκαῖον καὶ τὸ μὴ ἀναγκαῖον </span></span><span id="L25a39" class="verse"><a href="#L25a39" lang="en">25a39</a><span>καὶ τὸ δυνατὸν ἐνδέχεσθαι λέγομεν), ἐν μὲν τοῖς καταφατικοῖς </span></span><span id="L25a40" class="verse"><a href="#L25a40" lang="en">25a40</a><span>ὁμοίως ἕξει κατὰ τὴν ἀντιστροφὴν ἐν ἅπασιν. εἰ γὰρ τὸ Α </span></span><span id="L25b1" class="verse"><a href="#L25b1" lang="en">25b1</a><span>παντὶ ἢ τινὶ τῶι Β ἐνδέχεται, καὶ τὸ Β τινὶ τῶι Α ἐνδέχοιτο </span></span><span id="L25b2" class="verse"><a href="#L25b2" lang="en">25b2</a><span>ἄν· εἰ γὰρ μηδενί, οὐδ᾽ ἂν τὸ Α οὐδενὶ τῶι Β· δέδεικται γὰρ </span></span><span id="L25b3" class="verse"><a href="#L25b3" lang="en">25b3</a><span>τοῦτο πρότερον. ἐν δὲ τοῖς ἀποφατικοῖς οὐχ ὡσαύτως, ἀλλ᾽ </span></span><span id="L25b4" class="verse"><a href="#L25b4" lang="en">25b4</a><span>ὅσα μὲν ἐνδέχεσθαι λέγεται τῶι ἐξ ἀνάγκης ὑπάρχειν </span></span><span id="L25b5" class="verse"><a href="#L25b5" lang="en">25b5</a><span>ἢ τῶι μὴ ἐξ ἀνάγκης μὴ ὑπάρχειν, ὁμοίως, οἷον εἴ τις φαίη τὸν </span></span><span id="L25b6" class="verse"><a href="#L25b6" lang="en">25b6</a><span>ἄνθρωπον ἐνδέχεσθαι μὴ εἶναι ἵππον ἢ τὸ λευκὸν μηδενὶ ἱμα<span class="breakHyphen">-</span></span></span><span id="L25b7" class="verse"><a href="#L25b7" lang="en">25b7</a><span>τίωι ὑπάρχειν (τούτων γὰρ τὸ μὲν ἐξ ἀνάγκης οὐχ ὑπάρχει, </span></span><span id="L25b8" class="verse"><a href="#L25b8" lang="en">25b8</a><span>τὸ δὲ οὐκ ἀνάγκη ὑπάρχειν, καὶ ὁμοίως ἀντιστρέφει ἡ πρό<span class="breakHyphen">-</span></span></span><span id="L25b9" class="verse"><a href="#L25b9" lang="en">25b9</a><span>τασις· εἰ γὰρ ἐνδέχεται μηδενὶ ἀνθρώπωι ἵππον, καὶ ἄνθρω<span class="breakHyphen">-</span></span></span><span id="L25b10" class="verse"><a href="#L25b10" lang="en">25b10</a><span>πον ἐγχωρεῖ μηδενὶ ἵππωι· καὶ εἰ τὸ λευκὸν ἐγχωρεῖ μηδενὶ </span></span><span id="L25b11" class="verse"><a href="#L25b11" lang="en">25b11</a><span>ἱματίωι, καὶ τὸ ἱμάτιον ἐγχωρεῖ μηδενὶ λευκῶι· εἰ γάρ τινι </span></span><span id="L25b12" class="verse"><a href="#L25b12" lang="en">25b12</a><span>ἀνάγκη, καὶ τὸ λευκὸν ἱματίωι τινὶ ἔσται ἐξ ἀνάγκης· τοῦτο </span></span><span id="L25b13" class="verse"><a href="#L25b13" lang="en">25b13</a><span>γὰρ δέδεικται πρότερον), ὁμοίως δὲ καὶ ἐπὶ τῆς ἐν μέρει ἀπο<span class="breakHyphen">-</span></span></span><span id="L25b14" class="verse"><a href="#L25b14" lang="en">25b14</a><span>φατικῆς· ὅσα δὲ τῶι ὡς ἐπὶ τὸ πολὺ καὶ τῶι πεφυκέναι λέγεται </span></span><span id="L25b15" class="verse"><a href="#L25b15" lang="en">25b15</a><span>ἐνδέχεσθαι, καθ᾽ ὃν τρόπον διορίζομεν τὸ ἐνδεχόμενον, οὐχ </span></span><span id="L25b16" class="verse"><a href="#L25b16" lang="en">25b16</a><span>ὁμοίως ἕξει ἐν ταῖς στερητικαῖς ἀντιστροφαῖς, ἀλλ᾽ ἡ μὲν κα<span class="breakHyphen">-</span></span></span><span id="L25b17" class="verse"><a href="#L25b17" lang="en">25b17</a><span>θόλου στερητικὴ πρότασις οὐκ ἀντιστρέφει, ἡ δὲ ἐν μέρει ἀντι<span class="breakHyphen">-</span></span></span><span id="L25b18" class="verse"><a href="#L25b18" lang="en">25b18</a><span>στρέφει. τοῦτο δὲ ἔσται φανερὸν ὅταν περὶ τοῦ ἐνδεχομένου </span></span><span id="L25b19" class="verse"><a href="#L25b19" lang="en">25b19</a><span>λέγωμεν. νῦν δὲ τοσοῦτον ἡμῖν ἔστω πρὸς τοῖς εἰρημένοις δῆ<span class="breakHyphen">-</span></span></span><span id="L25b20" class="verse"><a href="#L25b20" lang="en">25b20</a><span>λον, ὅτι τὸ ἐνδέχεσθαι μηδενὶ ἢ τινὶ μὴ ὑπάρχειν καταφατι<span class="breakHyphen">-</span></span></span><span id="L25b21" class="verse"><a href="#L25b21" lang="en">25b21</a><span>κὸν ἔχει τὸ σχῆμα (τὸ γὰρ ἐνδέχεται τῶι ἔστιν ὁμοίως τάτ<span class="breakHyphen">-</span></span></span><span id="L25b22" class="verse"><a href="#L25b22" lang="en">25b22</a><span>τεται, τὸ δὲ ἔστιν, οἷς ἂν προσκατηγορῆται, κατάφασιν ἀεὶ </span></span><span id="L25b23" class="verse"><a href="#L25b23" lang="en">25b23</a><span>ποιεῖ καὶ πάντως, οἷον τὸ ἔστιν οὐκ ἀγαθόν ἢ ἔστιν οὐ λευκόν ἢ </span></span><span id="L25b24" class="verse"><a href="#L25b24" lang="en">25b24</a><span>ἁπλῶς τὸ ἔστιν οὐ τοῦτο· δειχθήσεται δὲ καὶ τοῦτο διὰ τῶν ἑπο<span class="breakHyphen">-</span></span></span><span id="L25b25" class="verse"><a href="#L25b25" lang="en">25b25</a><span>μένων), κατὰ δὲ τὰς ἀντιστροφὰς ὁμοίως ἕξουσι ταῖς ἄλλαις. </span></span></div>
 <div class="englishText" lang="en"><div class="sourceName">A. J. Jenkinson <span lang="zh-Hans">英译</span></div><p id="E1"><a href="#E1">01</a><span>The same manner of conversion will hold good also in respect of necessary premisses. The universal negative converts universally; each of the affirmatives converts into a particular. If it is necessary that no B is A, it is necessary also that no A is B. For if it is possible that some A is B, it would be possible also that some B is A. If all or some B is A of necessity, it is necessary also that some A is B: for if there were no necessity, neither would some of the Bs be A necessarily. But the particular negative does not convert, for the same reason which we have already stated.</span></p><p id="E2"><a href="#E2">02</a><span>In respect of possible premisses, since possibility is used in several senses (for we say that what is necessary and what is not necessary and what is potential is possible), affirmative statements will all convert in a manner similar to those described. For if it is possible that all or some B is A, it will be possible that some A is B. For if that were not possible, then no B could possibly be A. This has been already proved. But in negative statements the case is different. Whatever is said to be possible, either because B necessarily is A, or because B is not necessarily A, admits of conversion like other negative statements, e.g. if one should say, it is possible that man is not horse, or that no garment is white. For in the former case the one term necessarily does not belong to the other; in the latter there is no necessity that it should: and the premiss converts like other negative statements. For if it is possible for no man to be a horse, it is also admissible for no horse to be a man; and if it is admissible for no garment to be white, it is also admissible for nothing white to be a garment. For if any white thing must be a garment, then some garment will necessarily be white. This has been already proved. The particular negative also must be treated like those dealt with above. But if anything is said to be possible because it is the general rule and natural (and it is in this way we define the possible), the negative premisses can no longer be converted like the simple negatives; the universal negative premiss does not convert, and the particular does. This will be plain when we speak about the possible. At present we may take this much as clear in addition to what has been said: the statement that it is possible that no B is A or some B is not A is affirmative in form: for the expression &#x27;is possible&#x27; ranks along with &#x27;is&#x27;, and &#x27;is&#x27; makes an affirmation always and in every case, whatever the terms to which it is added, in predication, e.g. &#x27;it is not-good&#x27; or &#x27;it is not-white&#x27; or in a word &#x27;it is not-this&#x27;. But this also will be proved in the sequel. In conversion these premisses will behave like the other affirmative propositions.</span></p></div></div></div>
-<div class="notesLine"><a href="../../index.html#edition">编译说明</a><a href="#top">回到节首 ↑</a></div>
+<div class="notesLine"><a href="../../index.html#edition">编译说明</a><button id="about">版本与译校</button><a href="#top">回到节首 ↑</a></div>
 <div class="turnFoot"><a class="earlier" href="../../第一卷/第二节/index.html" title="上一节　I.2　前提的换位" aria-label="上一节　I.2　前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>上一节　I.2</small>前提的换位</span></a><a class="later" href="../../第一卷/第四节/index.html" title="下一节　I.4　第一格的成立条件与四种结论" aria-label="下一节　I.4　第一格的成立条件与四种结论"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>下一节　I.4</small>第一格的成立条件与四种结论</span></a></div></main>
 <dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>第三节　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>
 <dialog id="contents" aria-label="全书目录"><div class="drawerHead"><strong>全书目录</strong><button id="pin" aria-pressed="false">固定目录</button><button id="dismissList" aria-label="关闭目录">×</button></div><div id="shelf"></div></dialog>
+<div id="panel" role="dialog" aria-labelledby="panelTitle" tabindex="-1" hidden>
+ <div class="cap"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="关闭"><svg class="icon"><use href="#ico-close"/></svg></button></div>
+ <div id="inside" tabindex="0"></div>
+ <div id="bar"><button id="prev"><svg class="icon back"><use href="#ico-arrow"/></svg>上一处</button><button id="whole">整段对照</button><button id="next">下一处<svg class="icon"><use href="#ico-arrow"/></svg></button></div>
+</div>
+<template id="instructions">
+ <div class="manual">
+  <h3>读法</h3>
+  <p>点语句看希腊文和英译，点页行号核对整段。左右方向键可逐处读，按 Esc 或点浮窗外收起。点节名展开段落目录。</p>
+  <h3>本节图示</h3><p>切换节首三个选项，沿两条线看否定前提能否换位。中间一项取本节的人与马、衣服与白两例，特称否定依 25b13–14 的“同样”接续前文。末项只标能否换位，不为原文补写换位后的句式。第四段的图可以比较概说和举例中否定词的位置。</p>
+  <h3>译文与增补</h3>
+  <p>点线标出主要的译者补词，其他省略与展开见语句对照。甲、乙、丙对应 Α、Β、Γ。节题、段题、分段、希腊文括注和图示由编辑添加。相邻两段可以共用一个页行。</p>
+  <h3>版本与译校</h3>
+  <p>25a27–25b25，据 Bibliotheca Augustana 所录 W. D. Ross 校本，牛津，1964 年。英译据 A. J. Jenkinson 的 <i lang="en">Prior Analytics</i>，The Internet Classics Archive。</p>
+  <p>Gemini 据希腊文独立翻译，GPT 审校。中文采用第三稿。25b4–5 和 25b7–8 的否定位置依希腊文分别保留。　<a href="../../制作/精读/版本核查.md">版本核查 ↗</a></p>
+ </div>
+</template>
+<script>
+const paragraphs = [
+  {
+    "title": "必然前提",
+    "units": [
+      {
+        "zh": "在必然前提上，换位也同样如此：",
+        "gr": "Τὸν αὐτὸν δὲ τρόπον ἕξει καὶ ἐπὶ τῶν ἀναγκαίων προτάσεων.",
+        "en": "The same manner of conversion will hold good also in respect of necessary premisses.",
+        "ref": "25a27–28",
+        "note": "原句承接上一节，译者补出“换位”。旁注中的希腊文词组由编辑按主格列出。"
+      },
+      {
+        "zh": "全称否定前提作全称换位，两类肯定前提各自作特称换位。",
+        "gr": "ἡ μὲν γὰρ καθόλου στερητικὴ καθόλου ἀντιστρέφει, τῶν δὲ καταφατικῶν ἑκατέρα κατὰ μέρος.",
+        "en": "The universal negative converts universally; each of the affirmatives converts into a particular.",
+        "ref": "25a28–29",
+        "note": "两种肯定前提指全称肯定和特称肯定。"
+      },
+      {
+        "zh": "如果必然“没有任何乙是甲”，那么也必然“没有任何甲是乙”；",
+        "gr": "εἰ μὲν γὰρ ἀνάγκη τὸ Α τῶι Β μηδενὶ ὑπάρχειν, ἀνάγκη καὶ τὸ Β τῶι Α μηδενὶ ὑπάρχειν·",
+        "en": "If it is necessary that no B is A, it is necessary also that no A is B.",
+        "ref": "25a29–31"
+      },
+      {
+        "zh": "因为要是可能“有某个甲是乙”，也就可能“有某个乙是甲”。",
+        "gr": "εἰ γὰρ τινὶ ἐνδέχεται, καὶ τὸ Α τῶι Β τινὶ ἐνδέχοιτο ἄν.",
+        "en": "For if it is possible that some A is B, it would be possible also that some B is A.",
+        "ref": "25a31–32",
+        "note": "τινὶ ἐνδέχεται 承上省去词项。点线处补出假设中的甲和乙。"
+      }
+    ],
+    "ref": "25a27–32"
+  },
+  {
+    "title": "肯定与特称否定",
+    "units": [
+      {
+        "zh": "而如果必然“所有乙都是甲”，或者必然“有某个乙是甲”，那么也必然“有某个甲是乙”；",
+        "gr": "εἰ δὲ ἐξ ἀνάγκης τὸ Α παντὶ ἢ τινὶ τῶι Β ὑπάρχει, καὶ τὸ Β τινὶ τῶι Α ἀνάγκη ὑπάρχειν·",
+        "en": "If all or some B is A of necessity, it is necessary also that some A is B:",
+        "ref": "25a32–33",
+        "note": "παντὶ ἢ τινί 在原句中合写。译者分别写出全称和特称两种情形。"
+      },
+      {
+        "zh": "因为要是并非必然“有某个甲是乙”，也就并非必然“有某个乙是甲”。",
+        "gr": "εἰ γὰρ μὴ ἀνάγκη, οὐδ᾽ ἂν τὸ Α τινὶ τῶι Β ἐξ ἀνάγκης ὑπάρχοι.",
+        "en": "for if there were no necessity, neither would some of the Bs be A necessarily.",
+        "ref": "25a33–34",
+        "note": "μὴ ἀνάγκη 否定的是必然性。其后的内容承上补明。"
+      },
+      {
+        "zh": "特称否定前提则不换位，原因与我们前面所说的相同。",
+        "gr": "τὸ δ᾽ ἐν μέρει στερητικὸν οὐκ ἀντιστρέφει, διὰ τὴν αὐτὴν αἰτίαν δι᾽ ἣν καὶ πρότερον ἔφαμεν.",
+        "en": "But the particular negative does not convert, for the same reason which we have already stated.",
+        "ref": "25a34–36",
+        "note": "πρότερον（先前）可对读第二节 25a22–26 的人与动物一例。"
+      }
+    ],
+    "ref": "25a32–36"
+  },
+  {
+    "title": "可能的几种用法",
+    "units": [
+      {
+        "zh": "至于可能前提，既然“可能”有多种说法（因为我们把必然的、不必然的以及潜在的都说成是可能的），",
+        "gr": "Ἐπὶ δὲ τῶν ἐνδεχομένων, ἐπειδὴ πολλαχῶς λέγεται τὸ ἐνδέχεσθαι (καὶ γὰρ τὸ ἀναγκαῖον καὶ τὸ μὴ ἀναγκαῖον καὶ τὸ δυνατὸν ἐνδέχεσθαι λέγομεν),",
+        "en": "In respect of possible premisses, since possibility is used in several senses (for we say that what is necessary and what is not necessary and what is potential is possible),",
+        "ref": "25a37–39",
+        "note": "τὸ δυνατόν 与 ἐνδέχεσθαι 在此并见。译者参照 Jenkinson 的 potential，将前者译为“潜在的”。"
+      },
+      {
+        "zh": "肯定前提的换位便全都同样如此：",
+        "gr": "ἐν μὲν τοῖς καταφατικοῖς ὁμοίως ἕξει κατὰ τὴν ἀντιστροφὴν ἐν ἅπασιν.",
+        "en": "affirmative statements will all convert in a manner similar to those described.",
+        "ref": "25a39–40"
+      },
+      {
+        "zh": "如果可能“所有乙都是甲”，或者可能“有某个乙是甲”，那么也就可能“有某个甲是乙”；",
+        "gr": "εἰ γὰρ τὸ Α παντὶ ἢ τινὶ τῶι Β ἐνδέχεται, καὶ τὸ Β τινὶ τῶι Α ἐνδέχοιτο ἄν·",
+        "en": "For if it is possible that all or some B is A, it will be possible that some A is B.",
+        "ref": "25a40–25b2",
+        "note": "原文把 παντὶ ἢ τινί 合写。中文展开两支。"
+      },
+      {
+        "zh": "因为要是不可能“有甲是乙”，也就不可能“有乙是甲”，",
+        "gr": "εἰ γὰρ μηδενί, οὐδ᾽ ἂν τὸ Α οὐδενὶ τῶι Β·",
+        "en": "For if that were not possible, then no B could possibly be A.",
+        "ref": "25b2",
+        "note": "原文以 εἰ γὰρ μηδενί 起句，承上省略了词项和动词。中文补明这一步中假定不可能的事。"
+      },
+      {
+        "zh": "这一点前面已经证明过了。",
+        "gr": "δέδεικται γὰρ τοῦτο πρότερον.",
+        "en": "This has been already proved.",
+        "ref": "25b2–3"
+      }
+    ],
+    "ref": "25a37–25b3"
+  },
+  {
+    "title": "否定前提的两例",
+    "units": [
+      {
+        "zh": "但在否定前提中，情况就不一样了：",
+        "gr": "ἐν δὲ τοῖς ἀποφατικοῖς οὐχ ὡσαύτως, ἀλλ᾽",
+        "en": "But in negative statements the case is different.",
+        "ref": "25b3"
+      },
+      {
+        "zh": "凡是因必然属于、或因并非必然不属于而被称为可能的，都同样如此，",
+        "gr": "ὅσα μὲν ἐνδέχεσθαι λέγεται τῶι ἐξ ἀνάγκης ὑπάρχειν ἢ τῶι μὴ ἐξ ἀνάγκης μὴ ὑπάρχειν, ὁμοίως,",
+        "en": "Whatever is said to be possible, either because B necessarily is A, or because B is not necessarily A, admits of conversion like other negative statements,",
+        "ref": "25b4–5",
+        "note": "25b4–5 前一项没有否定词，后一项有两个 μή。Jenkinson 的后半句只写了 not necessarily A。比较下文 25b7–8。"
+      },
+      {
+        "zh": "例如有人说，人可能不是马，或者白可能不属于任何衣服。",
+        "gr": "οἷον εἴ τις φαίη τὸν ἄνθρωπον ἐνδέχεσθαι μὴ εἶναι ἵππον ἢ τὸ λευκὸν μηδενὶ ἱματίωι ὑπάρχειν",
+        "en": "e.g. if one should say, it is possible that man is not horse, or that no garment is white.",
+        "ref": "25b5–7"
+      },
+      {
+        "zh": "因为在这两者中，前者是必然不属于，后者是并非必然属于，而且前提也同样换位：",
+        "gr": "(τούτων γὰρ τὸ μὲν ἐξ ἀνάγκης οὐχ ὑπάρχει, τὸ δὲ οὐκ ἀνάγκη ὑπάρχειν, καὶ ὁμοίως ἀντιστρέφει ἡ πρότασις·",
+        "en": "For in the former case the one term necessarily does not belong to the other; in the latter there is no necessity that it should: and the premiss converts like other negative statements.",
+        "ref": "25b7–9",
+        "note": "25b7–8 前例用 ἐξ ἀνάγκης οὐχ ὑπάρχει，后例用 οὐκ ἀνάγκη ὑπάρχειν。两处否定词的位置都与前面的概说有别。"
+      }
+    ],
+    "ref": "25b3–9"
+  },
+  {
+    "title": "人与马，白与衣服",
+    "units": [
+      {
+        "zh": "如果可能“没有任何人是马”，也就可能“没有任何马是人”。",
+        "gr": "εἰ γὰρ ἐνδέχεται μηδενὶ ἀνθρώπωι ἵππον, καὶ ἄνθρωπον ἐγχωρεῖ μηδενὶ ἵππωι·",
+        "en": "For if it is possible for no man to be a horse, it is also admissible for no horse to be a man;",
+        "ref": "25b9–10",
+        "note": "ἐνδέχεται 与 ἐγχωρεῖ 在这里交替出现，译者都用“可能”。"
+      },
+      {
+        "zh": "又如果可能“没有任何衣服是白的”，也就可能“没有任何白的东西是衣服”；",
+        "gr": "καὶ εἰ τὸ λευκὸν ἐγχωρεῖ μηδενὶ ἱματίωι, καὶ τὸ ἱμάτιον ἐγχωρεῖ μηδενὶ λευκῶι·",
+        "en": "and if it is admissible for no garment to be white, it is also admissible for nothing white to be a garment.",
+        "ref": "25b10–11"
+      },
+      {
+        "zh": "因为要是必然“有某个白的东西是衣服”，也就必然“有某件衣服是白的”，",
+        "gr": "εἰ γάρ τινι ἀνάγκη, καὶ τὸ λευκὸν ἱματίωι τινὶ ἔσται ἐξ ἀνάγκης·",
+        "en": "For if any white thing must be a garment, then some garment will necessarily be white.",
+        "ref": "25b11–12",
+        "note": "εἰ γάρ τινι ἀνάγκη 承接上一句，补出两个词项。"
+      },
+      {
+        "zh": "这一点前面已经证明过了。",
+        "gr": "τοῦτο γὰρ δέδεικται πρότερον),",
+        "en": "This has been already proved.",
+        "ref": "25b12–13"
+      },
+      {
+        "zh": "在特称否定前提上，也同样如此。",
+        "gr": "ὁμοίως δὲ καὶ ἐπὶ τῆς ἐν μέρει ἀποφατικῆς·",
+        "en": "The particular negative also must be treated like those dealt with above.",
+        "ref": "25b13–14",
+        "note": "原文在这里仅说“同样”，没有重述换位规则。"
+      }
+    ],
+    "ref": "25b9–14"
+  },
+  {
+    "title": "通常与本性",
+    "units": [
+      {
+        "zh": "而凡是因大多如此、本性使然而被称为可能的（我们正是这样界定“可能”的），在否定换位上便不再同样如此，",
+        "gr": "ὅσα δὲ τῶι ὡς ἐπὶ τὸ πολὺ καὶ τῶι πεφυκέναι λέγεται ἐνδέχεσθαι, καθ᾽ ὃν τρόπον διορίζομεν τὸ ἐνδεχόμενον, οὐχ ὁμοίως ἕξει ἐν ταῖς στερητικαῖς ἀντιστροφαῖς,",
+        "en": "But if anything is said to be possible because it is the general rule and natural (and it is in this way we define the possible), the negative premisses can no longer be converted like the simple negatives;",
+        "ref": "25b14–16"
+      },
+      {
+        "zh": "而是全称否定前提不换位，特称的却换位。",
+        "gr": "ἀλλ᾽ ἡ μὲν καθόλου στερητικὴ πρότασις οὐκ ἀντιστρέφει, ἡ δὲ ἐν μέρει ἀντιστρέφει.",
+        "en": "the universal negative premiss does not convert, and the particular does.",
+        "ref": "25b16–18",
+        "note": "ἡ δὲ ἐν μέρει 承接前半句的否定前提。这里没有写出换位后的具体句式。"
+      },
+      {
+        "zh": "等我们讨论“可能”的时候，这一点就会清楚。",
+        "gr": "τοῦτο δὲ ἔσται φανερὸν ὅταν περὶ τοῦ ἐνδεχομένου λέγωμεν.",
+        "en": "This will be plain when we speak about the possible.",
+        "ref": "25b18–19"
+      }
+    ],
+    "ref": "25b14–19"
+  },
+  {
+    "title": "表达的形式",
+    "units": [
+      {
+        "zh": "眼下，除前面所说之外，有一点我们可以先明确：“可能不属于任何事物”或“可能不属于某个事物”，具有肯定的形式。",
+        "gr": "νῦν δὲ τοσοῦτον ἡμῖν ἔστω πρὸς τοῖς εἰρημένοις δῆλον, ὅτι τὸ ἐνδέχεσθαι μηδενὶ ἢ τινὶ μὴ ὑπάρχειν καταφατικὸν ἔχει τὸ σχῆμα",
+        "en": "At present we may take this much as clear in addition to what has been said: the statement that it is possible that no B is A or some B is not A is affirmative in form:",
+        "ref": "25b19–21",
+        "note": "原文用一个 ἐνδέχεσθαι 领起两支，没有列词项字母。第二支的 τινί 在 μή 之前，中文把“某个事物”放在“属于”之后。英译补出了 B、A。"
+      },
+      {
+        "zh": "因为“可能”与“是”处于同样的位置；而“是”无论附加在什么之上作述说，总是并且在一切情况下都构成肯定，",
+        "gr": "(τὸ γὰρ ἐνδέχεται τῶι ἔστιν ὁμοίως τάττεται, τὸ δὲ ἔστιν, οἷς ἂν προσκατηγορῆται, κατάφασιν ἀεὶ ποιεῖ καὶ πάντως,",
+        "en": "for the expression 'is possible' ranks along with 'is', and 'is' makes an affirmation always and in every case, whatever the terms to which it is added, in predication,",
+        "ref": "25b21–23"
+      },
+      {
+        "zh": "例如“是‘非善’”，或“是‘非白’”，或简单地说“是‘非这个’”。",
+        "gr": "οἷον τὸ ἔστιν οὐκ ἀγαθόν ἢ ἔστιν οὐ λευκόν ἢ ἁπλῶς τὸ ἔστιν οὐ τοῦτο·",
+        "en": "e.g. 'it is not-good' or 'it is not-white' or in a word 'it is not-this'.",
+        "ref": "25b23–24",
+        "note": "原文三例中，否定词 οὐ 或 οὐκ 都在 ἔστιν 之后。引号用来标出停顿。"
+      },
+      {
+        "zh": "这一点也将通过后面的内容得到证明。",
+        "gr": "δειχθήσεται δὲ καὶ τοῦτο διὰ τῶν ἑπομένων),",
+        "en": "But this also will be proved in the sequel.",
+        "ref": "25b24–25"
+      },
+      {
+        "zh": "至于换位，这类前提与其他前提的情况将是同样的。",
+        "gr": "κατὰ δὲ τὰς ἀντιστροφὰς ὁμοίως ἕξουσι ταῖς ἄλλαις.",
+        "en": "In conversion these premisses will behave like the other affirmative propositions.",
+        "ref": "25b25",
+        "note": "译者补出“这类前提”以接回本段开头。ταῖς ἄλλαις 只说“其他的”。英译写作 the other affirmative propositions，多明说了 affirmative。"
+      }
+    ],
+    "ref": "25b19–25"
+  }
+];
+const $ = id => document.getElementById(id);
+const panel = $('panel'), inside = $('inside');
+const sections = [...document.querySelectorAll('article section')];
+const hits = '[data-u]';
+let anchor, mode, point, returnUnit;
+function prepare(node) {
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-haspopup', 'dialog');
+  node.tabIndex = 0;
+}
+document.querySelectorAll(hits).forEach(prepare);
+const visibleUnits = () => [...document.querySelectorAll(hits)].filter(t => t.getClientRects().length);
+const paragraph = node => paragraphs[sections.indexOf(node.closest('section'))];
+function wholeText(p) {
+  const join = (key, gap=' ') => p.units.map(u => u[key]).join(gap);
+  return {zh:join('zh',''),gr:join('gr'),en:join('en')};
+}
+function reading(item) {
+  return `<p class="reading">${item.zh}</p>
+    <h3>希腊文</h3><p lang="grc">${item.gr}</p>
+    <h3>英译</h3><p lang="en">${item.en}</p>
+    ${item.note ? `<h3>译校说明</h3><p class="note">${item.note}</p>` : ''}`;
+}
+function unselect() {
+  if (!anchor) return;
+  anchor.classList.remove('selected');
+  anchor.removeAttribute('aria-expanded');
+}
+function closePanel(focus = false) {
+  if (!anchor) return;
+  unselect();
+  panel.hidden = true;
+  if (focus) anchor.focus({preventScroll: true});
+  anchor = point = returnUnit = mode = null;
+}
+function showOverflow() {
+  panel.classList.toggle('more', inside.scrollHeight - inside.scrollTop > inside.clientHeight + 2);
+}
+inside.addEventListener('scroll', showOverflow, {passive:true});
+function place() {
+  if (!anchor) return;
+  const box = anchor.getBoundingClientRect();
+  const head = document.querySelector('header').offsetHeight;
+  const floor = anchor.closest('header') ? 0 : head;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  if (box.bottom < floor || box.top > vh || !anchor.getClientRects().length) return closePanel();
+  const gap = 11;
+  const above = box.top - floor - gap * 2;
+  const below = vh - box.bottom - gap * 2;
+  const fits = Math.max(above, below);
+  const available = vh - floor - 2 * gap;
+  // Keep the selected line visible. On very short screens allow the panel to overlap it.
+  panel.classList.toggle('compact', mode === 'unit' && fits < 480);
+  panel.style.maxHeight = Math.max(110, fits >= 234 ? Math.min(fits, available) : available) + 'px';
+  showOverflow();
+  const h = panel.offsetHeight, w = panel.offsetWidth;
+  const top = below >= h || below >= above ? box.bottom + gap : box.top - h - gap;
+  const center = point == null ? box.left + box.width / 2 : point;
+  panel.style.top = Math.max(floor + gap, Math.min(vh - h - gap, top)) + 'px';
+  panel.style.left = Math.max(10, Math.min(vw - w - 10, center - w / 2)) + 'px';
+}
+function show(node, kind, x = null) {
+  unselect();
+  anchor = node;
+  mode = kind;
+  point = x;
+  anchor.classList.add('selected');
+  anchor.setAttribute('aria-expanded','true');
+  let title, content;
+  const p = paragraph(node);
+  $('bar').hidden = kind !== 'unit' && kind !== 'full';
+  panel.className = kind === 'full' || kind === 'guide' ? 'wide' : kind === 'menu' ? 'narrow' : '';
+  if (kind === 'unit' || kind === 'full') {
+    const full = kind === 'full';
+    const list = full ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+    const index = list.indexOf(node);
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === list.length - 1;
+    $('whole').textContent = full ? (returnUnit && paragraph(returnUnit) === p ? '回到所选' : '逐处对照') : '整段对照';
+    title = (full ? p.ref : p.units[node.dataset.u-1].ref) + (full ? '　整段对照' : '　语句对照');
+    content = reading(full ? wholeText(p) : p.units[node.dataset.u - 1]);
+  } else if (kind === 'menu') {
+    title = '第一卷第三节 · 段落';
+    content = '<div class="toc">'+paragraphs.map((part,i) => `<a href="#${sections[i].id}"><span>${part.ref}</span>${part.title}</a>`).join('')+'</div>';
+  } else if (kind === 'guide') {
+    title = '凡例与版本';
+    content = $('instructions').innerHTML;
+  }
+  $('panelTitle').textContent = title;
+  inside.innerHTML = content;
+  panel.hidden = false;
+  inside.scrollTop = 0;
+  place();
+  if (!panel.hidden) {
+    panel.focus({preventScroll:true});
+  }
+}
+function moveTo(node, kind) {
+  const r = node.getBoundingClientRect();
+  if (r.top < 79 || r.bottom > innerHeight-16) node.scrollIntoView({block:'center',behavior:'instant'});
+  show(node,kind);
+}
+function step(direction) {
+  const list = mode === 'full' ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+  const target = list[list.indexOf(anchor) + direction];
+  if (target) moveTo(target,mode);
+}
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('whole').onclick = () => {
+  const sec = anchor.closest('section');
+  if (mode === 'unit') {
+    returnUnit = anchor;
+    moveTo(sec.querySelector('.ref'),'full');
+  } else {
+    const back = returnUnit && sec.contains(returnUnit) ? returnUnit : sec.querySelector('[data-u]');
+    moveTo(back, 'unit');
+  }
+};
+$('dismiss').onclick = () => closePanel(true);
+document.addEventListener('click', ev => {
+  if (panel.contains(ev.target)) {
+    const link = ev.target.closest('.toc a');
+    if (link) {
+      closePanel();
+      const sec = $(link.hash.slice(1));
+      sec.querySelector('.ref').focus({preventScroll:true});
+      sec.scrollIntoView();
+    }
+    return;
+  }
+  const node = ev.target.closest(hits+',.ref,#menu,#guide,#about');
+  if (node === anchor || !node) return closePanel();
+  if (ev.detail && !getSelection().isCollapsed && getSelection().containsNode(node,true)) return;
+  returnUnit = null;
+  const kind = node.matches(hits) ? 'unit' : node.matches('.ref') ? 'full' : node.id === 'menu' ? 'menu' : 'guide';
+  show(node,kind, ev.detail ? ev.clientX : null);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const hit = ev.target.closest(hits);
+  if (hit && (ev.key === 'Enter' || ev.key === ' ')) {
+    ev.preventDefault(); hit.click(); return;
+  }
+  if (panel.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closePanel(true); return; }
+  if (['unit','full'].includes(mode) && ['ArrowLeft','ArrowRight'].includes(ev.key)) {
+    ev.preventDefault(); step(ev.key === 'ArrowLeft' ? -1 : 1);
+  }
+  if (['PageUp','PageDown','ArrowUp','ArrowDown'].includes(ev.key) && inside.scrollHeight > inside.clientHeight) {
+    ev.preventDefault();
+    const jump = ev.key.startsWith('Page') ? inside.clientHeight * .85 : 40;
+    inside.scrollBy(0, ev.key.endsWith('Down') ? jump : -jump);
+  }
+  if (ev.key === 'Tab') {
+    const controls = [...panel.querySelectorAll('button:enabled, a, #inside')].filter(n => n.getClientRects().length);
+    if ((ev.shiftKey && [panel,controls[0]].includes(ev.target)) || (!ev.shiftKey && controls.at(-1) === ev.target)) {
+      ev.preventDefault(); controls[ev.shiftKey ? controls.length-1 : 0].focus();
+    }
+  }
+});
+let scale = 0;
+function resizeText(delta) {
+  const first = sections.find(s => s.getBoundingClientRect().bottom > 70);
+  const before = first?.getBoundingClientRect().top;
+  scale = Math.min(6, Math.max(-2, scale+delta));
+  document.documentElement.style.setProperty('--offset',scale+'px');
+  $('smaller').disabled = scale <= -2;
+  $('larger').disabled = scale >= 6;
+  if (first && before < 80) window.scrollBy(0,first.getBoundingClientRect().top - before);
+  update();
+}
+$('smaller').onclick = () => resizeText(-2);
+$('larger').onclick = () => resizeText(2);
+function update() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  $('progress').style.transform = `scaleX(${Math.min(1,Math.max(0,scrollY/Math.max(1,distance)))})`;
+  if (anchor) place();
+}
+window.addEventListener('resize',update);
+window.addEventListener('scroll',update,{passive:true});
+document.fonts.ready.then(update);
 
+</script>
+<script src="../../书页/第三节图示.js"></script>
 <script src="../../书页/目录.js"></script>
 <script src="../../书页/图式.js"></script>
 <script src="../../书页/阅读.js"></script>

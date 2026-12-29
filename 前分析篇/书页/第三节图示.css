@@ -1,0 +1,24 @@
+#figure.modalities{width:100%;margin:auto;container-type:inline-size}
+.modalKinds{display:flex;justify-content:space-between;border-bottom:1px solid var(--hair)}
+.modalKinds button{font:min(4.15cqi,calc(14px + var(--offset)*.4))/1.5 var(--ui);min-height:44px;padding-inline:.3em;color:var(--soft);border-bottom:2px solid transparent}
+.modalKinds button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.modalLines{display:grid;grid-template-columns:24% 52% 24%;grid-template-rows:1fr 1fr;align-items:center;position:relative;margin-top:4px;background:radial-gradient(#aab6ce64 .75px,transparent 1px) center/4cqi 4cqi;font:min(5.1cqi,calc(19px + var(--offset)*.7))/1.5 var(--text)}
+.modalLines svg{width:100%;height:clamp(118px,34cqi,168px);grid-column:2;grid-row:1/3;fill:none;overflow:visible}
+.modalLines path{stroke:var(--blue);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1 1}
+.modalLines g+g path{stroke:var(--oxide)}
+.modalLines span{justify-self:center;background:var(--paper);padding:.15em;color:var(--blue)}
+.modalLines span:nth-child(2){grid-area:2/1;color:var(--oxide)}
+.modalLines span:nth-last-child(-n+2){font-weight:600;color:var(--ink)}
+.modalLines span:last-child{color:var(--soft)}
+.modalNote{display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance;min-height:3.5em;font:min(4.6cqi,calc(16px + var(--offset)*.6))/1.65 var(--text)}
+#figure.modalities figcaption{margin:0;border-top:1px solid var(--hair);justify-content:space-between;font-size:min(4cqi,calc(12px + var(--offset)*.4));gap:5px;letter-spacing:0}
+.modalities figcaption a{display:flex;align-items:center;min-height:42px;color:var(--blue);font:1.12em var(--text)}
+#figure.modalities #replay{margin:0;min-height:42px}
+.scopeLines{border-block:1px solid var(--hair);margin:1em 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:3%;text-align:center;break-inside:avoid}
+.scopeLines figcaption{grid-column:1/-1;justify-content:space-between;font-size:13px;letter-spacing:.02em;padding:.65em 0}
+.scopeLines button{min-height:42px;font:inherit;color:var(--blue)}
+.scopeLines [lang=grc]{font:calc(var(--size)*.95)/1.6 var(--text);padding-bottom:.7em;overflow-wrap:anywhere;letter-spacing:0}
+.scopeLines mark{background:transparent;color:var(--oxide);border-bottom:1px solid currentColor}
+.scopeLines .scopeGroup{padding:.65em 0 .75em;font:calc(16px + var(--offset)*.7)/1.7 var(--text)}
+.scopeLines .scopeGroup span{font:12px/2 var(--ui);display:block;color:var(--soft)}
+@media(max-width:520px){.scopeLines{display:block}.scopeLines figcaption{font-size:12px}.scopeLines .scopeGroup{padding:0 0 .6em}.scopeLines [lang=grc]{padding-bottom:.15em;font-size:1em}}

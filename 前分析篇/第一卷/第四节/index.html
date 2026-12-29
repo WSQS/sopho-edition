@@ -4,29 +4,978 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第一卷第四节　第一格的成立条件与四种结论 · 前分析篇</title>
+<style>
+:root{--paper:#fafaf7;--ink:#182137;--soft:#586275;--blue:#244ac0;--oxide:#bc461f;--hair:#d0d6e0;--shade:#eff2f8;--lit:#dbe6ff;--paper-top:var(--paper);--text:Classics,Song,'Noto Serif CJK SC','Songti SC',serif;--ui:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;--offset:0px;--bar:60px;--size:calc(20px + var(--offset));--edge:clamp(18px,5vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;font:inherit;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:disabled{opacity:.32;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:focus-visible,a:focus-visible{border-radius:3px}
+[hidden]{display:none!important}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.up{transform:rotate(-90deg)}.back{transform:rotate(180deg)}
+header{position:sticky;top:0;z-index:2;background:var(--paper-top);box-shadow:0 1px 0 var(--hair)}
+nav,.actions,.size,.home,.credits{display:flex;align-items:center}
+nav{max-width:1152px;padding:0 var(--edge);height:var(--bar);margin:auto;justify-content:space-between;font-size:14px}
+.home{font:600 17px var(--text);letter-spacing:.09em;white-space:nowrap}
+.home svg{width:29px;height:29px;color:var(--blue);margin-right:10px}
+.home span{font:13px var(--ui);color:var(--soft);letter-spacing:.05em;padding-left:18px;margin-left:16px;border-left:1px solid var(--hair)}
+.actions{gap:24px}.actions button{min-height:42px}
+.size{gap:1px;position:relative;padding-left:14px}
+.size:before{content:"";height:18px;border-left:1px solid var(--hair);position:absolute;left:0}
+.size button{width:39px;font:16px var(--text);gap:1px}
+.size sup{font:13px var(--ui);margin-top:-9px}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--blue);height:2px;width:100%;transform:scaleX(0);transform-origin:left}
+main{margin:auto;width:min(996px,100% - 2 * var(--edge))}
+.front{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;padding:29px 0 16px;border-bottom:1px solid var(--ink)}
+.titles{margin:0 0 24px 15%;font-family:var(--text);position:relative}
+.author{display:flex;align-items:center;gap:14px;letter-spacing:.2em;font-size:16px;color:var(--ink)}
+.author:before{content:'';width:40px;height:7px;background:radial-gradient(circle at 50% 50%,var(--oxide) 3px,transparent 3.5px),linear-gradient(var(--blue),var(--blue)) center/100% 1px no-repeat}
+h1{font:600 clamp(46px,6.45vw,72px)/1.3 var(--text);margin:12px 0 3px -.04em;letter-spacing:.075em}
+.greek-title{font:italic 25px/1.55 Classics,serif;letter-spacing:.035em;color:var(--blue)}
+.folio{display:flex;align-items:center;font:14px/1.5 var(--ui);letter-spacing:.13em;margin-top:29px}
+.folio span{margin-left:13px}.folio i{font:14px/1.1 var(--text);border-left:1px solid var(--hair);padding-left:16px;margin-left:14px;color:var(--soft);letter-spacing:.04em}
+figure{margin:0}
+#figure{width:96%;justify-self:center;max-width:500px}
+#figure>svg{display:block;width:100%;overflow:visible;user-select:none;text-anchor:middle}
+.construction{stroke:#aab6ce;stroke-width:.75}.register{stroke:#63799e;stroke-width:1.2}
+figcaption{display:flex;align-items:center;font:12px/1.6 var(--ui);letter-spacing:.045em;color:var(--soft);gap:12px}
+#figure figcaption{margin:1px 9% 0;justify-content:center}
+#figure figcaption span+span{padding-left:12px;border-left:1px solid var(--hair)}
+figcaption button{color:var(--blue);min-height:36px;gap:5px}
+figcaption button .icon{width:16px;height:16px}
+#replay{margin-left:auto}
+.legend{display:flex;align-items:center;justify-content:center;color:var(--soft);font:13px/1.5 var(--ui);letter-spacing:.04em;gap:9px;margin:19px 0 33px}
+.legend .icon{color:var(--blue);width:17px;height:17px}.legend span:before{content:'·';margin-right:9px}
+article{margin:auto;width:min(36.3em,100% - 256px);font:var(--size)/1.98 var(--text);letter-spacing:.025em}
+section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-bottom:1.9em}
+.ref{position:absolute;right:calc(100% + 30px);top:0;white-space:nowrap;font:14px/1 var(--text);height:calc(1.98 * var(--size));color:var(--blue);letter-spacing:.018em;scroll-margin-top:calc(var(--bar) + 24px)}
+.ref:after{content:'';position:absolute;width:16px;height:5px;left:calc(100% + 7px);top:calc(50% - 2px);background:radial-gradient(circle at 13px 50%,var(--blue) 2px,transparent 2.5px),linear-gradient(var(--blue),var(--blue)) left center/13px 1px no-repeat}
+.ref:before{content:attr(data-heading);font:12px/1.6 var(--ui);position:absolute;right:0;top:calc(100% - 3px);color:var(--soft);letter-spacing:.03em}
+.copy p{margin:0;text-align:justify;text-justify:inter-ideograph;line-break:strict;overflow-wrap:break-word}
+.copy p+p{margin-top:.46em}
+.word,.copy em{white-space:nowrap}
+.copy strong{font-weight:600}
+.copy p{text-wrap:pretty}
+.copy p:has(.word){text-align:left}
+.term{color:var(--blue);white-space:nowrap;font-size:.84em;letter-spacing:normal}
+.copy em{font-style:normal;text-decoration:underline dotted var(--oxide) 1.4px;text-underline-offset:.24em}
+[data-u]{cursor:pointer;border-radius:2px;transition:background-color .12s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;scroll-margin-block:calc(var(--bar) + 15px)}
+@media(hover:hover){button:not(:disabled):hover,a:hover{color:var(--blue)}[data-u]:hover,.ref:hover{background-color:#e7ecf8}#inside a:hover{background:#eff3fb}}
+[data-u].selected,button.selected{background-color:var(--lit)}
+::selection{background:#cfdffd;color:var(--ink)}
+.credits{border-top:1px solid var(--hair);padding:22px 0 38px;gap:22px;font:13px/1.8 var(--ui);color:var(--soft);flex-wrap:wrap}
+.credits>div{margin-right:auto}.credits span{color:var(--blue)}.credits a,.credits button{padding:5px 0}
+#panel{position:fixed;z-index:4;width:min(430px,100vw - 24px);display:flex;flex-direction:column;max-height:calc(100dvh - 18px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden;font:14px/1.65 var(--ui);outline:none}
+#panel.wide{width:min(535px,100vw - 24px)}
+#panel.narrow{width:min(340px,100vw - 24px)}
+.cap,#bar{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:43px;color:var(--blue)}
+.cap{border-bottom:1px solid var(--hair);padding-left:20px}
+.cap h2{font:500 14px/1.5 var(--ui);letter-spacing:.06em;margin:0}
+.cap button{width:44px;height:42px;color:var(--soft)}
+#inside{padding:17px 20px 19px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#98a8c8 transparent;overflow-wrap:anywhere}
+#inside:focus-visible{outline-offset:-3px}
+#inside h3{margin:13px 0 3px;font:13px/1.55 var(--ui);color:var(--blue);letter-spacing:.11em}
+#inside h3:first-child{margin-top:0}
+#inside p{margin:0}
+#inside .reading{font:calc(var(--size) * .92)/1.65 var(--text)}
+#inside [lang=grc]{font:calc(var(--size) * .91)/1.6 var(--text)}
+#inside p[lang=en]{font:calc(var(--size) * .8)/1.54 var(--text);color:#343f55}
+#inside .manual p,#inside .note{font:calc(14px + var(--offset) * .4)/1.8 var(--ui);color:#485266}
+#inside .manual p+p{margin-top:.48em}
+#inside mark{background:#e4ecff;color:#173790;box-shadow:inset 0 -1px #89a2ea}
+#bar{border-top:1px solid var(--hair);padding:0 13px;font-size:13px}
+#bar button{gap:4px;min-height:43px}#bar .icon{width:16px}
+#inside .toc{margin:-10px -8px}
+.toc a{display:flex;gap:12px;align-items:center;min-height:44px;padding:6px 8px;border-bottom:1px solid var(--hair)}
+.toc a:last-child{border:none}.toc span{font:13px var(--text);color:var(--blue);width:86px;flex:none}
+.end{display:flex;margin:64px auto 50px;align-items:center;justify-content:center;gap:0;color:var(--blue)}
+.end b{width:7px;height:7px;border-radius:50%;background:var(--oxide);box-shadow:-44px 0 var(--blue),44px 0 var(--blue)}
+.end:before,.end:after{content:'';width:41px;height:1px;background:var(--blue)}
+@media(max-width:1050px){
+ article{width:min(35em,100% - 155px);margin-right:3%}
+ .ref{font-size:13px}.ref:before{letter-spacing:0}
+ .titles{margin-left:8%}.greek-title{font-size:22px}
+}
+@media(max-width:840px){
+ :root{--size:calc(19px + var(--offset))}
+ article{width:min(33em,100%);margin:auto}
+ .ref{position:static;height:34px;font-size:14px;gap:12px}.ref:before{position:static;order:1}.ref:after{position:static;order:0}
+ .titles{margin-left:4%}.front{padding:20px 0 11px}.greek-title{font-size:20px}
+ .legend{margin:17px 0 20px}.home span{display:none}section{margin-bottom:1.15em}
+ .actions{gap:18px}.folio{font-size:13px;letter-spacing:.06em;gap:8px;margin-top:18px}.folio i{font-size:13px;padding-left:9px}.folio span,.folio i{margin:0}
+ #figure figcaption{margin:0 4%;gap:8px}#figure figcaption span+span{padding-left:8px}
+}
+@media(max-width:680px){
+ :root{--size:calc(18px + var(--offset));--bar:53px}
+ nav{font-size:13px}.home{font-size:15px;letter-spacing:.03em}.home svg{width:24px;height:24px;margin-right:7px}
+ .actions{gap:13px}.actions button{gap:4px}.actions .icon{width:15px;height:15px}
+ .size{padding-left:7px}.size button{width:32px;font-size:14px;gap:1px}.size sup{font-size:12px}
+ .front{display:block;padding:24px 0 7px}
+ .titles{margin:0 auto 16px;display:grid;grid-template-columns:1fr max-content;align-items:center;max-width:462px}
+ .author{font-size:13px;gap:9px;letter-spacing:.13em;grid-column:1/-1}.author:before{width:27px}
+ h1{font-size:clamp(37px,10.4vw,49px);letter-spacing:.06em;margin:6px 0 0}
+ .greek-title{font-size:clamp(16px,4.4vw,20px);letter-spacing:.02em;grid-row:3}
+ .folio{align-self:end;grid-row:2/4;grid-column:2;display:grid;grid-template-columns:max-content max-content;gap:5px 10px;margin:0 0 5px;font-size:13px}
+ .folio i{grid-column:1/3;border:none;padding:0;font-size:12px;letter-spacing:.03em}
+ #figure{width:100%;max-width:410px;margin:0 auto}#figure figcaption{margin:3px 3% 0}
+
+
+ .legend{font-size:12px;letter-spacing:0;gap:6px;margin:14px 0}.legend span:before{margin-right:6px}
+ .legend .icon{width:15px;height:15px}article{letter-spacing:.012em;line-height:1.92}
+
+ .end{margin:42px auto}.credits{gap:10px 24px}.credits>div{width:100%}
+ #inside{padding:13px 16px 16px}.cap{padding-left:16px}
+
+}
+@media(max-width:480px){.actions button>.icon{display:none}}
+@media(max-width:370px){
+ :root{--edge:14px}.home svg{width:20px}.actions{gap:9px}.size{padding-left:4px}.size button{width:29px}
+ .folio{font-size:12px;gap:5px 9px}.folio i{font-size:11px}
+ .legend{font-size:11px}
+
+ #figure figcaption{font-size:11px;letter-spacing:0;gap:5px;margin-inline:1%}#figure figcaption span+span{padding-left:6px}
+ .term{letter-spacing:-.025em}
+
+}
+@media(prefers-reduced-motion:reduce){[data-u]{transition:none}}
+#panel.compact #inside{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:9px 10px;align-items:baseline;padding-block:13px}
+#panel.compact #inside>p:first-child{grid-column:1/-1}
+#panel.compact #inside h3{font-size:12px;letter-spacing:.02em;margin:0}
+#panel.compact #inside .note{line-height:1.6}
+#panel.more #bar{box-shadow:0 -5px 9px #16265912;z-index:1}
+@media(max-height:430px){#bar,.cap{min-height:35px}#bar button,.cap button{min-height:35px;height:35px}}
+@media print{
+ header,.legend,#panel,footer,#figure{display:none!important}
+ main,article{width:auto;margin:0}.front{padding:0;display:block}.titles{margin:0 0 1em}.author,.greek-title,.folio{font-size:10pt}h1{font-size:20pt;margin:2pt 0}.folio{margin-top:4pt}
+ article{font:11pt/1.75 var(--text)}section{break-inside:avoid;margin:1em 0}.ref{position:static;height:auto}.ref::after{display:none}
+}
+
+</style>
+<link rel="stylesheet" href="../../书页/精读.css">
+<link rel="stylesheet" href="../../书页/第四节图示.css">
 <link rel="stylesheet" href="../../书页/字体.css">
 <link rel="stylesheet" href="../../书页/版式.css">
 </head>
-<body class="sectionPage baseText" data-key="I.4" data-root="../../" id="top">
+<body class="sectionPage annotated" data-key="I.4" data-root="../../" id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ico-book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4.5v14c4-1 7-1 10 1 3-2 6-2 10-1v-14C19 4 15 4 12 6v13.5"/></symbol>
+ <symbol id="ico-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+ <symbol id="ico-click" viewBox="0 0 24 24"><path d="M9 9l12 4-5 2 4 5-1 1-5-4-2 5ZM4 4l2 2M10 2v3M2 10h3M14 6l2-2M4 16l2-2"/></symbol>
+ <symbol id="ico-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+ <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M6 12h13m-6-6 6 6-6 6"/></symbol>
+ <symbol id="ico-switch" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+</svg>
 <a class="jumpText" href="#reading">跳到正文</a>
 <header class="barTop"><div class="tools">
 <button id="drawerOpen" aria-controls="contents" aria-expanded="false" aria-label="全书目录" title="全书目录"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>目录</span></button><div class="crumbs"><a href="../../index.html"><svg viewBox="0 0 32 32" class="seal" fill="none" aria-hidden="true"><path d="M3 10Q9 0 16 10M16 17Q23 7 29 17M3 22Q16 32 29 22" stroke="currentColor" stroke-width="1.75"/><g fill="currentColor"><circle cx="3" cy="10" r="2.5"/><circle cx="29" cy="17" r="2.5"/></g><path d="M16 10v7" stroke="var(--oxide)" stroke-width="1.4"/><g fill="var(--oxide)"><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="17" r="2.6"/></g></svg>前分析篇</a><a href="../index.html">第一卷</a><button id="menu" aria-haspopup="dialog" title="本节段落">第四节 ﹀</button></div>
-<div class="spring"></div><div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
+<div class="spring"></div><button id="guide" aria-haspopup="dialog">凡例</button><div class="sizes"><button id="smaller" aria-label="缩小字号">字<sup>−</sup></button><button id="larger" aria-label="放大字号">字<sup>+</sup></button></div>
 <div class="turns"><a class="earlier" href="../../第一卷/第三节/index.html" title="上一节　I.3　必然前提与可能前提的换位" aria-label="上一节　I.3　必然前提与可能前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a><a class="later" href="../../第一卷/第五节/index.html" title="下一节　I.5　第二格的成立条件与否定结论" aria-label="下一节　I.5　第二格的成立条件与否定结论"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a></div></div><div id="progress"></div></header>
 <main class="leaf"><div id="position">
 <div id="trace"></div><div class="placeTitle"><a href="../../index.html#map-I.4" title="回到全书图式">实然三段论的三格</a>
 <button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
 <div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
-<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第四节</div><h1>第一格的成立条件与四种结论</h1>
-<div class="measure">25b26 – 26b33<span>希腊文 892 词　·　英译 1,104 词</span></div></div></div>
-<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="gr" aria-pressed="true">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" >连续读</button></div>
-<div id="translation"></div><div id="sourceText"><div class="greekText" lang="grc"><div class="sourceName">W. D. Ross <span lang="zh-Hans">校本</span></div><span id="L25b26" class="verse"><a href="#L25b26" lang="en">25b26</a><span>Διωρισμένων δὲ τούτων λέγωμεν ἤδη διὰ τίνων καὶ πότε </span></span><span id="L25b27" class="verse"><a href="#L25b27" lang="en">25b27</a><span>καὶ πῶς γίνεται πᾶς συλλογισμός· ὕστερον δὲ λεκτέον περὶ </span></span><span id="L25b28" class="verse"><a href="#L25b28" lang="en">25b28</a><span>ἀποδείξεως. πρότερον δὲ περὶ συλλογισμοῦ λεκτέον ἢ περὶ </span></span><span id="L25b29" class="verse"><a href="#L25b29" lang="en">25b29</a><span>ἀποδείξεως διὰ τὸ καθόλου μᾶλλον εἶναι τὸν συλλογισμόν· </span></span><span id="L25b30" class="verse"><a href="#L25b30" lang="en">25b30</a><span>ἡ μὲν γὰρ ἀπόδειξις συλλογισμός τις, ὁ συλλογισμὸς δὲ </span></span><span id="L25b31" class="verse"><a href="#L25b31" lang="en">25b31</a><span>οὐ πᾶς ἀπόδειξις. </span></span><span id="L25b32" class="verse"><a href="#L25b32" lang="en">25b32</a><span>Ὅταν οὖν ὅροι τρεῖς οὕτως ἔχωσι πρὸς ἀλλήλους ὥστε τὸν </span></span><span id="L25b33" class="verse"><a href="#L25b33" lang="en">25b33</a><span>ἔσχατον ἐν ὅλωι εἶναι τῶι μέσωι καὶ τὸν μέσον ἐν ὅλωι τῶι πρώτωι </span></span><span id="L25b34" class="verse"><a href="#L25b34" lang="en">25b34</a><span>ἢ εἶναι ἢ μὴ εἶναι, ἀνάγκη τῶν ἄκρων εἶναι συλλογισμὸν </span></span><span id="L25b35" class="verse"><a href="#L25b35" lang="en">25b35</a><span>τέλειον. καλῶ δὲ μέσον μὲν ὁ καὶ αὐτὸ ἐν ἄλλωι καὶ ἄλλο </span></span><span id="L25b36" class="verse"><a href="#L25b36" lang="en">25b36</a><span>ἐν τούτωι ἐστίν, ὁ καὶ τῆι θέσει γίνεται μέσον· ἄκρα δὲ τὸ αὐτό </span></span><span id="L25b37" class="verse"><a href="#L25b37" lang="en">25b37</a><span>τε ἐν ἄλλωι ὂν καὶ ἐν ὧι ἄλλο ἐστίν. εἰ γὰρ τὸ Α κατὰ παν<span class="breakHyphen">-</span></span></span><span id="L25b38" class="verse"><a href="#L25b38" lang="en">25b38</a><span>τὸς τοῦ Β καὶ τὸ Β κατὰ παντὸς τοῦ Γ, ἀνάγκη τὸ Α κατὰ </span></span><span id="L25b39" class="verse"><a href="#L25b39" lang="en">25b39</a><span>παντὸς τοῦ Γ κατηγορεῖσθαι· πρότερον γὰρ εἴρηται πῶς τὸ </span></span><span id="L25b40" class="verse"><a href="#L25b40" lang="en">25b40</a><span>κατὰ παντὸς λέγομεν. ὁμοίως δὲ καὶ εἰ τὸ μὲν Α κατὰ μη<span class="breakHyphen">-</span></span></span><span id="L26a1" class="verse"><a href="#L26a1" lang="en">26a1</a><span>δενὸς τοῦ Β, τὸ δὲ Β κατὰ παντὸς τοῦ Γ, ὅτι τὸ Α οὐδενὶ τῶι </span></span><span id="L26a2" class="verse"><a href="#L26a2" lang="en">26a2</a><span>Γ ὑπάρξει. εἰ δὲ τὸ μὲν πρῶτον παντὶ τῶι μέσωι ἀκολουθεῖ, </span></span><span id="L26a3" class="verse"><a href="#L26a3" lang="en">26a3</a><span>τὸ δὲ μέσον μηδενὶ τῶι ἐσχάτωι ὑπάρχει, οὐκ ἔσται συλλογι<span class="breakHyphen">-</span></span></span><span id="L26a4" class="verse"><a href="#L26a4" lang="en">26a4</a><span>σμὸς τῶν ἄκρων· οὐδὲν γὰρ ἀναγκαῖον συμβαίνει τῶι ταῦτα </span></span><span id="L26a5" class="verse"><a href="#L26a5" lang="en">26a5</a><span>εἶναι· καὶ γὰρ παντὶ καὶ μηδενὶ ἐνδέχεται τὸ πρῶτον τῶι </span></span><span id="L26a6" class="verse"><a href="#L26a6" lang="en">26a6</a><span>ἐσχάτωι ὑπάρχειν, ὥστε οὔτε τὸ κατὰ μέρος οὔτε τὸ καθόλου γί<span class="breakHyphen">-</span></span></span><span id="L26a7" class="verse"><a href="#L26a7" lang="en">26a7</a><span>νεται ἀναγκαῖον· μηδενὸς δὲ ὄντος ἀναγκαίου διὰ τούτων οὐκ </span></span><span id="L26a8" class="verse"><a href="#L26a8" lang="en">26a8</a><span>ἔσται συλλογισμός. ὅροι τοῦ παντὶ ὑπάρχειν ζῶιον – ἄνθρωπος – </span></span><span id="L26a9" class="verse"><a href="#L26a9" lang="en">26a9</a><span>ἵππος, τοῦ μηδενὶ ζῶιον – ἄνθρωπος – λίθος. οὐδ᾽ ὅταν μήτε τὸ </span></span><span id="L26a10" class="verse"><a href="#L26a10" lang="en">26a10</a><span>πρῶτον τῶι μέσωι μήτε τὸ μέσον τῶι ἐσχάτωι μηδενὶ ὑπάρχηι, </span></span><span id="L26a11" class="verse"><a href="#L26a11" lang="en">26a11</a><span>οὐδ᾽ οὕτως ἔσται συλλογισμός. ὅροι τοῦ ὑπάρχειν ἐπιστήμη – </span></span><span id="L26a12" class="verse"><a href="#L26a12" lang="en">26a12</a><span>γραμμή – ἰατρική, τοῦ μὴ ὑπάρχειν ἐπιστήμη – γραμμή – μο<span class="breakHyphen">-</span></span></span><span id="L26a13" class="verse"><a href="#L26a13" lang="en">26a13</a><span>νάς. καθόλου μὲν οὖν ὄντων τῶν ὅρων, δῆλον ἐν τούτωι τῶι σχή<span class="breakHyphen">-</span></span></span><span id="L26a14" class="verse"><a href="#L26a14" lang="en">26a14</a><span>ματι πότε ἔσται καὶ πότε οὐκ ἔσται συλλογισμός, καὶ ὅτι ὄν<span class="breakHyphen">-</span></span></span><span id="L26a15" class="verse"><a href="#L26a15" lang="en">26a15</a><span>τος τε συλλογισμοῦ τοὺς ὅρους ἀναγκαῖον ἔχειν ὡς εἴπομεν, </span></span><span id="L26a16" class="verse"><a href="#L26a16" lang="en">26a16</a><span>ἄν θ᾽ οὕτως ἔχωσιν, ὅτι ἔσται συλλογισμός. </span></span><span id="L26a17" class="verse"><a href="#L26a17" lang="en">26a17</a><span>Εἰ δ᾽ ὁ μὲν καθόλου τῶν ὅρων ὁ δ᾽ ἐν μέρει πρὸς τὸν ἕτερον, </span></span><span id="L26a18" class="verse"><a href="#L26a18" lang="en">26a18</a><span>ὅταν μὲν τὸ καθόλου τεθῆι πρὸς τὸ μεῖζον ἄκρον ἢ κατηγορικὸν ἢ </span></span><span id="L26a19" class="verse"><a href="#L26a19" lang="en">26a19</a><span>στερητικόν, τὸ δὲ ἐν μέρει πρὸς τὸ ἔλαττον κατηγορικόν, ἀνάγ<span class="breakHyphen">-</span></span></span><span id="L26a20" class="verse"><a href="#L26a20" lang="en">26a20</a><span>κη συλλογισμὸν εἶναι τέλειον, ὅταν δὲ πρὸς τὸ ἔλαττον ἢ </span></span><span id="L26a21" class="verse"><a href="#L26a21" lang="en">26a21</a><span>καὶ ἄλλως πως ἔχωσιν οἱ ὅροι, ἀδύνατον. λέγω δὲ μεῖζον </span></span><span id="L26a22" class="verse"><a href="#L26a22" lang="en">26a22</a><span>μὲν ἄκρον ἐν ὧι τὸ μέσον ἐστίν, ἔλαττον δὲ τὸ ὑπὸ τὸ μέσον </span></span><span id="L26a23" class="verse"><a href="#L26a23" lang="en">26a23</a><span>ὄν. ὑπαρχέτω γὰρ τὸ μὲν Α παντὶ τῶι Β, τὸ δὲ Β τινὶ τῶι Γ. </span></span><span id="L26a24" class="verse"><a href="#L26a24" lang="en">26a24</a><span>οὐκοῦν εἰ ἔστι παντὸς κατηγορεῖσθαι τὸ ἐν ἀρχῆι λεχθέν, ἀνάγκη </span></span><span id="L26a25" class="verse"><a href="#L26a25" lang="en">26a25</a><span>τὸ Α τινὶ τῶι Γ ὑπάρχειν. καὶ εἰ τὸ μὲν Α μηδενὶ τῶι Β </span></span><span id="L26a26" class="verse"><a href="#L26a26" lang="en">26a26</a><span>ὑπάρχει, τὸ δὲ Β τινὶ τῶι Γ, ἀνάγκη τὸ Α τινὶ τῶι Γ μὴ </span></span><span id="L26a27" class="verse"><a href="#L26a27" lang="en">26a27</a><span>ὑπάρχειν· ὥρισται γὰρ καὶ τὸ κατὰ μηδενὸς πῶς λέγομεν· </span></span><span id="L26a28" class="verse"><a href="#L26a28" lang="en">26a28</a><span>ὥστε ἔσται συλλογισμὸς τέλειος. ὁμοίως δὲ καὶ εἰ ἀδιόριστον </span></span><span id="L26a29" class="verse"><a href="#L26a29" lang="en">26a29</a><span>εἴη τὸ Β Γ, κατηγορικὸν ὄν· ὁ γὰρ αὐτὸς ἔσται συλλογισ<span class="breakHyphen">-</span></span></span><span id="L26a30" class="verse"><a href="#L26a30" lang="en">26a30</a><span>μὸς ἀδιορίστου τε καὶ ἐν μέρει ληφθέντος. Ἐὰν δὲ πρὸς τὸ ἔλατ<span class="breakHyphen">-</span></span></span><span id="L26a31" class="verse"><a href="#L26a31" lang="en">26a31</a><span>τον ἄκρον τὸ καθόλου τεθῆι ἢ κατηγορικὸν ἢ στερητικόν, οὐκ ἔσται </span></span><span id="L26a32" class="verse"><a href="#L26a32" lang="en">26a32</a><span>συλλογισμός, οὔτε καταφατικοῦ οὔτε ἀποφατικοῦ τοῦ ἀδιορί<span class="breakHyphen">-</span></span></span><span id="L26a33" class="verse"><a href="#L26a33" lang="en">26a33</a><span>στου ἢ κατὰ μέρος ὄντος, οἷον εἰ τὸ μὲν Α τινὶ τῶι Β ὑπάρ<span class="breakHyphen">-</span></span></span><span id="L26a34" class="verse"><a href="#L26a34" lang="en">26a34</a><span>χει ἢ μὴ ὑπάρχει, τὸ δὲ Β παντὶ τῶι Γ ὑπάρχει· ὅροι τοῦ </span></span><span id="L26a35" class="verse"><a href="#L26a35" lang="en">26a35</a><span>ὑπάρχειν ἀγαθόν – ἕξις – φρόνησις, τοῦ μὴ ὑπάρχειν ἀγαθόν – ἕξις – </span></span><span id="L26a36" class="verse"><a href="#L26a36" lang="en">26a36</a><span>ἀμαθία. πάλιν εἰ τὸ μὲν Β μηδενὶ τῶι Γ, τὸ δὲ Α τινὶ τῶι Β ἢ </span></span><span id="L26a37" class="verse"><a href="#L26a37" lang="en">26a37</a><span>ὑπάρχει ἢ μὴ ὑπάρχει ἢ μὴ παντὶ ὑπάρχει, οὐδ᾽ οὕτως ἔσται </span></span><span id="L26a38" class="verse"><a href="#L26a38" lang="en">26a38</a><span>συλλογισμός. ὅροι λευκόν – ἵππος – κύκνος, λευκόν – ἵππος – κό<span class="breakHyphen">-</span></span></span><span id="L26a39" class="verse"><a href="#L26a39" lang="en">26a39</a><span>ραξ. οἱ αὐτοὶ δὲ καὶ εἰ τὸ Α Β ἀδιόριστον. Οὐδ᾽ ὅταν τὸ μὲν πρὸς </span></span><span id="L26b1" class="verse"><a href="#L26b1" lang="en">26b1</a><span>τῶι μείζονι ἄκρωι καθόλου γένηται ἢ κατηγορικὸν ἢ στερητικόν, </span></span><span id="L26b2" class="verse"><a href="#L26b2" lang="en">26b2</a><span>τὸ δὲ πρὸς τῶι ἐλάττονι στερητικὸν κατὰ μέρος, οὐκ ἔσται συλ<span class="breakHyphen">-</span></span></span><span id="L26b3" class="verse"><a href="#L26b3" lang="en">26b3</a><span>λογισμός [ἀδιορίστου τε καὶ ἐν μέρει ληφθέντοσ], οἷον εἰ τὸ μὲν </span></span><span id="L26b4" class="verse"><a href="#L26b4" lang="en">26b4</a><span>Α παντὶ τῶι Β ὑπάρχει, τὸ δὲ Β τινὶ τῶι Γ μή, ἢ εἰ μὴ </span></span><span id="L26b5" class="verse"><a href="#L26b5" lang="en">26b5</a><span>παντὶ ὑπάρχει· ὧι γὰρ ἄν τινι μὴ ὑπάρχηι τὸ μέσον, τούτωι </span></span><span id="L26b6" class="verse"><a href="#L26b6" lang="en">26b6</a><span>καὶ παντὶ καὶ οὐδενὶ ἀκολουθήσει τὸ πρῶτον. ὑποκείσθωσαν </span></span><span id="L26b7" class="verse"><a href="#L26b7" lang="en">26b7</a><span>γὰρ οἱ ὅροι ζῶιον – ἄνθρωπος – λευκόν· εἶτα καὶ ὧν μὴ κατη<span class="breakHyphen">-</span></span></span><span id="L26b8" class="verse"><a href="#L26b8" lang="en">26b8</a><span>γορεῖται λευκῶν ὁ ἄνθρωπος, εἰλήφθω κύκνος καὶ χιών· </span></span><span id="L26b9" class="verse"><a href="#L26b9" lang="en">26b9</a><span>οὐκοῦν τὸ ζῶιον τοῦ μὲν παντὸς κατηγορεῖται, τοῦ δὲ οὐδενός, ὥστε </span></span><span id="L26b10" class="verse"><a href="#L26b10" lang="en">26b10</a><span>οὐκ ἔσται συλλογισμός. πάλιν τὸ μὲν Α μηδενὶ τῶι Β ὑπαρ<span class="breakHyphen">-</span></span></span><span id="L26b11" class="verse"><a href="#L26b11" lang="en">26b11</a><span>χέτω, τὸ δὲ Β τινὶ τῶι Γ μὴ ὑπαρχέτω· καὶ οἱ ὅροι ἔστωσαν </span></span><span id="L26b12" class="verse"><a href="#L26b12" lang="en">26b12</a><span>ἄψυχον – ἄνθρωπος – λευκόν· εἶτα εἰλήφθωσαν, ὧν μὴ κατη<span class="breakHyphen">-</span></span></span><span id="L26b13" class="verse"><a href="#L26b13" lang="en">26b13</a><span>γορεῖται λευκῶν ὁ ἄνθρωπος, κύκνος καὶ χιών· τὸ γὰρ ἄψυ<span class="breakHyphen">-</span></span></span><span id="L26b14" class="verse"><a href="#L26b14" lang="en">26b14</a><span>χον τοῦ μὲν παντὸς κατηγορεῖται, τοῦ δὲ οὐδενός. ἔτι ἐπεὶ ἀδιό<span class="breakHyphen">-</span></span></span><span id="L26b15" class="verse"><a href="#L26b15" lang="en">26b15</a><span>ριστον τὸ τινὶ τῶι Γ τὸ Β μὴ ὑπάρχειν, ἀληθεύεται δέ, καὶ </span></span><span id="L26b16" class="verse"><a href="#L26b16" lang="en">26b16</a><span>εἰ μηδενὶ ὑπάρχει καὶ εἰ μὴ παντί, ὅτι τινὶ οὐχ ὑπάρχει, </span></span><span id="L26b17" class="verse"><a href="#L26b17" lang="en">26b17</a><span>ληφθέντων δὲ τοιούτων ὅρων ὥστε μηδενὶ ὑπάρχειν οὐ γίνεται </span></span><span id="L26b18" class="verse"><a href="#L26b18" lang="en">26b18</a><span>συλλογισμός (τοῦτο γὰρ εἴρηται πρότερον), φανερὸν οὖν ὅτι </span></span><span id="L26b19" class="verse"><a href="#L26b19" lang="en">26b19</a><span>τῶι οὕτως ἔχειν τοὺς ὅρους οὐκ ἔσται συλλογισμός· ἦν γὰρ ἂν </span></span><span id="L26b20" class="verse"><a href="#L26b20" lang="en">26b20</a><span>καὶ ἐπὶ τούτων. ὁμοίως δὲ δειχθήσεται καὶ εἰ τὸ καθόλου </span></span><span id="L26b21" class="verse"><a href="#L26b21" lang="en">26b21</a><span>τεθείη στερητικόν. Οὐδὲ ἐὰν ἄμφω τὰ διαστήματα κατὰ μέ<span class="breakHyphen">-</span></span></span><span id="L26b22" class="verse"><a href="#L26b22" lang="en">26b22</a><span>ρος ἢ κατηγορικῶς ἢ στερητικῶς, ἢ τὸ μὲν κατηγορικῶς τὸ δὲ </span></span><span id="L26b23" class="verse"><a href="#L26b23" lang="en">26b23</a><span>στερητικῶς λέγηται, ἢ τὸ μὲν ἀδιόριστον τὸ δὲ διωρισμένον, ἢ </span></span><span id="L26b24" class="verse"><a href="#L26b24" lang="en">26b24</a><span>ἄμφω ἀδιόριστα, οὐκ ἔσται συλλογισμὸς οὐδαμῶς. ὅροι δὲ κοινοὶ </span></span><span id="L26b25" class="verse"><a href="#L26b25" lang="en">26b25</a><span>πάντων ζῶιον – λευκόν – ἵππος, ζῶιον – λευκόν – λίθος. </span></span><span id="L26b26" class="verse"><a href="#L26b26" lang="en">26b26</a><span>Φανερὸν οὖν ἐκ τῶν εἰρημένων ὡς ἐὰν ἦι συλλογισμὸς ἐν </span></span><span id="L26b27" class="verse"><a href="#L26b27" lang="en">26b27</a><span>τούτωι τῶι σχήματι κατὰ μέρος, ὅτι ἀνάγκη τοὺς ὅρους οὕτως </span></span><span id="L26b28" class="verse"><a href="#L26b28" lang="en">26b28</a><span>ἔχειν ὡς εἴπομεν· ἄλλως γὰρ ἐχόντων οὐδαμῶς γίνεται. δῆ<span class="breakHyphen">-</span></span></span><span id="L26b29" class="verse"><a href="#L26b29" lang="en">26b29</a><span>λον δὲ καὶ ὅτι πάντες οἱ ἐν αὐτῶι συλλογισμοὶ τέλειοί εἰσι· </span></span><span id="L26b30" class="verse"><a href="#L26b30" lang="en">26b30</a><span>(πάντες γὰρ ἐπιτελοῦνται διὰ τῶν ἐξ ἀρχῆς ληφθέντων), καὶ ὅτι </span></span><span id="L26b31" class="verse"><a href="#L26b31" lang="en">26b31</a><span>πάντα τὰ προβλήματα δείκνυται διὰ τούτου τοῦ σχήματος· </span></span><span id="L26b32" class="verse"><a href="#L26b32" lang="en">26b32</a><span>καὶ γὰρ τὸ παντὶ καὶ τὸ μηδενὶ καὶ τὸ τινὶ καὶ τὸ μή τινι </span></span><span id="L26b33" class="verse"><a href="#L26b33" lang="en">26b33</a><span>ὑπάρχειν. καλῶ δὲ τὸ τοιοῦτον σχῆμα πρῶτον. </span></span></div>
+<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第四节</div><h1><span>第一格的成立条件</span><span>与四种结论</span></h1>
+<div class="measure">25b26 – 26b33<span>希腊文 892 词　·　英译 1,104 词</span></div></div><figure id="figure" class="firstFigure" aria-label="编辑图示 · 第一格，只列全称和特称前提">
+ <div class="spoken">甲、乙、丙分别记作 Α、Β、Γ。中项乙在两条前提中上下对齐，两端是甲和丙。</div>
+ <div class="terms">
+  <div class="majorPremise">
+   <label>大前提<select name="major" aria-describedby="majorPhrase">
+    <option value="all">全称肯定</option><option value="none">全称否定</option>
+    <option value="some">特称肯定</option><option value="someNot">特称否定</option>
+   </select></label>
+   <div class="relation">
+    <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="term" aria-hidden="true">Α</span><span id="majorPhrase">所有乙都是甲</span><span class="term middle" aria-hidden="true">Β</span>
+   </div>
+  </div>
+  <div class="minorPremise">
+   <label>小前提<select name="minor" aria-describedby="minorPhrase">
+    <option value="all">全称肯定</option><option value="none">全称否定</option>
+    <option value="some">特称肯定</option><option value="someNot">特称否定</option>
+   </select></label>
+   <div class="joint" aria-hidden="true"></div>
+   <div class="relation">
+    <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="term middle" aria-hidden="true">Β</span><span id="minorPhrase">所有丙都是乙</span><span class="term" aria-hidden="true">Γ</span>
+   </div>
+  </div>
+  <div class="outcome" role="status" aria-atomic="true">
+   <div class="kind">结论 · 全称肯定</div>
+   <div class="relation">
+    <span class="term" aria-hidden="true">Α</span><span class="verdict">所有丙都是甲</span><span class="term" aria-hidden="true">Γ</span>
+    <svg class="fan" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+   </div>
+  </div>
+ </div>
+ <figcaption>
+  <span>编辑图示 · 第一格</span>
+  <a class="readCase" href="#p03">读论证 ↘</a>
+  <a class="caseSource" href="#L25b37" aria-label="读希腊原文">原文 <span>25b37–39</span></a>
+  <button type="button" id="replay" aria-label="重播第一格图示" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg>重播</button>
+ </figcaption>
+</figure>
+</div>
+<div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">中文精读</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
+<div id="translation"><div class="legend"><svg class="icon"><use href="#ico-click"/></svg>点正文看希腊文与英译<span>点页行号看整段</span></div>
+ <article aria-label="第四节中文试译">
+  <section id="p01" aria-label="第1段　先谈三段论">
+   <button class="ref" data-heading="先谈三段论" aria-label="25b26–31 整段对照" aria-haspopup="dialog">25b26–31</button>
+   <div class="copy">
+    <p><span data-u="1">既已作出这些区分，我们现在就来谈谈，一切三段论是通过什么、在什么条件下以及如何形成的；至于证明，则须在之后讨论。</span><span data-u="2">之所以应当先讨论三段论，再讨论证明，是因为三段论更为普遍：</span><span data-u="3">证明是一种三段论，但并非所有三段论都是证明。</span></p>
+   </div>
+  </section>
+  <section id="p02" aria-label="第2段　中项与两端">
+   <button class="ref" data-heading="中项与两端" aria-label="25b32–37 整段对照" aria-haspopup="dialog">25b32–37</button>
+   <div class="copy">
+    <p><span data-u="1">那么，设三个词项彼此处于如下关系：末项整个包含在中项之中；中项则要么整个包含在首项之中，要么完全不包含在首项之中。只要如此，两个端项之间就必然形成一个完全的三段论。</span></p>
+    <p><span data-u="2">我所说的<strong>中项</strong><span class="term">（<span lang="grc">μέσον</span>）</span>，是指自身包含在另一项之中、又有另一项包含在它之中的词项，它在位置上也居中；</span><span data-u="3">我所说的<strong>端项</strong><span class="term">（<span lang="grc">ἄκρα</span>）</span>，则指自身包含在另一项之中的词项，以及有另一项包含在其中的词项。</span></p>
+   </div>
+  </section>
+  <section id="p03" aria-label="第3段　两个全称前提">
+   <button class="ref" data-heading="两个全称前提" aria-label="25b37–26a2 整段对照" aria-haspopup="dialog">25b37–26a2</button>
+   <div class="copy">
+    <p><span data-u="1">如果甲谓述于全体乙，且乙谓述于全体丙，那么甲谓述于全体丙就是必然的；</span><span data-u="2">因为先前已经说明过，我们是在什么意义上说“谓述于全体”的。</span></p>
+    <p><span data-u="3">同样，如果甲不谓述于任何乙，而乙谓述于全体丙，那么必然没有任何丙是甲。</span></p>
+   </div>
+  </section>
+  <section id="p04" aria-label="第4段　动物、人与马或石">
+   <button class="ref" data-heading="动物、人与马或石" aria-label="26a2–9 整段对照" aria-haspopup="dialog">26a2–9</button>
+   <div class="copy">
+    <p><span data-u="1">但如果首项属于中项的全部，而中项完全不属于末项，两个端项之间就不会形成三段论。</span><span data-u="2">因为仅凭词项处于这样的关系，不会必然得出任何<em>结论</em>：</span><span data-u="3">首项既可能属于末项的全部，也可能完全不属于末项，因此无论特称还是全称结论，都不是必然的。</span><span data-u="4">既然没有任何必然结论，通过这些<em>前提</em>就不会形成三段论。</span></p>
+    <p><span data-u="5">表示属于全部的词项是：动物、人、马；表示完全不属于的词项是：动物、人、石头。</span></p>
+   </div>
+  </section>
+  <section id="p05" aria-label="第5段　两个否定前提">
+   <button class="ref" data-heading="两个否定前提" aria-label="26a9–13 整段对照" aria-haspopup="dialog">26a9–13</button>
+   <div class="copy">
+    <p><span data-u="1">当首项完全不属于中项、中项也完全不属于末项时，同样不会形成三段论。</span></p>
+    <p><span data-u="2">表示属于的词项是：科学、线、医学；表示不属于的词项是：科学、线、单位。</span></p>
+   </div>
+  </section>
+  <section id="p06" aria-label="第6段　全称情形小结">
+   <button class="ref" data-heading="全称情形小结" aria-label="26a13–16 整段对照" aria-haspopup="dialog">26a13–16</button>
+   <div class="copy">
+    <p><span data-u="1">那么，当词项之间都是全称关系时，这一格在什么条件下会形成三段论、什么条件下不会，已经清楚了；</span><span data-u="2">同样清楚的是：如果有三段论，词项就必然处于我们所说的关系之中；反过来，如果词项处于这种关系之中，就会形成三段论。</span></p>
+   </div>
+  </section>
+  <section id="p07" aria-label="第7段　一个全称一个特称">
+   <button class="ref" data-heading="一个全称一个特称" aria-label="26a17–23 整段对照" aria-haspopup="dialog">26a17–23</button>
+   <div class="copy">
+    <p><span data-u="1">如果<em>两条前提</em>中一条全称、一条特称：全称前提放在大项一边，肯定或否定皆可；特称前提放在小项一边，而且是肯定的，这时就必然形成一个完全的三段论；</span><span data-u="2">但如果全称前提放在小项一边，或者词项处于其他任何关系，就不可能<em>形成三段论</em>。</span></p>
+    <p><span data-u="3">我所说的<strong>大项</strong><span class="term">（<span lang="grc">μεῖζον ἄκρον</span>）</span>，是指中项包含在其中的端项；<strong>小项</strong><span class="term">（<span lang="grc">ἔλαττον ἄκρον</span>）</span>，则指处于中项之下的端项。</span></p>
+   </div>
+  </section>
+  <section id="p08" aria-label="第8段　两种特称结论">
+   <button class="ref" data-heading="两种特称结论" aria-label="26a23–30 整段对照" aria-haspopup="dialog">26a23–30</button>
+   <div class="copy">
+    <p><span data-u="1">设所有乙都是甲，并且有些丙是乙。</span><span data-u="2">那么，如果“谓述于全体”就是开头所说的意思，就必然有些丙是甲。</span></p>
+    <p><span data-u="3">又如果没有任何乙是甲，而有些丙是乙，就必然有些丙不是甲；</span><span data-u="4">因为我们在什么意义上说“谓述于无一”，也已经界定过了；</span><span data-u="5">因此就会形成一个完全的三段论。</span></p>
+    <p><span data-u="6">同样，如果<em>前提</em>乙丙是不定的，只要它是肯定的，情形也是如此；因为无论将其取为不定的还是特称的，都会得到同一个三段论。</span></p>
+   </div>
+  </section>
+  <section id="p09" aria-label="第9段　小前提全称肯定">
+   <button class="ref" data-heading="小前提全称肯定" aria-label="26a30–36 整段对照" aria-haspopup="dialog">26a30–36</button>
+   <div class="copy">
+    <p><span data-u="1">但如果全称前提放在小项一边，肯定或否定皆可；<em>另一条前提</em>是不定的或特称的，同样肯定或否定皆可，这样都不会形成三段论：</span><span data-u="2">例如，前提是“有些乙是甲”或“有些乙不是甲”，同时“所有丙都是乙”。</span></p>
+    <p><span data-u="3">表示属于的词项是：善、状态、明智；表示不属于的词项是：善、状态、无知。</span></p>
+   </div>
+  </section>
+  <section id="p10" aria-label="第10段　小前提全称否定">
+   <button class="ref" data-heading="小前提全称否定" aria-label="26a36–39 整段对照" aria-haspopup="dialog">26a36–39</button>
+   <div class="copy">
+    <p><span data-u="1">又如果“没有任何丙是乙”，而另一条前提是“有些乙是甲”、“有些乙不是甲”或“并非所有乙都是甲”，这样也不会形成三段论。</span></p>
+    <p><span data-u="2">词项是：白色、马、天鹅；白色、马、乌鸦。</span><span data-u="3">如果<em>前提</em>甲乙是不定的，所用的词项也相同。</span></p>
+   </div>
+  </section>
+  <section id="p11" aria-label="第11段　小前提特称否定">
+   <button class="ref" data-heading="小前提特称否定" aria-label="26a39–26b6 整段对照" aria-haspopup="dialog">26a39–26b6</button>
+   <div class="copy">
+    <p><span data-u="1">同样，如果大项一边是全称前提，肯定或否定皆可；小项一边是特称否定前提，这样也不会形成三段论：</span></p>
+    <p><span data-u="2">例如，“所有乙都是甲”，而另一条前提是“有些丙不是乙”或“并非所有丙都是乙”。</span><span data-u="3">因为对于<em>某一词项</em>，只要中项不属于其中的某些事物，首项就既可能属于这一词项的全部，也可能完全不属于它。</span></p>
+   </div>
+  </section>
+  <section id="p12" aria-label="第12段　天鹅与雪">
+   <button class="ref" data-heading="天鹅与雪" aria-label="26b6–14 整段对照" aria-haspopup="dialog">26b6–14</button>
+   <div class="copy">
+    <p><span data-u="1">设词项为：动物、人、白色；</span><span data-u="2">接着，在“人”所不谓述的白色事物中，取天鹅和雪；</span><span data-u="3">那么，“动物”谓述于其中一者的全体，而完全不谓述于另一者，因此不会形成三段论。</span></p>
+    <p><span data-u="4">再设没有任何乙是甲，而有些丙不是乙；</span><span data-u="5">并且设词项为：无生命之物、人、白色；</span><span data-u="6">接着，在“人”所不谓述的白色事物中，取天鹅和雪；</span><span data-u="7">“无生命之物”谓述于其中一者的全体，而完全不谓述于另一者。</span></p>
+   </div>
+<figure class="whiteThings" aria-label="编辑图示 · 原例中的天鹅与雪">
+ <figcaption><span>编辑图示 · 天鹅与雪</span><a href="#L26b6">26b6–14 ↗</a></figcaption>
+ <div role="group" aria-label="选首项"><span>首项</span><button type="button" aria-pressed="true">动物</button><button type="button" aria-pressed="false">无生命之物</button></div>
+ <div class="whiteJoint">白的东西中，人以外的两个例子</div>
+ <svg viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true" fill="none"><path d="M200 1C200 33 100 18 100 52"/><path d="M200 1C200 33 300 18 300 52"/></svg>
+ <div class="instances" aria-live="polite" aria-atomic="true">
+  <div><span lang="grc">κύκνος</span>天鹅<strong>是动物</strong></div>
+  <div><span lang="grc">χιών</span>雪<strong>不是动物</strong></div>
+ </div>
+</figure>
+  </section>
+  <section id="p13" aria-label="第13段　回看全称否定">
+   <button class="ref" data-heading="回看全称否定" aria-label="26b14–21 整段对照" aria-haspopup="dialog">26b14–21</button>
+   <div class="copy">
+    <p><span data-u="1">此外，“有些丙不是乙”这一说法是不定的：无论是“没有任何丙是乙”，还是“并非所有丙都是乙”，“有些丙不是乙”都为真。</span><span data-u="2">然而，如果所取的词项使得“没有任何丙是乙”，就不会形成三段论，这一点先前已经说过了。</span></p>
+    <p><span data-u="3">因此显然，仅凭词项处于这种关系，不会形成三段论；否则，取<em>上述“没有任何丙是乙”的</em>那些词项，也就同样会有三段论了。</span><span data-u="4">如果把全称<em>前提</em>设为否定的，也可以同样加以证明。</span></p>
+   </div>
+  </section>
+  <section id="p14" aria-label="第14段　特称与不定">
+   <button class="ref" data-heading="特称与不定" aria-label="26b21–25 整段对照" aria-haspopup="dialog">26b21–25</button>
+   <div class="copy">
+    <p><span data-u="1">同样，以下情形也绝不会形成三段论：两条前提都是特称的，无论都肯定、都否定，还是一个肯定、一个否定；或者一条不定、一条有定；或者两条都不定。</span></p>
+    <p><span data-u="2">适用于以上所有情形的共同词项是：动物、白色、马；动物、白色、石头。</span></p>
+   </div>
+  </section>
+  <section id="p15" aria-label="第15段　第一格的命名">
+   <button class="ref" data-heading="第一格的命名" aria-label="26b26–33 整段对照" aria-haspopup="dialog">26b26–33</button>
+   <div class="copy">
+    <p><span data-u="1">那么，从以上所述可以清楚地看出，如果这一格中有<em>结论为</em>特称的三段论，词项就必然处于我们所说的关系之中；因为如果词项处于其他关系，绝不会形成三段论。</span></p>
+    <p><span data-u="2">同样清楚的是，这一格中的所有三段论都是完全的三段论（因为它们全都是通过最初所取的前提而完成的）；</span><span data-u="3">而且，一切论题都能通过这一格得到证明。因为无论是属于全部、完全不属于，还是属于其中的某些、不属于其中的某些，<em>全都能通过它得到证明</em>。</span></p>
+    <p><span data-u="4">我把这样的格称为<strong>第一格</strong><span class="term">（<span lang="grc">πρῶτον σχῆμα</span>）</span>。</span></p>
+   </div>
+  </section>
+ </article></div><div id="sourceText"><div class="greekText" lang="grc"><div class="sourceName">W. D. Ross <span lang="zh-Hans">校本</span></div><span id="L25b26" class="verse"><a href="#L25b26" lang="en">25b26</a><span>Διωρισμένων δὲ τούτων λέγωμεν ἤδη διὰ τίνων καὶ πότε </span></span><span id="L25b27" class="verse"><a href="#L25b27" lang="en">25b27</a><span>καὶ πῶς γίνεται πᾶς συλλογισμός· ὕστερον δὲ λεκτέον περὶ </span></span><span id="L25b28" class="verse"><a href="#L25b28" lang="en">25b28</a><span>ἀποδείξεως. πρότερον δὲ περὶ συλλογισμοῦ λεκτέον ἢ περὶ </span></span><span id="L25b29" class="verse"><a href="#L25b29" lang="en">25b29</a><span>ἀποδείξεως διὰ τὸ καθόλου μᾶλλον εἶναι τὸν συλλογισμόν· </span></span><span id="L25b30" class="verse"><a href="#L25b30" lang="en">25b30</a><span>ἡ μὲν γὰρ ἀπόδειξις συλλογισμός τις, ὁ συλλογισμὸς δὲ </span></span><span id="L25b31" class="verse"><a href="#L25b31" lang="en">25b31</a><span>οὐ πᾶς ἀπόδειξις. </span></span><span id="L25b32" class="verse"><a href="#L25b32" lang="en">25b32</a><span>Ὅταν οὖν ὅροι τρεῖς οὕτως ἔχωσι πρὸς ἀλλήλους ὥστε τὸν </span></span><span id="L25b33" class="verse"><a href="#L25b33" lang="en">25b33</a><span>ἔσχατον ἐν ὅλωι εἶναι τῶι μέσωι καὶ τὸν μέσον ἐν ὅλωι τῶι πρώτωι </span></span><span id="L25b34" class="verse"><a href="#L25b34" lang="en">25b34</a><span>ἢ εἶναι ἢ μὴ εἶναι, ἀνάγκη τῶν ἄκρων εἶναι συλλογισμὸν </span></span><span id="L25b35" class="verse"><a href="#L25b35" lang="en">25b35</a><span>τέλειον. καλῶ δὲ μέσον μὲν ὁ καὶ αὐτὸ ἐν ἄλλωι καὶ ἄλλο </span></span><span id="L25b36" class="verse"><a href="#L25b36" lang="en">25b36</a><span>ἐν τούτωι ἐστίν, ὁ καὶ τῆι θέσει γίνεται μέσον· ἄκρα δὲ τὸ αὐτό </span></span><span id="L25b37" class="verse"><a href="#L25b37" lang="en">25b37</a><span>τε ἐν ἄλλωι ὂν καὶ ἐν ὧι ἄλλο ἐστίν. εἰ γὰρ τὸ Α κατὰ παν<span class="breakHyphen">-</span></span></span><span id="L25b38" class="verse"><a href="#L25b38" lang="en">25b38</a><span>τὸς τοῦ Β καὶ τὸ Β κατὰ παντὸς τοῦ Γ, ἀνάγκη τὸ Α κατὰ </span></span><span id="L25b39" class="verse"><a href="#L25b39" lang="en">25b39</a><span>παντὸς τοῦ Γ κατηγορεῖσθαι· πρότερον γὰρ εἴρηται πῶς τὸ </span></span><span id="L25b40" class="verse"><a href="#L25b40" lang="en">25b40</a><span>κατὰ παντὸς λέγομεν. ὁμοίως δὲ καὶ εἰ τὸ μὲν Α κατὰ μη<span class="breakHyphen">-</span></span></span><span id="L26a1" class="verse"><a href="#L26a1" lang="en">26a1</a><span>δενὸς τοῦ Β, τὸ δὲ Β κατὰ παντὸς τοῦ Γ, ὅτι τὸ Α οὐδενὶ τῶι </span></span><span id="L26a2" class="verse"><a href="#L26a2" lang="en">26a2</a><span>Γ ὑπάρξει. εἰ δὲ τὸ μὲν πρῶτον παντὶ τῶι μέσωι ἀκολουθεῖ, </span></span><span id="L26a3" class="verse"><a href="#L26a3" lang="en">26a3</a><span>τὸ δὲ μέσον μηδενὶ τῶι ἐσχάτωι ὑπάρχει, οὐκ ἔσται συλλογι<span class="breakHyphen">-</span></span></span><span id="L26a4" class="verse"><a href="#L26a4" lang="en">26a4</a><span>σμὸς τῶν ἄκρων· οὐδὲν γὰρ ἀναγκαῖον συμβαίνει τῶι ταῦτα </span></span><span id="L26a5" class="verse"><a href="#L26a5" lang="en">26a5</a><span>εἶναι· καὶ γὰρ παντὶ καὶ μηδενὶ ἐνδέχεται τὸ πρῶτον τῶι </span></span><span id="L26a6" class="verse"><a href="#L26a6" lang="en">26a6</a><span>ἐσχάτωι ὑπάρχειν, ὥστε οὔτε τὸ κατὰ μέρος οὔτε τὸ καθόλου γί<span class="breakHyphen">-</span></span></span><span id="L26a7" class="verse"><a href="#L26a7" lang="en">26a7</a><span>νεται ἀναγκαῖον· μηδενὸς δὲ ὄντος ἀναγκαίου διὰ τούτων οὐκ </span></span><span id="L26a8" class="verse"><a href="#L26a8" lang="en">26a8</a><span>ἔσται συλλογισμός. ὅροι τοῦ παντὶ ὑπάρχειν ζῶιον – ἄνθρωπος – </span></span><span id="L26a9" class="verse"><a href="#L26a9" lang="en">26a9</a><span>ἵππος, τοῦ μηδενὶ ζῶιον – ἄνθρωπος – λίθος. οὐδ᾽ ὅταν μήτε τὸ </span></span><span id="L26a10" class="verse"><a href="#L26a10" lang="en">26a10</a><span>πρῶτον τῶι μέσωι μήτε τὸ μέσον τῶι ἐσχάτωι μηδενὶ ὑπάρχηι, </span></span><span id="L26a11" class="verse"><a href="#L26a11" lang="en">26a11</a><span>οὐδ᾽ οὕτως ἔσται συλλογισμός. ὅροι τοῦ ὑπάρχειν ἐπιστήμη – </span></span><span id="L26a12" class="verse"><a href="#L26a12" lang="en">26a12</a><span>γραμμή – ἰατρική, τοῦ μὴ ὑπάρχειν ἐπιστήμη – γραμμή – μο<span class="breakHyphen">-</span></span></span><span id="L26a13" class="verse"><a href="#L26a13" lang="en">26a13</a><span>νάς. καθόλου μὲν οὖν ὄντων τῶν ὅρων, δῆλον ἐν τούτωι τῶι σχή<span class="breakHyphen">-</span></span></span><span id="L26a14" class="verse"><a href="#L26a14" lang="en">26a14</a><span>ματι πότε ἔσται καὶ πότε οὐκ ἔσται συλλογισμός, καὶ ὅτι ὄν<span class="breakHyphen">-</span></span></span><span id="L26a15" class="verse"><a href="#L26a15" lang="en">26a15</a><span>τος τε συλλογισμοῦ τοὺς ὅρους ἀναγκαῖον ἔχειν ὡς εἴπομεν, </span></span><span id="L26a16" class="verse"><a href="#L26a16" lang="en">26a16</a><span>ἄν θ᾽ οὕτως ἔχωσιν, ὅτι ἔσται συλλογισμός. </span></span><span id="L26a17" class="verse"><a href="#L26a17" lang="en">26a17</a><span>Εἰ δ᾽ ὁ μὲν καθόλου τῶν ὅρων ὁ δ᾽ ἐν μέρει πρὸς τὸν ἕτερον, </span></span><span id="L26a18" class="verse"><a href="#L26a18" lang="en">26a18</a><span>ὅταν μὲν τὸ καθόλου τεθῆι πρὸς τὸ μεῖζον ἄκρον ἢ κατηγορικὸν ἢ </span></span><span id="L26a19" class="verse"><a href="#L26a19" lang="en">26a19</a><span>στερητικόν, τὸ δὲ ἐν μέρει πρὸς τὸ ἔλαττον κατηγορικόν, ἀνάγ<span class="breakHyphen">-</span></span></span><span id="L26a20" class="verse"><a href="#L26a20" lang="en">26a20</a><span>κη συλλογισμὸν εἶναι τέλειον, ὅταν δὲ πρὸς τὸ ἔλαττον ἢ </span></span><span id="L26a21" class="verse"><a href="#L26a21" lang="en">26a21</a><span>καὶ ἄλλως πως ἔχωσιν οἱ ὅροι, ἀδύνατον. λέγω δὲ μεῖζον </span></span><span id="L26a22" class="verse"><a href="#L26a22" lang="en">26a22</a><span>μὲν ἄκρον ἐν ὧι τὸ μέσον ἐστίν, ἔλαττον δὲ τὸ ὑπὸ τὸ μέσον </span></span><span id="L26a23" class="verse"><a href="#L26a23" lang="en">26a23</a><span>ὄν. ὑπαρχέτω γὰρ τὸ μὲν Α παντὶ τῶι Β, τὸ δὲ Β τινὶ τῶι Γ. </span></span><span id="L26a24" class="verse"><a href="#L26a24" lang="en">26a24</a><span>οὐκοῦν εἰ ἔστι παντὸς κατηγορεῖσθαι τὸ ἐν ἀρχῆι λεχθέν, ἀνάγκη </span></span><span id="L26a25" class="verse"><a href="#L26a25" lang="en">26a25</a><span>τὸ Α τινὶ τῶι Γ ὑπάρχειν. καὶ εἰ τὸ μὲν Α μηδενὶ τῶι Β </span></span><span id="L26a26" class="verse"><a href="#L26a26" lang="en">26a26</a><span>ὑπάρχει, τὸ δὲ Β τινὶ τῶι Γ, ἀνάγκη τὸ Α τινὶ τῶι Γ μὴ </span></span><span id="L26a27" class="verse"><a href="#L26a27" lang="en">26a27</a><span>ὑπάρχειν· ὥρισται γὰρ καὶ τὸ κατὰ μηδενὸς πῶς λέγομεν· </span></span><span id="L26a28" class="verse"><a href="#L26a28" lang="en">26a28</a><span>ὥστε ἔσται συλλογισμὸς τέλειος. ὁμοίως δὲ καὶ εἰ ἀδιόριστον </span></span><span id="L26a29" class="verse"><a href="#L26a29" lang="en">26a29</a><span>εἴη τὸ Β Γ, κατηγορικὸν ὄν· ὁ γὰρ αὐτὸς ἔσται συλλογισ<span class="breakHyphen">-</span></span></span><span id="L26a30" class="verse"><a href="#L26a30" lang="en">26a30</a><span>μὸς ἀδιορίστου τε καὶ ἐν μέρει ληφθέντος. Ἐὰν δὲ πρὸς τὸ ἔλατ<span class="breakHyphen">-</span></span></span><span id="L26a31" class="verse"><a href="#L26a31" lang="en">26a31</a><span>τον ἄκρον τὸ καθόλου τεθῆι ἢ κατηγορικὸν ἢ στερητικόν, οὐκ ἔσται </span></span><span id="L26a32" class="verse"><a href="#L26a32" lang="en">26a32</a><span>συλλογισμός, οὔτε καταφατικοῦ οὔτε ἀποφατικοῦ τοῦ ἀδιορί<span class="breakHyphen">-</span></span></span><span id="L26a33" class="verse"><a href="#L26a33" lang="en">26a33</a><span>στου ἢ κατὰ μέρος ὄντος, οἷον εἰ τὸ μὲν Α τινὶ τῶι Β ὑπάρ<span class="breakHyphen">-</span></span></span><span id="L26a34" class="verse"><a href="#L26a34" lang="en">26a34</a><span>χει ἢ μὴ ὑπάρχει, τὸ δὲ Β παντὶ τῶι Γ ὑπάρχει· ὅροι τοῦ </span></span><span id="L26a35" class="verse"><a href="#L26a35" lang="en">26a35</a><span>ὑπάρχειν ἀγαθόν – ἕξις – φρόνησις, τοῦ μὴ ὑπάρχειν ἀγαθόν – ἕξις – </span></span><span id="L26a36" class="verse"><a href="#L26a36" lang="en">26a36</a><span>ἀμαθία. πάλιν εἰ τὸ μὲν Β μηδενὶ τῶι Γ, τὸ δὲ Α τινὶ τῶι Β ἢ </span></span><span id="L26a37" class="verse"><a href="#L26a37" lang="en">26a37</a><span>ὑπάρχει ἢ μὴ ὑπάρχει ἢ μὴ παντὶ ὑπάρχει, οὐδ᾽ οὕτως ἔσται </span></span><span id="L26a38" class="verse"><a href="#L26a38" lang="en">26a38</a><span>συλλογισμός. ὅροι λευκόν – ἵππος – κύκνος, λευκόν – ἵππος – κό<span class="breakHyphen">-</span></span></span><span id="L26a39" class="verse"><a href="#L26a39" lang="en">26a39</a><span>ραξ. οἱ αὐτοὶ δὲ καὶ εἰ τὸ Α Β ἀδιόριστον. Οὐδ᾽ ὅταν τὸ μὲν πρὸς </span></span><span id="L26b1" class="verse"><a href="#L26b1" lang="en">26b1</a><span>τῶι μείζονι ἄκρωι καθόλου γένηται ἢ κατηγορικὸν ἢ στερητικόν, </span></span><span id="L26b2" class="verse"><a href="#L26b2" lang="en">26b2</a><span>τὸ δὲ πρὸς τῶι ἐλάττονι στερητικὸν κατὰ μέρος, οὐκ ἔσται συλ<span class="breakHyphen">-</span></span></span><span id="L26b3" class="verse"><a href="#L26b3" lang="en">26b3</a><span>λογισμός [ἀδιορίστου τε καὶ ἐν μέρει ληφθέντοσ], οἷον εἰ τὸ μὲν </span></span><span id="L26b4" class="verse"><a href="#L26b4" lang="en">26b4</a><span>Α παντὶ τῶι Β ὑπάρχει, τὸ δὲ Β τινὶ τῶι Γ μή, ἢ εἰ μὴ </span></span><span id="L26b5" class="verse"><a href="#L26b5" lang="en">26b5</a><span>παντὶ ὑπάρχει· ὧι γὰρ ἄν τινι μὴ ὑπάρχηι τὸ μέσον, τούτωι </span></span><span id="L26b6" class="verse"><a href="#L26b6" lang="en">26b6</a><span>καὶ παντὶ καὶ οὐδενὶ ἀκολουθήσει τὸ πρῶτον. ὑποκείσθωσαν </span></span><span id="L26b7" class="verse"><a href="#L26b7" lang="en">26b7</a><span>γὰρ οἱ ὅροι ζῶιον – ἄνθρωπος – λευκόν· εἶτα καὶ ὧν μὴ κατη<span class="breakHyphen">-</span></span></span><span id="L26b8" class="verse"><a href="#L26b8" lang="en">26b8</a><span>γορεῖται λευκῶν ὁ ἄνθρωπος, εἰλήφθω κύκνος καὶ χιών· </span></span><span id="L26b9" class="verse"><a href="#L26b9" lang="en">26b9</a><span>οὐκοῦν τὸ ζῶιον τοῦ μὲν παντὸς κατηγορεῖται, τοῦ δὲ οὐδενός, ὥστε </span></span><span id="L26b10" class="verse"><a href="#L26b10" lang="en">26b10</a><span>οὐκ ἔσται συλλογισμός. πάλιν τὸ μὲν Α μηδενὶ τῶι Β ὑπαρ<span class="breakHyphen">-</span></span></span><span id="L26b11" class="verse"><a href="#L26b11" lang="en">26b11</a><span>χέτω, τὸ δὲ Β τινὶ τῶι Γ μὴ ὑπαρχέτω· καὶ οἱ ὅροι ἔστωσαν </span></span><span id="L26b12" class="verse"><a href="#L26b12" lang="en">26b12</a><span>ἄψυχον – ἄνθρωπος – λευκόν· εἶτα εἰλήφθωσαν, ὧν μὴ κατη<span class="breakHyphen">-</span></span></span><span id="L26b13" class="verse"><a href="#L26b13" lang="en">26b13</a><span>γορεῖται λευκῶν ὁ ἄνθρωπος, κύκνος καὶ χιών· τὸ γὰρ ἄψυ<span class="breakHyphen">-</span></span></span><span id="L26b14" class="verse"><a href="#L26b14" lang="en">26b14</a><span>χον τοῦ μὲν παντὸς κατηγορεῖται, τοῦ δὲ οὐδενός. ἔτι ἐπεὶ ἀδιό<span class="breakHyphen">-</span></span></span><span id="L26b15" class="verse"><a href="#L26b15" lang="en">26b15</a><span>ριστον τὸ τινὶ τῶι Γ τὸ Β μὴ ὑπάρχειν, ἀληθεύεται δέ, καὶ </span></span><span id="L26b16" class="verse"><a href="#L26b16" lang="en">26b16</a><span>εἰ μηδενὶ ὑπάρχει καὶ εἰ μὴ παντί, ὅτι τινὶ οὐχ ὑπάρχει, </span></span><span id="L26b17" class="verse"><a href="#L26b17" lang="en">26b17</a><span>ληφθέντων δὲ τοιούτων ὅρων ὥστε μηδενὶ ὑπάρχειν οὐ γίνεται </span></span><span id="L26b18" class="verse"><a href="#L26b18" lang="en">26b18</a><span>συλλογισμός (τοῦτο γὰρ εἴρηται πρότερον), φανερὸν οὖν ὅτι </span></span><span id="L26b19" class="verse"><a href="#L26b19" lang="en">26b19</a><span>τῶι οὕτως ἔχειν τοὺς ὅρους οὐκ ἔσται συλλογισμός· ἦν γὰρ ἂν </span></span><span id="L26b20" class="verse"><a href="#L26b20" lang="en">26b20</a><span>καὶ ἐπὶ τούτων. ὁμοίως δὲ δειχθήσεται καὶ εἰ τὸ καθόλου </span></span><span id="L26b21" class="verse"><a href="#L26b21" lang="en">26b21</a><span>τεθείη στερητικόν. Οὐδὲ ἐὰν ἄμφω τὰ διαστήματα κατὰ μέ<span class="breakHyphen">-</span></span></span><span id="L26b22" class="verse"><a href="#L26b22" lang="en">26b22</a><span>ρος ἢ κατηγορικῶς ἢ στερητικῶς, ἢ τὸ μὲν κατηγορικῶς τὸ δὲ </span></span><span id="L26b23" class="verse"><a href="#L26b23" lang="en">26b23</a><span>στερητικῶς λέγηται, ἢ τὸ μὲν ἀδιόριστον τὸ δὲ διωρισμένον, ἢ </span></span><span id="L26b24" class="verse"><a href="#L26b24" lang="en">26b24</a><span>ἄμφω ἀδιόριστα, οὐκ ἔσται συλλογισμὸς οὐδαμῶς. ὅροι δὲ κοινοὶ </span></span><span id="L26b25" class="verse"><a href="#L26b25" lang="en">26b25</a><span>πάντων ζῶιον – λευκόν – ἵππος, ζῶιον – λευκόν – λίθος. </span></span><span id="L26b26" class="verse"><a href="#L26b26" lang="en">26b26</a><span>Φανερὸν οὖν ἐκ τῶν εἰρημένων ὡς ἐὰν ἦι συλλογισμὸς ἐν </span></span><span id="L26b27" class="verse"><a href="#L26b27" lang="en">26b27</a><span>τούτωι τῶι σχήματι κατὰ μέρος, ὅτι ἀνάγκη τοὺς ὅρους οὕτως </span></span><span id="L26b28" class="verse"><a href="#L26b28" lang="en">26b28</a><span>ἔχειν ὡς εἴπομεν· ἄλλως γὰρ ἐχόντων οὐδαμῶς γίνεται. δῆ<span class="breakHyphen">-</span></span></span><span id="L26b29" class="verse"><a href="#L26b29" lang="en">26b29</a><span>λον δὲ καὶ ὅτι πάντες οἱ ἐν αὐτῶι συλλογισμοὶ τέλειοί εἰσι· </span></span><span id="L26b30" class="verse"><a href="#L26b30" lang="en">26b30</a><span>(πάντες γὰρ ἐπιτελοῦνται διὰ τῶν ἐξ ἀρχῆς ληφθέντων), καὶ ὅτι </span></span><span id="L26b31" class="verse"><a href="#L26b31" lang="en">26b31</a><span>πάντα τὰ προβλήματα δείκνυται διὰ τούτου τοῦ σχήματος· </span></span><span id="L26b32" class="verse"><a href="#L26b32" lang="en">26b32</a><span>καὶ γὰρ τὸ παντὶ καὶ τὸ μηδενὶ καὶ τὸ τινὶ καὶ τὸ μή τινι </span></span><span id="L26b33" class="verse"><a href="#L26b33" lang="en">26b33</a><span>ὑπάρχειν. καλῶ δὲ τὸ τοιοῦτον σχῆμα πρῶτον. </span></span></div>
 <div class="englishText" lang="en"><div class="sourceName">A. J. Jenkinson <span lang="zh-Hans">英译</span></div><p id="E1"><a href="#E1">01</a><span>After these distinctions we now state by what means, when, and how every syllogism is produced; subsequently we must speak of demonstration. Syllogism should be discussed before demonstration because syllogism is the general: the demonstration is a sort of syllogism, but not every syllogism is a demonstration.</span></p><p id="E2"><a href="#E2">02</a><span>Whenever three terms are so related to one another that the last is contained in the middle as in a whole, and the middle is either contained in, or excluded from, the first as in or from a whole, the extremes must be related by a perfect syllogism. I call that term middle which is itself contained in another and contains another in itself: in position also this comes in the middle. By extremes I mean both that term which is itself contained in another and that in which another is contained. If A is predicated of all B, and B of all C, A must be predicated of all C: we have already explained what we mean by &#x27;predicated of all&#x27;. Similarly also, if A is predicated of no B, and B of all C, it is necessary that no C will be A.</span></p><p id="E3"><a href="#E3">03</a><span>But if the first term belongs to all the middle, but the middle to none of the last term, there will be no syllogism in respect of the extremes; for nothing necessary follows from the terms being so related; for it is possible that the first should belong either to all or to none of the last, so that neither a particular nor a universal conclusion is necessary. But if there is no necessary consequence, there cannot be a syllogism by means of these premisses. As an example of a universal affirmative relation between the extremes we may take the terms animal, man, horse; of a universal negative relation, the terms animal, man, stone. Nor again can syllogism be formed when neither the first term belongs to any of the middle, nor the middle to any of the last. As an example of a positive relation between the extremes take the terms science, line, medicine: of a negative relation science, line, unit.</span></p><p id="E4"><a href="#E4">04</a><span>If then the terms are universally related, it is clear in this figure when a syllogism will be possible and when not, and that if a syllogism is possible the terms must be related as described, and if they are so related there will be a syllogism.</span></p><p id="E5"><a href="#E5">05</a><span>But if one term is related universally, the other in part only, to its subject, there must be a perfect syllogism whenever universality is posited with reference to the major term either affirmatively or negatively, and particularity with reference to the minor term affirmatively: but whenever the universality is posited in relation to the minor term, or the terms are related in any other way, a syllogism is impossible. I call that term the major in which the middle is contained and that term the minor which comes under the middle. Let all B be A and some C be B. Then if &#x27;predicated of all&#x27; means what was said above, it is necessary that some C is A. And if no B is A but some C is B, it is necessary that some C is not A. The meaning of &#x27;predicated of none&#x27; has also been defined. So there will be a perfect syllogism. This holds good also if the premiss BC should be indefinite, provided that it is affirmative: for we shall have the same syllogism whether the premiss is indefinite or particular.</span></p><p id="E6"><a href="#E6">06</a><span>But if the universality is posited with respect to the minor term either affirmatively or negatively, a syllogism will not be possible, whether the major premiss is positive or negative, indefinite or particular: e.g. if some B is or is not A, and all C is B. As an example of a positive relation between the extremes take the terms good, state, wisdom: of a negative relation, good, state, ignorance. Again if no C is B, but some B is or is not A or not every B is A, there cannot be a syllogism. Take the terms white, horse, swan: white, horse, raven. The same terms may be taken also if the premiss BA is indefinite.</span></p><p id="E7"><a href="#E7">07</a><span>Nor when the major premiss is universal, whether affirmative or negative, and the minor premiss is negative and particular, can there be a syllogism, whether the minor premiss be indefinite or particular: e.g. if all B is A and some C is not B, or if not all C is B. For the major term may be predicable both of all and of none of the minor, to some of which the middle term cannot be attributed. Suppose the terms are animal, man, white: next take some of the white things of which man is not predicated-swan and snow: animal is predicated of all of the one, but of none of the other. Consequently there cannot be a syllogism. Again let no B be A, but let some C not be B. Take the terms inanimate, man, white: then take some white things of which man is not predicated-swan and snow: the term inanimate is predicated of all of the one, of none of the other.</span></p><p id="E8"><a href="#E8">08</a><span>Further since it is indefinite to say some C is not B, and it is true that some C is not B, whether no C is B, or not all C is B, and since if terms are assumed such that no C is B, no syllogism follows (this has already been stated) it is clear that this arrangement of terms will not afford a syllogism: otherwise one would have been possible with a universal negative minor premiss. A similar proof may also be given if the universal premiss is negative.</span></p><p id="E9"><a href="#E9">09</a><span>Nor can there in any way be a syllogism if both the relations of subject and predicate are particular, either positively or negatively, or the one negative and the other affirmative, or one indefinite and the other definite, or both indefinite. Terms common to all the above are animal, white, horse: animal, white, stone.</span></p><p id="E10"><a href="#E10">10</a><span>It is clear then from what has been said that if there is a syllogism in this figure with a particular conclusion, the terms must be related as we have stated: if they are related otherwise, no syllogism is possible anyhow. It is evident also that all the syllogisms in this figure are perfect (for they are all completed by means of the premisses originally taken) and that all conclusions are proved by this figure, viz. universal and particular, affirmative and negative. Such a figure I call the first.</span></p></div></div></div>
-<div class="notesLine"><a href="../../index.html#edition">编译说明</a><a href="#top">回到节首 ↑</a></div>
+<div class="notesLine"><a href="../../index.html#edition">编译说明</a><button id="about">版本与译校</button><a href="#top">回到节首 ↑</a></div>
 <div class="turnFoot"><a class="earlier" href="../../第一卷/第三节/index.html" title="上一节　I.3　必然前提与可能前提的换位" aria-label="上一节　I.3　必然前提与可能前提的换位"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>上一节　I.3</small>必然前提与可能前提的换位</span></a><a class="later" href="../../第一卷/第五节/index.html" title="下一节　I.5　第二格的成立条件与否定结论" aria-label="下一节　I.5　第二格的成立条件与否定结论"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg><span><small>下一节　I.5</small>第二格的成立条件与否定结论</span></a></div></main>
 <dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>第四节　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>
 <dialog id="contents" aria-label="全书目录"><div class="drawerHead"><strong>全书目录</strong><button id="pin" aria-pressed="false">固定目录</button><button id="dismissList" aria-label="关闭目录">×</button></div><div id="shelf"></div></dialog>
+<div id="panel" role="dialog" aria-labelledby="panelTitle" tabindex="-1" hidden>
+ <div class="cap"><h2 id="panelTitle"></h2><button id="dismiss" aria-label="关闭"><svg class="icon"><use href="#ico-close"/></svg></button></div>
+ <div id="inside" tabindex="0"></div>
+ <div id="bar"><button id="prev"><svg class="icon back"><use href="#ico-arrow"/></svg>上一处</button><button id="whole">整段对照</button><button id="next">下一处<svg class="icon"><use href="#ico-arrow"/></svg></button></div>
+</div>
+<template id="instructions">
+ <div class="manual">
+  <h3>读法</h3>
+  <p>点语句看希腊文和英译，点页行号核对整段。左右方向键可逐处读，按 Esc 或点浮窗外收起。点节名展开段落目录。</p>
+  <h3>本节图示</h3><p>在节首选取两条前提，沿弧线看中项 Β 怎样居中。大前提在上，小前提在下。完整弧线表示能推出结论，断开的弧线表示两端的关系不由这两条前提确定。只列明示全称与特称的十六种搭配，不定前提另见正文。点“读论证”回到对应的中文段落，点页行读希腊原文。第十二段可切换首项，比较天鹅和雪两例。</p>
+  <h3>译文与增补</h3>
+  <p>点线标出主要的译者补词，其他省略与展开见语句对照。甲、乙、丙对应 Α、Β、Γ。节题、段题、分段、希腊文括注和图示由编辑添加。相邻两段可以共用一个页行。</p>
+  <h3>版本与译校</h3>
+  <p>25b26–26b33，据 Bibliotheca Augustana 所录 W. D. Ross 校本，牛津，1964 年。英译据 A. J. Jenkinson 的 <i lang="en">Prior Analytics</i>，The Internet Classics Archive。</p>
+  <p>Gemini 据希腊文独立翻译，GPT 审校。中文采用第三稿。26a39 的词项次序从希腊文。26b3 的删括保留在希腊文里，中文不译。　<a href="../../制作/精读/版本核查.md">版本核查 ↗</a></p>
+ </div>
+</template>
+<script>
+const paragraphs = [
+  {
+    "title": "先谈三段论",
+    "units": [
+      {
+        "zh": "既已作出这些区分，我们现在就来谈谈，一切三段论是通过什么、在什么条件下以及如何形成的；至于证明，则须在之后讨论。",
+        "gr": "Διωρισμένων δὲ τούτων λέγωμεν ἤδη διὰ τίνων καὶ πότε καὶ πῶς γίνεται πᾶς συλλογισμός· ὕστερον δὲ λεκτέον περὶ ἀποδείξεως.",
+        "en": "After these distinctions we now state by what means, when, and how every syllogism is produced; subsequently we must speak of demonstration.",
+        "ref": "25b26–28"
+      },
+      {
+        "zh": "之所以应当先讨论三段论，再讨论证明，是因为三段论更为普遍：",
+        "gr": "πρότερον δὲ περὶ συλλογισμοῦ λεκτέον ἢ περὶ ἀποδείξεως διὰ τὸ καθόλου μᾶλλον εἶναι τὸν συλλογισμόν·",
+        "en": "Syllogism should be discussed before demonstration because syllogism is the general:",
+        "ref": "25b28–29",
+        "note": "καθόλου μᾶλλον 是比较的说法，中文译作“更为普遍”。所录英译作 the general。"
+      },
+      {
+        "zh": "证明是一种三段论，但并非所有三段论都是证明。",
+        "gr": "ἡ μὲν γὰρ ἀπόδειξις συλλογισμός τις, ὁ συλλογισμὸς δὲ οὐ πᾶς ἀπόδειξις.",
+        "en": "the demonstration is a sort of syllogism, but not every syllogism is a demonstration.",
+        "ref": "25b30–31",
+        "note": "比较第一节 24a10–15 的开篇。这里两次用到 ἀπόδειξις 与 συλλογισμός。"
+      }
+    ],
+    "ref": "25b26–31"
+  },
+  {
+    "title": "中项与两端",
+    "units": [
+      {
+        "zh": "那么，设三个词项彼此处于如下关系：末项整个包含在中项之中；中项则要么整个包含在首项之中，要么完全不包含在首项之中。只要如此，两个端项之间就必然形成一个完全的三段论。",
+        "gr": "Ὅταν οὖν ὅροι τρεῖς οὕτως ἔχωσι πρὸς ἀλλήλους ὥστε τὸν ἔσχατον ἐν ὅλωι εἶναι τῶι μέσωι καὶ τὸν μέσον ἐν ὅλωι τῶι πρώτωι ἢ εἶναι ἢ μὴ εἶναι, ἀνάγκη τῶν ἄκρων εἶναι συλλογισμὸν τέλειον.",
+        "en": "Whenever three terms are so related to one another that the last is contained in the middle as in a whole, and the middle is either contained in, or excluded from, the first as in or from a whole, the extremes must be related by a perfect syllogism.",
+        "ref": "25b32–35"
+      },
+      {
+        "zh": "我所说的中项，是指自身包含在另一项之中、又有另一项包含在它之中的词项，它在位置上也居中；",
+        "gr": "καλῶ δὲ μέσον μὲν ὁ καὶ αὐτὸ ἐν ἄλλωι καὶ ἄλλο ἐν τούτωι ἐστίν, ὁ καὶ τῆι θέσει γίνεται μέσον·",
+        "en": "I call that term middle which is itself contained in another and contains another in itself: in position also this comes in the middle.",
+        "ref": "25b35–36",
+        "note": "原文把 μέσον 与 τῇ θέσει（就位置而言）相连。节首图用两个上下对齐的 Β 标明中项。"
+      },
+      {
+        "zh": "我所说的端项，则指自身包含在另一项之中的词项，以及有另一项包含在其中的词项。",
+        "gr": "ἄκρα δὲ τὸ αὐτό τε ἐν ἄλλωι ὂν καὶ ἐν ὧι ἄλλο ἐστίν.",
+        "en": "By extremes I mean both that term which is itself contained in another and that in which another is contained.",
+        "ref": "25b36–37"
+      }
+    ],
+    "ref": "25b32–37"
+  },
+  {
+    "title": "两个全称前提",
+    "units": [
+      {
+        "zh": "如果甲谓述于全体乙，且乙谓述于全体丙，那么甲谓述于全体丙就是必然的；",
+        "gr": "εἰ γὰρ τὸ Α κατὰ παντὸς τοῦ Β καὶ τὸ Β κατὰ παντὸς τοῦ Γ, ἀνάγκη τὸ Α κατὰ παντὸς τοῦ Γ κατηγορεῖσθαι·",
+        "en": "If A is predicated of all B, and B of all C, A must be predicated of all C:",
+        "ref": "25b37–39"
+      },
+      {
+        "zh": "因为先前已经说明过，我们是在什么意义上说“谓述于全体”的。",
+        "gr": "πρότερον γὰρ εἴρηται πῶς τὸ κατὰ παντὸς λέγομεν.",
+        "en": "we have already explained what we mean by 'predicated of all'.",
+        "ref": "25b39–40",
+        "note": "原文回指开头的界定，见第一节 24b26–30。"
+      },
+      {
+        "zh": "同样，如果甲不谓述于任何乙，而乙谓述于全体丙，那么必然没有任何丙是甲。",
+        "gr": "ὁμοίως δὲ καὶ εἰ τὸ μὲν Α κατὰ μηδενὸς τοῦ Β, τὸ δὲ Β κατὰ παντὸς τοῦ Γ, ὅτι τὸ Α οὐδενὶ τῶι Γ ὑπάρξει.",
+        "en": "Similarly also, if A is predicated of no B, and B of all C, it is necessary that no C will be A.",
+        "ref": "25b40–26a2"
+      }
+    ],
+    "ref": "25b37–26a2"
+  },
+  {
+    "title": "动物、人与马或石",
+    "units": [
+      {
+        "zh": "但如果首项属于中项的全部，而中项完全不属于末项，两个端项之间就不会形成三段论。",
+        "gr": "εἰ δὲ τὸ μὲν πρῶτον παντὶ τῶι μέσωι ἀκολουθεῖ, τὸ δὲ μέσον μηδενὶ τῶι ἐσχάτωι ὑπάρχει, οὐκ ἔσται συλλογισμὸς τῶν ἄκρων·",
+        "en": "But if the first term belongs to all the middle, but the middle to none of the last term, there will be no syllogism in respect of the extremes;",
+        "ref": "26a2–4"
+      },
+      {
+        "zh": "因为仅凭词项处于这样的关系，不会必然得出任何结论：",
+        "gr": "οὐδὲν γὰρ ἀναγκαῖον συμβαίνει τῶι ταῦτα εἶναι·",
+        "en": "for nothing necessary follows from the terms being so related;",
+        "ref": "26a4–5",
+        "note": "τῷ ταῦτα εἶναι 承接前句给出的词项关系。希腊文说没有什么必然随之而来，译者补明“结论”。"
+      },
+      {
+        "zh": "首项既可能属于末项的全部，也可能完全不属于末项，因此无论特称还是全称结论，都不是必然的。",
+        "gr": "καὶ γὰρ παντὶ καὶ μηδενὶ ἐνδέχεται τὸ πρῶτον τῶι ἐσχάτωι ὑπάρχειν, ὥστε οὔτε τὸ κατὰ μέρος οὔτε τὸ καθόλου γίνεται ἀναγκαῖον·",
+        "en": "for it is possible that the first should belong either to all or to none of the last, so that neither a particular nor a universal conclusion is necessary.",
+        "ref": "26a5–7"
+      },
+      {
+        "zh": "既然没有任何必然结论，通过这些前提就不会形成三段论。",
+        "gr": "μηδενὸς δὲ ὄντος ἀναγκαίου διὰ τούτων οὐκ ἔσται συλλογισμός.",
+        "en": "But if there is no necessary consequence, there cannot be a syllogism by means of these premisses.",
+        "ref": "26a7–8"
+      },
+      {
+        "zh": "表示属于全部的词项是：动物、人、马；表示完全不属于的词项是：动物、人、石头。",
+        "gr": "ὅροι τοῦ παντὶ ὑπάρχειν ζῶιον – ἄνθρωπος – ἵππος, τοῦ μηδενὶ ζῶιον – ἄνθρωπος – λίθος.",
+        "en": "As an example of a universal affirmative relation between the extremes we may take the terms animal, man, horse; of a universal negative relation, the terms animal, man, stone.",
+        "ref": "26a8–9",
+        "note": "两组词项的首项和中项相同，末项分别为 ἵππος 和 λίθος。原文未把每组展开成完整语句。"
+      }
+    ],
+    "ref": "26a2–9"
+  },
+  {
+    "title": "两个否定前提",
+    "units": [
+      {
+        "zh": "当首项完全不属于中项、中项也完全不属于末项时，同样不会形成三段论。",
+        "gr": "οὐδ᾽ ὅταν μήτε τὸ πρῶτον τῶι μέσωι μήτε τὸ μέσον τῶι ἐσχάτωι μηδενὶ ὑπάρχηι, οὐδ᾽ οὕτως ἔσται συλλογισμός.",
+        "en": "Nor again can syllogism be formed when neither the first term belongs to any of the middle, nor the middle to any of the last.",
+        "ref": "26a9–11"
+      },
+      {
+        "zh": "表示属于的词项是：科学、线、医学；表示不属于的词项是：科学、线、单位。",
+        "gr": "ὅροι τοῦ ὑπάρχειν ἐπιστήμη – γραμμή – ἰατρική, τοῦ μὴ ὑπάρχειν ἐπιστήμη – γραμμή – μονάς.",
+        "en": "As an example of a positive relation between the extremes take the terms science, line, medicine: of a negative relation science, line, unit.",
+        "ref": "26a11–13"
+      }
+    ],
+    "ref": "26a9–13"
+  },
+  {
+    "title": "全称情形小结",
+    "units": [
+      {
+        "zh": "那么，当词项之间都是全称关系时，这一格在什么条件下会形成三段论、什么条件下不会，已经清楚了；",
+        "gr": "καθόλου μὲν οὖν ὄντων τῶν ὅρων, δῆλον ἐν τούτωι τῶι σχήματι πότε ἔσται καὶ πότε οὐκ ἔσται συλλογισμός,",
+        "en": "If then the terms are universally related, it is clear in this figure when a syllogism will be possible and when not,",
+        "ref": "26a13–14"
+      },
+      {
+        "zh": "同样清楚的是：如果有三段论，词项就必然处于我们所说的关系之中；反过来，如果词项处于这种关系之中，就会形成三段论。",
+        "gr": "καὶ ὅτι ὄντος τε συλλογισμοῦ τοὺς ὅρους ἀναγκαῖον ἔχειν ὡς εἴπομεν, ἄν θ᾽ οὕτως ἔχωσιν, ὅτι ἔσται συλλογισμός.",
+        "en": "and that if a syllogism is possible the terms must be related as described, and if they are so related there will be a syllogism.",
+        "ref": "26a14–16"
+      }
+    ],
+    "ref": "26a13–16"
+  },
+  {
+    "title": "一个全称一个特称",
+    "units": [
+      {
+        "zh": "如果两条前提中一条全称、一条特称：全称前提放在大项一边，肯定或否定皆可；特称前提放在小项一边，而且是肯定的，这时就必然形成一个完全的三段论；",
+        "gr": "Εἰ δ᾽ ὁ μὲν καθόλου τῶν ὅρων ὁ δ᾽ ἐν μέρει πρὸς τὸν ἕτερον, ὅταν μὲν τὸ καθόλου τεθῆι πρὸς τὸ μεῖζον ἄκρον ἢ κατηγορικὸν ἢ στερητικόν, τὸ δὲ ἐν μέρει πρὸς τὸ ἔλαττον κατηγορικόν, ἀνάγκη συλλογισμὸν εἶναι τέλειον,",
+        "en": "But if one term is related universally, the other in part only, to its subject, there must be a perfect syllogism whenever universality is posited with reference to the major term either affirmatively or negatively, and particularity with reference to the minor term affirmatively:",
+        "ref": "26a17–20",
+        "note": "希腊文先说一个词项相对于另一项为全称或特称。译者用“两条前提”展开上下两层关系。"
+      },
+      {
+        "zh": "但如果全称前提放在小项一边，或者词项处于其他任何关系，就不可能形成三段论。",
+        "gr": "ὅταν δὲ πρὸς τὸ ἔλαττον ἢ καὶ ἄλλως πως ἔχωσιν οἱ ὅροι, ἀδύνατον.",
+        "en": "but whenever the universality is posited in relation to the minor term, or the terms are related in any other way, a syllogism is impossible.",
+        "ref": "26a20–21",
+        "note": "希腊文以 ἀδύνατον 收句，译者补出不可能的是什么。"
+      },
+      {
+        "zh": "我所说的大项，是指中项包含在其中的端项；小项，则指处于中项之下的端项。",
+        "gr": "λέγω δὲ μεῖζον μὲν ἄκρον ἐν ὧι τὸ μέσον ἐστίν, ἔλαττον δὲ τὸ ὑπὸ τὸ μέσον ὄν.",
+        "en": "I call that term the major in which the middle is contained and that term the minor which comes under the middle.",
+        "ref": "26a21–23",
+        "note": "μεῖζον ἄκρον 和 ἔλαττον ἄκρον 是本段给出的两端名称。"
+      }
+    ],
+    "ref": "26a17–23"
+  },
+  {
+    "title": "两种特称结论",
+    "units": [
+      {
+        "zh": "设所有乙都是甲，并且有些丙是乙。",
+        "gr": "ὑπαρχέτω γὰρ τὸ μὲν Α παντὶ τῶι Β, τὸ δὲ Β τινὶ τῶι Γ.",
+        "en": "Let all B be A and some C be B.",
+        "ref": "26a23"
+      },
+      {
+        "zh": "那么，如果“谓述于全体”就是开头所说的意思，就必然有些丙是甲。",
+        "gr": "οὐκοῦν εἰ ἔστι παντὸς κατηγορεῖσθαι τὸ ἐν ἀρχῆι λεχθέν, ἀνάγκη τὸ Α τινὶ τῶι Γ ὑπάρχειν.",
+        "en": "Then if 'predicated of all' means what was said above, it is necessary that some C is A.",
+        "ref": "26a24–25"
+      },
+      {
+        "zh": "又如果没有任何乙是甲，而有些丙是乙，就必然有些丙不是甲；",
+        "gr": "καὶ εἰ τὸ μὲν Α μηδενὶ τῶι Β ὑπάρχει, τὸ δὲ Β τινὶ τῶι Γ, ἀνάγκη τὸ Α τινὶ τῶι Γ μὴ ὑπάρχειν·",
+        "en": "And if no B is A but some C is B, it is necessary that some C is not A.",
+        "ref": "26a25–27"
+      },
+      {
+        "zh": "因为我们在什么意义上说“谓述于无一”，也已经界定过了；",
+        "gr": "ὥρισται γὰρ καὶ τὸ κατὰ μηδενὸς πῶς λέγομεν·",
+        "en": "The meaning of 'predicated of none' has also been defined.",
+        "ref": "26a27"
+      },
+      {
+        "zh": "因此就会形成一个完全的三段论。",
+        "gr": "ὥστε ἔσται συλλογισμὸς τέλειος.",
+        "en": "So there will be a perfect syllogism.",
+        "ref": "26a28"
+      },
+      {
+        "zh": "同样，如果前提乙丙是不定的，只要它是肯定的，情形也是如此；因为无论将其取为不定的还是特称的，都会得到同一个三段论。",
+        "gr": "ὁμοίως δὲ καὶ εἰ ἀδιόριστον εἴη τὸ Β Γ, κατηγορικὸν ὄν· ὁ γὰρ αὐτὸς ἔσται συλλογισμὸς ἀδιορίστου τε καὶ ἐν μέρει ληφθέντος.",
+        "en": "This holds good also if the premiss BC should be indefinite, provided that it is affirmative: for we shall have the same syllogism whether the premiss is indefinite or particular.",
+        "ref": "26a28–30",
+        "note": "Β Γ 依原文词项次序排列。不定的肯定前提在本句单列，节首图只列明示全称或特称的前提。"
+      }
+    ],
+    "ref": "26a23–30"
+  },
+  {
+    "title": "小前提全称肯定",
+    "units": [
+      {
+        "zh": "但如果全称前提放在小项一边，肯定或否定皆可；另一条前提是不定的或特称的，同样肯定或否定皆可，这样都不会形成三段论：",
+        "gr": "Ἐὰν δὲ πρὸς τὸ ἔλαττον ἄκρον τὸ καθόλου τεθῆι ἢ κατηγορικὸν ἢ στερητικόν, οὐκ ἔσται συλλογισμός, οὔτε καταφατικοῦ οὔτε ἀποφατικοῦ τοῦ ἀδιορίστου ἢ κατὰ μέρος ὄντος,",
+        "en": "But if the universality is posited with respect to the minor term either affirmatively or negatively, a syllogism will not be possible, whether the major premiss is positive or negative, indefinite or particular:",
+        "ref": "26a30–33"
+      },
+      {
+        "zh": "例如，前提是“有些乙是甲”或“有些乙不是甲”，同时“所有丙都是乙”。",
+        "gr": "οἷον εἰ τὸ μὲν Α τινὶ τῶι Β ὑπάρχει ἢ μὴ ὑπάρχει, τὸ δὲ Β παντὶ τῶι Γ ὑπάρχει·",
+        "en": "e.g. if some B is or is not A, and all C is B.",
+        "ref": "26a33–34"
+      },
+      {
+        "zh": "表示属于的词项是：善、状态、明智；表示不属于的词项是：善、状态、无知。",
+        "gr": "ὅροι τοῦ ὑπάρχειν ἀγαθόν – ἕξις – φρόνησις, τοῦ μὴ ὑπάρχειν ἀγαθόν – ἕξις – ἀμαθία.",
+        "en": "As an example of a positive relation between the extremes take the terms good, state, wisdom: of a negative relation, good, state, ignorance.",
+        "ref": "26a34–36"
+      }
+    ],
+    "ref": "26a30–36"
+  },
+  {
+    "title": "小前提全称否定",
+    "units": [
+      {
+        "zh": "又如果“没有任何丙是乙”，而另一条前提是“有些乙是甲”、“有些乙不是甲”或“并非所有乙都是甲”，这样也不会形成三段论。",
+        "gr": "πάλιν εἰ τὸ μὲν Β μηδενὶ τῶι Γ, τὸ δὲ Α τινὶ τῶι Β ἢ ὑπάρχει ἢ μὴ ὑπάρχει ἢ μὴ παντὶ ὑπάρχει, οὐδ᾽ οὕτως ἔσται συλλογισμός.",
+        "en": "Again if no C is B, but some B is or is not A or not every B is A, there cannot be a syllogism.",
+        "ref": "26a36–38"
+      },
+      {
+        "zh": "词项是：白色、马、天鹅；白色、马、乌鸦。",
+        "gr": "ὅροι λευκόν – ἵππος – κύκνος, λευκόν – ἵππος – κόραξ.",
+        "en": "Take the terms white, horse, swan: white, horse, raven.",
+        "ref": "26a38–39"
+      },
+      {
+        "zh": "如果前提甲乙是不定的，所用的词项也相同。",
+        "gr": "οἱ αὐτοὶ δὲ καὶ εἰ τὸ Α Β ἀδιόριστον.",
+        "en": "The same terms may be taken also if the premiss BA is indefinite.",
+        "ref": "26a39",
+        "note": "Ross 校本与书内希腊文均为 Α Β。所录 Jenkinson 电子文本此处作 BA。"
+      }
+    ],
+    "ref": "26a36–39"
+  },
+  {
+    "title": "小前提特称否定",
+    "units": [
+      {
+        "zh": "同样，如果大项一边是全称前提，肯定或否定皆可；小项一边是特称否定前提，这样也不会形成三段论：",
+        "gr": "Οὐδ᾽ ὅταν τὸ μὲν πρὸς τῶι μείζονι ἄκρωι καθόλου γένηται ἢ κατηγορικὸν ἢ στερητικόν, τὸ δὲ πρὸς τῶι ἐλάττονι στερητικὸν κατὰ μέρος, οὐκ ἔσται συλλογισμός [ἀδιορίστου τε καὶ ἐν μέρει ληφθέντοσ],",
+        "en": "Nor when the major premiss is universal, whether affirmative or negative, and the minor premiss is negative and particular, can there be a syllogism, whether the minor premiss be indefinite or particular:",
+        "ref": "26a39–26b3",
+        "note": "26b3 的方括号是 Ross 的删括。希腊文保留 ἀδιορίστου τε καὶ ἐν μέρει ληφθέντος，英译有对应文字。电子本的末字母写作 σ，纸本作 ς。"
+      },
+      {
+        "zh": "例如，“所有乙都是甲”，而另一条前提是“有些丙不是乙”或“并非所有丙都是乙”。",
+        "gr": "οἷον εἰ τὸ μὲν Α παντὶ τῶι Β ὑπάρχει, τὸ δὲ Β τινὶ τῶι Γ μή, ἢ εἰ μὴ παντὶ ὑπάρχει·",
+        "en": "e.g. if all B is A and some C is not B, or if not all C is B.",
+        "ref": "26b3–5"
+      },
+      {
+        "zh": "因为对于某一词项，只要中项不属于其中的某些事物，首项就既可能属于这一词项的全部，也可能完全不属于它。",
+        "gr": "ὧι γὰρ ἄν τινι μὴ ὑπάρχηι τὸ μέσον, τούτωι καὶ παντὶ καὶ οὐδενὶ ἀκολουθήσει τὸ πρῶτον.",
+        "en": "For the major term may be predicable both of all and of none of the minor, to some of which the middle term cannot be attributed.",
+        "ref": "26b5–6",
+        "note": "ὧι 和 τούτωι 前后呼应。译者补明所指的“某一词项”，另以“其中的某些事物”译出 τινί 所限定的范围。"
+      }
+    ],
+    "ref": "26a39–26b6"
+  },
+  {
+    "title": "天鹅与雪",
+    "units": [
+      {
+        "zh": "设词项为：动物、人、白色；",
+        "gr": "ὑποκείσθωσαν γὰρ οἱ ὅροι ζῶιον – ἄνθρωπος – λευκόν·",
+        "en": "Suppose the terms are animal, man, white:",
+        "ref": "26b6–7"
+      },
+      {
+        "zh": "接着，在“人”所不谓述的白色事物中，取天鹅和雪；",
+        "gr": "εἶτα καὶ ὧν μὴ κατηγορεῖται λευκῶν ὁ ἄνθρωπος, εἰλήφθω κύκνος καὶ χιών·",
+        "en": "next take some of the white things of which man is not predicated-swan and snow:",
+        "ref": "26b7–8"
+      },
+      {
+        "zh": "那么，“动物”谓述于其中一者的全体，而完全不谓述于另一者，因此不会形成三段论。",
+        "gr": "οὐκοῦν τὸ ζῶιον τοῦ μὲν παντὸς κατηγορεῖται, τοῦ δὲ οὐδενός, ὥστε οὐκ ἔσται συλλογισμός.",
+        "en": "animal is predicated of all of the one, but of none of the other. Consequently there cannot be a syllogism.",
+        "ref": "26b9–10",
+        "note": "τοῦ μὲν … τοῦ δὲ 写的是一者与另一者，没有重复天鹅和雪的名称。"
+      },
+      {
+        "zh": "再设没有任何乙是甲，而有些丙不是乙；",
+        "gr": "πάλιν τὸ μὲν Α μηδενὶ τῶι Β ὑπαρχέτω, τὸ δὲ Β τινὶ τῶι Γ μὴ ὑπαρχέτω·",
+        "en": "Again let no B be A, but let some C not be B.",
+        "ref": "26b10–11"
+      },
+      {
+        "zh": "并且设词项为：无生命之物、人、白色；",
+        "gr": "καὶ οἱ ὅροι ἔστωσαν ἄψυχον – ἄνθρωπος – λευκόν·",
+        "en": "Take the terms inanimate, man, white:",
+        "ref": "26b11–12"
+      },
+      {
+        "zh": "接着，在“人”所不谓述的白色事物中，取天鹅和雪；",
+        "gr": "εἶτα εἰλήφθωσαν, ὧν μὴ κατηγορεῖται λευκῶν ὁ ἄνθρωπος, κύκνος καὶ χιών·",
+        "en": "then take some white things of which man is not predicated-swan and snow:",
+        "ref": "26b12–13"
+      },
+      {
+        "zh": "“无生命之物”谓述于其中一者的全体，而完全不谓述于另一者。",
+        "gr": "τὸ γὰρ ἄψυχον τοῦ μὲν παντὸς κατηγορεῖται, τοῦ δὲ οὐδενός.",
+        "en": "the term inanimate is predicated of all of the one, of none of the other.",
+        "ref": "26b13–14",
+        "note": "原文再次用 τοῦ μὲν … τοῦ δὲ，未明写各指哪一例。下图把对应关系标明，属于编辑整理。"
+      }
+    ],
+    "ref": "26b6–14"
+  },
+  {
+    "title": "回看全称否定",
+    "units": [
+      {
+        "zh": "此外，“有些丙不是乙”这一说法是不定的：无论是“没有任何丙是乙”，还是“并非所有丙都是乙”，“有些丙不是乙”都为真。",
+        "gr": "ἔτι ἐπεὶ ἀδιόριστον τὸ τινὶ τῶι Γ τὸ Β μὴ ὑπάρχειν, ἀληθεύεται δέ, καὶ εἰ μηδενὶ ὑπάρχει καὶ εἰ μὴ παντί, ὅτι τινὶ οὐχ ὑπάρχει,",
+        "en": "Further since it is indefinite to say some C is not B, and it is true that some C is not B, whether no C is B, or not all C is B,",
+        "ref": "26b14–16"
+      },
+      {
+        "zh": "然而，如果所取的词项使得“没有任何丙是乙”，就不会形成三段论，这一点先前已经说过了。",
+        "gr": "ληφθέντων δὲ τοιούτων ὅρων ὥστε μηδενὶ ὑπάρχειν οὐ γίνεται συλλογισμός (τοῦτο γὰρ εἴρηται πρότερον),",
+        "en": "and since if terms are assumed such that no C is B, no syllogism follows (this has already been stated)",
+        "ref": "26b17–18",
+        "note": "τοῦτο γὰρ εἴρηται πρότερον 回指小前提为全称否定的情形，可对读 26a2–13。"
+      },
+      {
+        "zh": "因此显然，仅凭词项处于这种关系，不会形成三段论；否则，取上述“没有任何丙是乙”的那些词项，也就同样会有三段论了。",
+        "gr": "φανερὸν οὖν ὅτι τῶι οὕτως ἔχειν τοὺς ὅρους οὐκ ἔσται συλλογισμός· ἦν γὰρ ἂν καὶ ἐπὶ τούτων.",
+        "en": "it is clear that this arrangement of terms will not afford a syllogism: otherwise one would have been possible with a universal negative minor premiss.",
+        "ref": "26b18–20",
+        "note": "ἐπὶ τούτων 回指上句所取的词项，译文重述了它们满足的条件。"
+      },
+      {
+        "zh": "如果把全称前提设为否定的，也可以同样加以证明。",
+        "gr": "ὁμοίως δὲ δειχθήσεται καὶ εἰ τὸ καθόλου τεθείη στερητικόν.",
+        "en": "A similar proof may also be given if the universal premiss is negative.",
+        "ref": "26b20–21"
+      }
+    ],
+    "ref": "26b14–21"
+  },
+  {
+    "title": "特称与不定",
+    "units": [
+      {
+        "zh": "同样，以下情形也绝不会形成三段论：两条前提都是特称的，无论都肯定、都否定，还是一个肯定、一个否定；或者一条不定、一条有定；或者两条都不定。",
+        "gr": "Οὐδὲ ἐὰν ἄμφω τὰ διαστήματα κατὰ μέρος ἢ κατηγορικῶς ἢ στερητικῶς, ἢ τὸ μὲν κατηγορικῶς τὸ δὲ στερητικῶς λέγηται, ἢ τὸ μὲν ἀδιόριστον τὸ δὲ διωρισμένον, ἢ ἄμφω ἀδιόριστα, οὐκ ἔσται συλλογισμὸς οὐδαμῶς.",
+        "en": "Nor can there in any way be a syllogism if both the relations of subject and predicate are particular, either positively or negatively, or the one negative and the other affirmative, or one indefinite and the other definite, or both indefinite.",
+        "ref": "26b21–24",
+        "note": "τὰ διαστήματα 在这里指词项之间的两重关系，译者采用“两条前提”。"
+      },
+      {
+        "zh": "适用于以上所有情形的共同词项是：动物、白色、马；动物、白色、石头。",
+        "gr": "ὅροι δὲ κοινοὶ πάντων ζῶιον – λευκόν – ἵππος, ζῶιον – λευκόν – λίθος.",
+        "en": "Terms common to all the above are animal, white, horse: animal, white, stone.",
+        "ref": "26b24–25"
+      }
+    ],
+    "ref": "26b21–25"
+  },
+  {
+    "title": "第一格的命名",
+    "units": [
+      {
+        "zh": "那么，从以上所述可以清楚地看出，如果这一格中有结论为特称的三段论，词项就必然处于我们所说的关系之中；因为如果词项处于其他关系，绝不会形成三段论。",
+        "gr": "Φανερὸν οὖν ἐκ τῶν εἰρημένων ὡς ἐὰν ἦι συλλογισμὸς ἐν τούτωι τῶι σχήματι κατὰ μέρος, ὅτι ἀνάγκη τοὺς ὅρους οὕτως ἔχειν ὡς εἴπομεν· ἄλλως γὰρ ἐχόντων οὐδαμῶς γίνεται.",
+        "en": "It is clear then from what has been said that if there is a syllogism in this figure with a particular conclusion, the terms must be related as we have stated: if they are related otherwise, no syllogism is possible anyhow.",
+        "ref": "26b26–28",
+        "note": "κατὰ μέρος 在这里由译者明说为结论特称。所录英译有 with a particular conclusion。"
+      },
+      {
+        "zh": "同样清楚的是，这一格中的所有三段论都是完全的三段论（因为它们全都是通过最初所取的前提而完成的）；",
+        "gr": "δῆλον δὲ καὶ ὅτι πάντες οἱ ἐν αὐτῶι συλλογισμοὶ τέλειοί εἰσι· (πάντες γὰρ ἐπιτελοῦνται διὰ τῶν ἐξ ἀρχῆς ληφθέντων),",
+        "en": "It is evident also that all the syllogisms in this figure are perfect (for they are all completed by means of the premisses originally taken)",
+        "ref": "26b28–30"
+      },
+      {
+        "zh": "而且，一切论题都能通过这一格得到证明。因为无论是属于全部、完全不属于，还是属于其中的某些、不属于其中的某些，全都能通过它得到证明。",
+        "gr": "καὶ ὅτι πάντα τὰ προβλήματα δείκνυται διὰ τούτου τοῦ σχήματος· καὶ γὰρ τὸ παντὶ καὶ τὸ μηδενὶ καὶ τὸ τινὶ καὶ τὸ μή τινι ὑπάρχειν.",
+        "en": "and that all conclusions are proved by this figure, viz. universal and particular, affirmative and negative.",
+        "ref": "26b30–33",
+        "note": "希腊文用 προβλήματα（论题），英译作 conclusions。下文逐一列出四种情形，译者承前补出谓语。"
+      },
+      {
+        "zh": "我把这样的格称为第一格。",
+        "gr": "καλῶ δὲ τὸ τοιοῦτον σχῆμα πρῶτον.",
+        "en": "Such a figure I call the first.",
+        "ref": "26b33",
+        "note": "这里用 πρῶτον 给这种格命名。括注把 σχῆμα 与 πρῶτον 合写为词组，原句两词的次序可在上方核对。"
+      }
+    ],
+    "ref": "26b26–33"
+  }
+];
+const $ = id => document.getElementById(id);
+const panel = $('panel'), inside = $('inside');
+const sections = [...document.querySelectorAll('article section')];
+const hits = '[data-u]';
+let anchor, mode, point, returnUnit;
+function prepare(node) {
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-haspopup', 'dialog');
+  node.tabIndex = 0;
+}
+document.querySelectorAll(hits).forEach(prepare);
+const visibleUnits = () => [...document.querySelectorAll(hits)].filter(t => t.getClientRects().length);
+const paragraph = node => paragraphs[sections.indexOf(node.closest('section'))];
+function wholeText(p) {
+  const join = (key, gap=' ') => p.units.map(u => u[key]).join(gap);
+  return {zh:join('zh',''),gr:join('gr'),en:join('en')};
+}
+function reading(item) {
+  return `<p class="reading">${item.zh}</p>
+    <h3>希腊文</h3><p lang="grc">${item.gr}</p>
+    <h3>英译</h3><p lang="en">${item.en}</p>
+    ${item.note ? `<h3>译校说明</h3><p class="note">${item.note}</p>` : ''}`;
+}
+function unselect() {
+  if (!anchor) return;
+  anchor.classList.remove('selected');
+  anchor.removeAttribute('aria-expanded');
+}
+function closePanel(focus = false) {
+  if (!anchor) return;
+  unselect();
+  panel.hidden = true;
+  if (focus) anchor.focus({preventScroll: true});
+  anchor = point = returnUnit = mode = null;
+}
+function showOverflow() {
+  panel.classList.toggle('more', inside.scrollHeight - inside.scrollTop > inside.clientHeight + 2);
+}
+inside.addEventListener('scroll', showOverflow, {passive:true});
+function place() {
+  if (!anchor) return;
+  const box = anchor.getBoundingClientRect();
+  const head = document.querySelector('header').offsetHeight;
+  const floor = anchor.closest('header') ? 0 : head;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  if (box.bottom < floor || box.top > vh || !anchor.getClientRects().length) return closePanel();
+  const gap = 11;
+  const above = box.top - floor - gap * 2;
+  const below = vh - box.bottom - gap * 2;
+  const fits = Math.max(above, below);
+  const available = vh - floor - 2 * gap;
+  // Keep the selected line visible. On very short screens allow the panel to overlap it.
+  panel.classList.toggle('compact', mode === 'unit' && fits < 480);
+  panel.style.maxHeight = Math.max(110, fits >= 234 ? Math.min(fits, available) : available) + 'px';
+  showOverflow();
+  const h = panel.offsetHeight, w = panel.offsetWidth;
+  const top = below >= h || below >= above ? box.bottom + gap : box.top - h - gap;
+  const center = point == null ? box.left + box.width / 2 : point;
+  panel.style.top = Math.max(floor + gap, Math.min(vh - h - gap, top)) + 'px';
+  panel.style.left = Math.max(10, Math.min(vw - w - 10, center - w / 2)) + 'px';
+}
+function show(node, kind, x = null) {
+  unselect();
+  anchor = node;
+  mode = kind;
+  point = x;
+  anchor.classList.add('selected');
+  anchor.setAttribute('aria-expanded','true');
+  let title, content;
+  const p = paragraph(node);
+  $('bar').hidden = kind !== 'unit' && kind !== 'full';
+  panel.className = kind === 'full' || kind === 'guide' ? 'wide' : kind === 'menu' ? 'narrow' : '';
+  if (kind === 'unit' || kind === 'full') {
+    const full = kind === 'full';
+    const list = full ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+    const index = list.indexOf(node);
+    $('prev').disabled = index === 0;
+    $('next').disabled = index === list.length - 1;
+    $('whole').textContent = full ? (returnUnit && paragraph(returnUnit) === p ? '回到所选' : '逐处对照') : '整段对照';
+    title = (full ? p.ref : p.units[node.dataset.u-1].ref) + (full ? '　整段对照' : '　语句对照');
+    content = reading(full ? wholeText(p) : p.units[node.dataset.u - 1]);
+  } else if (kind === 'menu') {
+    title = '第一卷第四节 · 段落';
+    content = '<div class="toc">'+paragraphs.map((part,i) => `<a href="#${sections[i].id}"><span>${part.ref}</span>${part.title}</a>`).join('')+'</div>';
+  } else if (kind === 'guide') {
+    title = '凡例与版本';
+    content = $('instructions').innerHTML;
+  }
+  $('panelTitle').textContent = title;
+  inside.innerHTML = content;
+  panel.hidden = false;
+  inside.scrollTop = 0;
+  place();
+  if (!panel.hidden) {
+    panel.focus({preventScroll:true});
+  }
+}
+function moveTo(node, kind) {
+  const r = node.getBoundingClientRect();
+  if (r.top < 79 || r.bottom > innerHeight-16) node.scrollIntoView({block:'center',behavior:'instant'});
+  show(node,kind);
+}
+function step(direction) {
+  const list = mode === 'full' ? sections.map(s => s.querySelector('.ref')) : visibleUnits();
+  const target = list[list.indexOf(anchor) + direction];
+  if (target) moveTo(target,mode);
+}
+$('prev').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('whole').onclick = () => {
+  const sec = anchor.closest('section');
+  if (mode === 'unit') {
+    returnUnit = anchor;
+    moveTo(sec.querySelector('.ref'),'full');
+  } else {
+    const back = returnUnit && sec.contains(returnUnit) ? returnUnit : sec.querySelector('[data-u]');
+    moveTo(back, 'unit');
+  }
+};
+$('dismiss').onclick = () => closePanel(true);
+document.addEventListener('click', ev => {
+  if (panel.contains(ev.target)) {
+    const link = ev.target.closest('.toc a');
+    if (link) {
+      closePanel();
+      const sec = $(link.hash.slice(1));
+      sec.querySelector('.ref').focus({preventScroll:true});
+      sec.scrollIntoView();
+    }
+    return;
+  }
+  const node = ev.target.closest(hits+',.ref,#menu,#guide,#about');
+  if (node === anchor || !node) return closePanel();
+  if (ev.detail && !getSelection().isCollapsed && getSelection().containsNode(node,true)) return;
+  returnUnit = null;
+  const kind = node.matches(hits) ? 'unit' : node.matches('.ref') ? 'full' : node.id === 'menu' ? 'menu' : 'guide';
+  show(node,kind, ev.detail ? ev.clientX : null);
+});
+document.addEventListener('keydown', ev => {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  const hit = ev.target.closest(hits);
+  if (hit && (ev.key === 'Enter' || ev.key === ' ')) {
+    ev.preventDefault(); hit.click(); return;
+  }
+  if (panel.hidden) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closePanel(true); return; }
+  if (['unit','full'].includes(mode) && ['ArrowLeft','ArrowRight'].includes(ev.key)) {
+    ev.preventDefault(); step(ev.key === 'ArrowLeft' ? -1 : 1);
+  }
+  if (['PageUp','PageDown','ArrowUp','ArrowDown'].includes(ev.key) && inside.scrollHeight > inside.clientHeight) {
+    ev.preventDefault();
+    const jump = ev.key.startsWith('Page') ? inside.clientHeight * .85 : 40;
+    inside.scrollBy(0, ev.key.endsWith('Down') ? jump : -jump);
+  }
+  if (ev.key === 'Tab') {
+    const controls = [...panel.querySelectorAll('button:enabled, a, #inside')].filter(n => n.getClientRects().length);
+    if ((ev.shiftKey && [panel,controls[0]].includes(ev.target)) || (!ev.shiftKey && controls.at(-1) === ev.target)) {
+      ev.preventDefault(); controls[ev.shiftKey ? controls.length-1 : 0].focus();
+    }
+  }
+});
+let scale = 0;
+function resizeText(delta) {
+  const first = sections.find(s => s.getBoundingClientRect().bottom > 70);
+  const before = first?.getBoundingClientRect().top;
+  scale = Math.min(6, Math.max(-2, scale+delta));
+  document.documentElement.style.setProperty('--offset',scale+'px');
+  $('smaller').disabled = scale <= -2;
+  $('larger').disabled = scale >= 6;
+  if (first && before < 80) window.scrollBy(0,first.getBoundingClientRect().top - before);
+  update();
+}
+$('smaller').onclick = () => resizeText(-2);
+$('larger').onclick = () => resizeText(2);
+function update() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  $('progress').style.transform = `scaleX(${Math.min(1,Math.max(0,scrollY/Math.max(1,distance)))})`;
+  if (anchor) place();
+}
+window.addEventListener('resize',update);
+window.addEventListener('scroll',update,{passive:true});
+document.fonts.ready.then(update);
 
+</script>
+<script src="../../书页/第四节图示.js"></script>
 <script src="../../书页/目录.js"></script>
 <script src="../../书页/图式.js"></script>
 <script src="../../书页/阅读.js"></script>

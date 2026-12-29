@@ -5,6 +5,8 @@ import re
 from html import escape as esc
 from pathlib import Path
 
+import 精读
+
 WORK = Path(__file__).resolve().parent
 BOOK = WORK.parent
 REVIEW = WORK / '理论结构'
@@ -22,6 +24,8 @@ original = data(REVIEW / 'GPT审读.js')
 checks = data(REVIEW / '交叉复核.js')['edges']
 keys = list(texts)
 volumes = {'I': '第一卷', 'II': '第二卷'}
+# 前两节沿用独立试读本。其余精读页从采用的译稿和编注排入。
+features = {'I.1': None, 'I.2': '第二节论证', 'I.3': '第三节图示', 'I.4': '第四节图示'}
 assert keys == [f'{v}.{n+1}' for v, count in zip(volumes, (46, 27)) for n in range(count)]
 
 
@@ -121,7 +125,7 @@ def volume_items(v):
 
 
 def section_link(item, root):
-    mark = '<small>精读</small>' if item['key'] in keys[:2] else ''
+    mark = '<small>精读</small>' if item['key'] in features else ''
     return f'''<a class="entry" href="{root}{item['path']}"><span>{item['key']}</span><b>{esc(item['title'])}{mark}</b><i>{item['first']} – {item['last']}</i><em>{item['gr']:,} / {item['en']:,}</em></a>'''
 
 
@@ -152,7 +156,7 @@ def title_page(v=None):
 <div id="explorer"><div id="groupList"></div><div id="selectedGroup"></div></div>
 <div id="edition" class="blockTitle"><h2>编译说明</h2><span>整书试读本</span></div>
 <div class="imprint"><div><h3>底本与参照</h3><p>亚里士多德《前分析篇》两卷。希腊文据 Bibliotheca Augustana 所录 W. D. Ross 校本（牛津，1964）。英译据 A. J. Jenkinson 的 <i>Prior Analytics</i>，取自 The Internet Classics Archive。英文保留原译分段，按节与希腊文对照。</p><p>页行依贝克尔本。已核查节界及部分异文，尚未逐字校勘全部影印页。<a href="制作/底本/版本核查.md">版本核查 ↗</a></p></div>
-<div><h3>译校与图式</h3><p>第一卷第一、二节有中文试译，由 Gemini 据希腊文译写和修订，GPT 审校。其余各节收录希腊文和英译。节题、论题、图式与提要均由编辑整理，可随共读修订。</p><p>书序依原书。图中两卷分列，线条分别标记后文回顾前文和实际运用前文规则的地方。<a href="制作/理论结构/审读.html">审读记录 ↗</a></p></div></div>'''
+<div><h3>译校与图式</h3><p>第一卷第一至第四节有中文试译，由 Gemini 据希腊文译写和修订，GPT 审校。其余各节收录希腊文和英译。节题、论题、图式与提要均由编辑整理，可随共读修订。</p><p>书序依原书。图中两卷分列，线条分别标记后文回顾前文和实际运用前文规则的地方。<a href="制作/理论结构/审读.html">审读记录 ↗</a></p></div></div>'''
     title = name if v else '亚里士多德'
     body = f'''<header class="barTop"><div class="tools">{parent}<div class="spring"></div><a href="{jump}">{'卷内目录' if v else '全书图式'}</a><a href="{target}">{alternate}</a>{TOOLS}</div></header>
 <main id="reading" class="titlePage">
@@ -165,16 +169,31 @@ def title_page(v=None):
     layout(path, title, root, body, 'volume' if v else 'cover', v or '')
 
 
-def close_reading(item):
+def trial_pages(key):
     """只取试读本的图、译文、凡例与对照程序，另排全书导航。"""
-    label = '第一卷' + item['label']
-    version = '第二版' if item['key'] == 'I.1' else ''
+    label = '第一卷' + chapters[key]['label']
+    version = '第二版' if key == 'I.1' else ''
     raw = (WORK / f'分节试读/{label}/前分析篇-{label}-精读{version}.html').read_text().replace('卷首', '节首')
     styles = raw[raw.index('<style>'):raw.index('</style>')+8]
     icons = raw[raw.index('<svg width="0"'):raw.index('<header>')]
     art = raw[raw.index('<figure id="figure"'):raw.index('</figure>')+9]
     copy = raw[raw.index('<div class="legend"'):raw.index('<footer>')]
     panel = raw[raw.index('<div id="panel"'):raw.index('</script>')+9]
+    return styles, icons, art, copy, panel
+
+
+def close_reading(key):
+    if key not in features:
+        return ('',) * 5
+    if key in ('I.1', 'I.2'):
+        styles, icons, art, copy, panel = trial_pages(key)
+    else:
+        styles, icons, art, copy, panel = 精读.prepare(chapters[key], texts[key], trial_pages('I.2'))
+    if key == 'I.2':
+        panel = panel.replace('篇末还可以在原例中试一次。', '第六至九段可逐步查看论证，点步骤名可以直接跳转，浅蓝底标出相应原句。第八段的“核对”由编辑接续前文补示。圆圈标出词项的范围，图示只画其中一种可能的情形。第六段的丙始终是反设中的同一个对象。')
+    if name := features[key]:
+        styles += f'\n<link rel="stylesheet" href="../../书页/{name}.css">\n'
+        panel += f'\n<script src="../../书页/{name}.js"></script>'
     return styles, icons, art, copy, panel
 
 
@@ -205,8 +224,8 @@ def source_columns(t):
 def reader(index, key):
     item = chapters[key]
     vol, title, label = volumes[item['vol']], esc(item['title']), item['label']
-    close = index < 2
-    styles, icons, art, copy, panel = close_reading(item) if close else ('',)*5
+    close = key in features
+    styles, icons, art, copy, panel = close_reading(key)
     # 中文精读的段落与凡例仍使用原浮窗，底本另有按语言生成的段落表。
     manual = '<button id="guide" aria-haspopup="dialog">凡例</button>' if close else ''
     chinese = '<button data-mode="zh" aria-pressed="true">中文精读</button>' if close else ''
@@ -217,7 +236,11 @@ def reader(index, key):
 <button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
 <div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
 <div id="relations" hidden></div>'''
-    details = f'''<div class="titles"><div class="kicker">{vol}　{label}</div><h1>{title}</h1>
+    heading = title
+    if key in ('I.3', 'I.4'):
+        first, sep, last = title.partition('与')
+        heading = f'<span>{first}</span><span>{sep}{last}</span>'
+    details = f'''<div class="titles"><div class="kicker">{vol}　{label}</div><h1>{heading}</h1>
 <div class="measure">{limits([item])}<span>希腊文 {item['gr']:,} 词　·　英译 {item['en']:,} 词</span></div></div>'''
     body = f'''<header class="barTop"><div class="tools">
 {TOOLS}<div class="crumbs"><a href="../../index.html">{SEAL}前分析篇</a><a href="../index.html">{vol}</a><button id="menu" aria-haspopup="dialog" title="本节段落">{label} ﹀</button></div>

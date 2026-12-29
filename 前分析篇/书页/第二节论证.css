@@ -1,0 +1,66 @@
+@media screen{.copy .proofSource:not(.selected){background:#e8effb}}
+.conversion,#counter.conversion{container-type:inline-size;margin-top:1em;border-block:1px solid var(--hair);padding:0;letter-spacing:normal;break-inside:avoid}
+.conversion figcaption,#counter.conversion figcaption{justify-content:space-between;margin:0 .65em;min-height:42px;font-size:13px;font-variant-numeric:tabular-nums}
+.conversion .ofA{color:var(--oxide)}.conversion .ofB{color:var(--blue)}
+.conversionScene,#counter.conversion .scene{display:flex;align-items:center;justify-content:center;gap:5%;padding:.15em 0 .7em}
+.conversionTerms,#counter.conversion .scene>svg{display:block;flex:none;width:43%;max-width:270px;font:23px var(--text);text-anchor:middle;user-select:none}
+.conversionTerms ellipse{fill:var(--paper);fill-opacity:.42;stroke:currentColor;stroke-width:1.65}
+.conversionTerms ellipse.ofA{fill:#f8e0d6}.conversionTerms ellipse.ofB{fill:#dbe6ff}
+.conversionTerms text{fill:currentColor;stroke:var(--paper);stroke-width:5;stroke-linejoin:round;paint-order:stroke;font-size:26px;font-weight:600}
+.conversionTerms .onePoint circle:first-child{fill:var(--paper);stroke:var(--ink);stroke-width:1}
+.conversionTerms .onePoint circle+circle{fill:var(--ink)}
+.conversionTerms .sameC{opacity:0}.conversionTerms.withC .sameC{opacity:1}
+.conversionTerms .sameC text{font-size:21px;font-weight:400}
+.conversionTerms .sameC path{fill:none;stroke:currentColor;stroke-width:1.6}
+.conversionTerms:not(.fromB) .sameC .ofB,.conversionTerms.fromB .sameC .ofA{opacity:0}
+.conversionReading{font:calc(var(--size)*.97)/1.4 var(--text);width:13.5em;display:grid;grid-template-columns:3.7em 9.8em;grid-template-rows:2em 2.2em 2em;align-items:center}
+.conversionReading small,#counter.conversion .claim small{font:13px/1.6 var(--ui);color:var(--soft);letter-spacing:.04em}
+.conversionReading small{grid-column:1;justify-self:start}
+.conversionReading small+div{grid-column:2}
+.conversionReading svg{grid-column:2;grid-row:2;width:100%;height:100%;fill:none;stroke-width:1.3;stroke:currentColor}
+.conversionReading small:nth-of-type(2),.conversionReading div:last-child{grid-row:3}
+.conversionReading .gap{stroke:var(--paper);stroke-width:6}
+.conversionReading:is([data-link=冲突],[data-link=对照]) small:nth-of-type(2){color:var(--oxide)}
+.conversionLine{display:grid;grid-template-columns:4em 1.8em 2.2em 1.8em;align-items:baseline;text-align:center}
+.conversionLine span:first-child{text-align:left}
+.conversionLine b,.conversionPhrase b{font-size:1.16em;font-weight:600}
+.conversionReading[data-link=对照] .conversionLine span:first-child,.conversionReading[data-link=反设] .conversionLine span:first-child{text-decoration:underline var(--oxide) 1px;text-underline-offset:.24em}
+.conversionReading[data-link=换位] [data-quantifier=有些]:last-child span:first-child{text-decoration:underline var(--blue) 1px;text-underline-offset:.24em}
+#counter.conversion .claim{font-size:calc(var(--size)*.97);min-width:9.8em;letter-spacing:normal}
+#counter.conversion .scene>svg{font-size:20px}
+#counter.conversion .conversionKey{font-size:17px;font-weight:600}
+#counter.conversion:not([data-step="1"]) .conversionKey,#counter.conversion:not([data-step="2"]) .conversionRing,#counter.conversion[data-step="1"] .marker{opacity:0}
+#counter.conversion[data-step="1"] .region{opacity:.22}
+#counter.conversion[data-step="2"] #claim{color:var(--blue)}
+.conversionSteps{display:flex;align-items:stretch;justify-content:space-between;font:14px/1.5 var(--ui);color:var(--soft);user-select:none}
+.conversionSteps button{position:relative;min-height:48px;flex:1;padding-top:10px}
+.conversionSteps [aria-pressed]::before,.conversionSteps [aria-pressed]::after{content:'';position:absolute;top:6px;left:0;width:100%;border-top:1px solid var(--hair)}
+.conversionSteps [aria-pressed]:nth-child(2)::before{width:50%;left:50%}
+.conversionSteps [aria-pressed]:nth-last-child(2)::before{width:50%}
+.conversionSteps [aria-pressed]::after{top:3px;left:calc(50% - 3.5px);width:7px;height:7px;border:1px solid currentColor;border-radius:50%;box-sizing:border-box;background:var(--paper)}
+.conversionSteps [aria-pressed=true]{color:var(--blue);font-weight:600}
+.conversionSteps [aria-pressed=true]::after{background:var(--blue);box-shadow:0 0 0 3px var(--lit)}
+.conversionSteps [aria-label]{padding-top:0;color:var(--blue);flex:0 0 6em}
+.conversionSteps button:first-child .icon{transform:rotate(180deg)}
+.conversionSteps button:focus-visible{outline-offset:-3px}
+@container (max-width:25em){
+ .conversionScene,#counter.conversion .scene{flex-direction:column;gap:.35em}
+ .conversionTerms,#counter.conversion .scene>svg{width:min(10.5em,77%)}
+ .conversionReading{width:13.1em;font-size:min(.91em,7.45cqi);grid-template-columns:3.3em 9.8em;grid-template-rows:1.8em 1.5em 1.8em}
+ .conversionReading small{font-size:min(12px,4cqi);letter-spacing:0}
+ .conversion figcaption,#counter.conversion figcaption{font-size:12px;margin:0 .2em}
+ #counter.conversion .claim{display:grid;gap:.3em;font-size:min(.91em,7.45cqi);min-width:0}
+ #counter.conversion .claim div{margin:0;display:flex;gap:.6em;align-items:center;justify-content:space-between}
+ #counter.conversion .claim small{font-size:min(12px,4cqi);letter-spacing:0}
+ .conversionSteps [aria-label]{flex:0 0 40px}
+ .conversionSteps [aria-label] span{display:none}
+ .conversionSteps .icon{width:21px;height:21px}
+ .conversionSteps{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .conversionTerms ellipse{transition:cx .43s,rx .43s,ry .43s}
+ .conversionTerms>text,.conversionTerms .onePoint{transition:transform .43s,opacity .24s}
+ .conversionTerms .sameC,.conversionTerms .sameC path,.conversionRing,.conversionKey{transition:opacity .25s}
+}
+@media(prefers-reduced-motion:reduce){.conversion svg *{transition:none}}
+@media print{.conversion{display:none}}
