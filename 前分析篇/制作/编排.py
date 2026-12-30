@@ -7,6 +7,7 @@ from pathlib import Path
 
 import 三格
 import 初稿
+import 引用
 import 精读
 
 WORK = Path(__file__).resolve().parent
@@ -99,6 +100,18 @@ TOOLS = '''<button id="drawerOpen" aria-controls="contents" aria-expanded="false
 def layout(path, title, root, body, page, current='', styles='', icons='', extra=''):
     destination = BOOK / path
     destination.parent.mkdir(parents=True, exist_ok=True)
+    # 封面先注册段落图，再绘制全书图式。正文的引文定位在阅读模式就绪后运行。
+    assets = ()
+    scripts = ['目录', '图式', '阅读']
+    if page == 'cover':
+        assets = ('段落图式',)
+        scripts[1:1] = ['引文表', *assets]
+    elif current in chapters:
+        assets = ('引用', '引文往返')
+        scripts.insert(1, '引文表')
+        scripts.extend(assets)
+    sheets = ''.join(f'\n<link rel="stylesheet" href="{root}书页/{name}.css">' for name in assets)
+    includes = '\n'.join(f'<script src="{root}书页/{name}.js"></script>' for name in scripts)
     destination.write_text(f'''<!doctype html>
 <html lang="zh-Hans">
 <head>
@@ -106,16 +119,14 @@ def layout(path, title, root, body, page, current='', styles='', icons='', extra
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · 前分析篇</title>
 {styles}<link rel="stylesheet" href="{root}书页/字体.css">
-<link rel="stylesheet" href="{root}书页/版式.css">
+<link rel="stylesheet" href="{root}书页/版式.css">{sheets}
 </head>
 <body class="{page}" data-key="{current}" data-root="{root}" id="top">
 {icons}<a class="jumpText" href="#reading">跳到正文</a>
 {body}
 <dialog id="contents" aria-label="全书目录"><div class="drawerHead"><strong>全书目录</strong><button id="pin" aria-pressed="false">固定目录</button><button id="dismissList" aria-label="关闭目录">×</button></div><div id="shelf"></div></dialog>
 {extra}
-<script src="{root}书页/目录.js"></script>
-<script src="{root}书页/图式.js"></script>
-<script src="{root}书页/阅读.js"></script>
+{includes}
 </body>
 </html>
 ''')
@@ -165,7 +176,7 @@ def title_page(v=None):
 <div id="explorer"><div id="groupList"></div><div id="selectedGroup"></div></div>
 <div id="edition" class="blockTitle"><h2>编译说明</h2><span>两卷 73 节　·　中文初稿</span></div>
 <div class="imprint"><div><h3>底本与参照</h3><p>亚里士多德《前分析篇》两卷。希腊文据 Bibliotheca Augustana 所录 W. D. Ross 校本（牛津，1964）。英译据 A. J. Jenkinson 的 <i>Prior Analytics</i>，取自 The Internet Classics Archive。英文保留原译分段，按节与希腊文对照。</p><p>页行依贝克尔本。已核查节界及部分异文，尚未逐字校勘全部影印页。<a href="制作/底本/版本核查.md">版本核查 ↗</a></p></div>
-<div><h3>译校与图式</h3><p>两卷均有中文，Gemini 据希腊文翻译和修订，GPT 审校。第一卷前四节可逐句精读，余下 69 节为按段对照的初稿，尚待共读校订。点段旁页行号可展开希腊原文，校本删括另列附译。<a href="制作/初稿/README.md">初稿与核查记录 ↗</a></p><p>节题、论题、图式与提要均由编辑整理，可随共读修订。</p><p>书序依原书。图中两卷分列，线条分别标记后文回顾前文和实际运用前文规则的地方。<a href="制作/理论结构/审读.html">审读记录 ↗</a></p></div></div>'''
+<div><h3>译校与图式</h3><p>两卷均有中文，Gemini 据希腊文翻译和修订，GPT 审校。第一卷前四节可逐句精读，余下 69 节为按段对照的初稿，尚待共读校订。点段旁页行号可展开希腊原文，校本删括另列附译。<a href="制作/初稿/README.md">初稿与核查记录 ↗</a></p><p>点正文中的「引」重读前文，点出处看高亮原句。连续查阅后可逐级返回。<a href="制作/回指核查/README.md">回指核查 ↗</a></p><p>节题、论题、图式与提要均由编辑整理，可随共读修订。图中两卷分列，线条分别标记回指和运用。选节后点段号可看前后文。<a href="制作/理论结构/审读.html">审读记录 ↗</a></p></div></div>'''
     title = name if v else '亚里士多德'
     body = f'''<header class="barTop"><div class="tools">{parent}<div class="spring"></div><a href="{jump}">{'卷内目录' if v else '全书图式'}</a><a href="{target}">{alternate}</a>{TOOLS}</div></header>
 <main id="reading" class="titlePage">
@@ -269,11 +280,12 @@ def reader(index, key):
 <dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>{label}　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>'''
     page = 'annotated' if close else 'illustrated' if art else 'baseText'
     layout(item['path'], vol+label+'　'+title, '../../', body, 'sectionPage '+page, key, styles, icons, panel)
+    return 引用.passages(drafts.get(key), panel)
 
 
 title_page()
 for v in volumes:
     title_page(v)
-for index, key in enumerate(keys):
-    reader(index, key)
-print(f'{len(keys)} 节，{len(groups)} 组，{len(edges)} 处联系')
+book = {key: reader(index, key) for index, key in enumerate(keys)}
+count = 引用.export(ASSETS / '引文表.js', book, texts, edges)
+print(f'{len(keys)} 节，{len(groups)} 组，{len(edges)} 处原审读联系，{count} 处正文引用')

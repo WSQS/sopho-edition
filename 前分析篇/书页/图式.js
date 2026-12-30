@@ -12,6 +12,13 @@
   const review = root + '制作/理论结构/审读.html#';
   const atLine = (k, span) => `${chapterURL(k)}#L${span.split('–')[0]}`;
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  // 沿用审读编号与原页行。后经正文核实为明引的旧“运用”，在图中只算一次回指。
+  const refs = window.PRIORA_REFS || [];
+  const checked = new Set(refs.map(r=>r.edge).filter(Boolean));
+  const cross = edges.map(e=>checked.has(e.id) && e.kind==='运用' ? {...e,kind:'回指',revised:true} : e);
+  for (const r of refs) {
+    if (r.from!==r.to && !r.edge) cross.push({before:r.to,after:r.from,kind:'回指',citation:r});
+  }
 
   // 一条曲线对应一节。按卷等分角度，组与组之间留出空隙。
   function halfPlate(v, sign, cy) {
@@ -55,10 +62,19 @@
     const here = earlier ? edge.use : edge.source;
     const current = earlier ? edge.after : edge.before;
     const name = escape(chapters[k].title);
+    if (edge.citation) {
+      const r = edge.citation;
+      const use = `<a href="${chapterURL(r.from)}#p${pad(r.at)}" title="读回指句所在段落">${r.use}</a>`;
+      const source = `<a href="${chapterURL(r.to)}#cite-${r.id}" title="读所引原句">${r.source}</a>`;
+      return `<div class="branch recall citationBranch" data-citation="${r.id}">
+        <a class="toChapter" href="${chapterURL(k)}"><i>${k}</i>${name}</a>
+        <div class="proofLinks">${earlier?use:source}<span class="edgeKind">正文回指</span>${earlier?source:use}</div></div>`;
+    }
+    const pending = window.PRIORA_REFS && edge.kind==='回指' && !checked.has(edge.id);
     return `<div class="branch ${edge.kind==='回指'?'recall':'apply'}" data-evidence="${edge.id}">
       <a class="toChapter" href="${chapterURL(k)}"><i>${k}</i>${name}</a>
       <div class="proofLinks"><a href="${atLine(current,here)}" title="所选节原文">${here}</a>
-      <a class="edgeKind" href="${review}${edge.id}" title="核对两处原文与审读记录 ${edge.id}">${edge.kind}</a>
+      <a class="edgeKind" href="${review}${edge.id}" title="核对两处原文与审读记录 ${edge.id}${edge.revised?'，原列运用，复核后归入回指':''}">${edge.kind}${pending?'待核':''}</a>
       <a href="${atLine(k,there)}" title="关联节原文">${there}</a></div></div>`;
   }
 
@@ -79,7 +95,7 @@
     });
     const here = points[k], connected = new Set(), drawn = new Set();
     const paths = [];
-    for(const e of edges) {
+    for(const e of cross) {
       if(k!==e.before && k!==e.after) continue;
       const id = k===e.before?e.after:e.before;
       const token = id+e.kind;
@@ -108,12 +124,14 @@
 
   function connections(k) {
     const parts = [true,false].map(before => {
-      const items = edges.filter(e => (before?e.after:e.before)===k);
+      const items = cross.filter(e => (before?e.after:e.before)===k);
       if (!items.length) return '';
       return `<div class="branches"><h4>${before?'本节所据的前文':'用到本节的后文'}　${items.length} 处</h4>${items.map(item=>branch(item,before)).join('')}</div>`;
     }).join('');
     if (!parts) return '<p class="info">本节暂未核定跨节联系。</p>';
-    return `${arcs(k)}<p class="info">下表左为 ${k}，右为关联节。点页行读原文，点“回指”或“运用”核对两端依据。</p><div class="branchesWrap">${parts}</div>`;
+    const extra = cross.some(e=>e.citation && (e.before===k || e.after===k));
+    const update = cross.some(e=>e.revised && (e.before===k || e.after===k));
+    return `${arcs(k)}<p class="info">下表左为 ${k}，右为关联节。点页行读原文，点“回指”或“运用”核对两端依据。${extra?'“正文回指”两端直达译文。':''}${update?`<a href="${root}制作/回指核查/旧号对照.md">原列运用、复核后归入回指的条目 ↗</a>`:''}</p><div class="branchesWrap">${parts}</div>`;
   }
 
   function facts(k) {
@@ -139,6 +157,7 @@
       pick.innerHTML = `<div class="minor">${volumes[c.vol]}　/　${groupNo(c.group)}</div><h3>${escape(g.name)}</h3><p>${escape(g.role)}</p>
         <div class="siblings">${g.keys.map(id=>`<a href="#map-${id}" aria-current="${id===c.key}">${id}</a>`).join('')}</div>
         <a class="goRead" href="${chapterURL(c.key)}">${c.key}　${escape(c.title)} <span>阅读 →</span></a>${facts(c.key)}${connections(c.key)}`;
+      window.PRIORA_PARAGRAPH_MAP?.(pick,c.key);
       if (chapters[k]) {
         const target = innerWidth<820 ? pick : byId('map');
         target.scrollIntoView({block:'start'});

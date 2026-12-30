@@ -1,0 +1,28 @@
+/* 段号沿书序排列。图形跟随文字换行，不缩小触控区域。 */
+.paragraphMap{margin:26px 0 32px;padding:15px 0 23px;border-block:1px solid var(--hair)}
+.paraHeading,.paraRead,.paraEnds{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.paraHeading h4{font:600 20px/1.5 var(--text);margin:0}.paraHeading small{font:14px var(--ui);color:var(--soft);margin-left:8px;white-space:nowrap}
+.allParas,.paraRead a,.paraEnds a{color:var(--blue);min-height:44px;display:inline-flex;align-items:center}
+.allParas{font:14px var(--ui);white-space:nowrap}.allParas:disabled{color:var(--soft);opacity:1;visibility:hidden}
+.paraPlot{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));padding:0 16px;max-width:100%;margin:auto}
+.paraPlot svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--oxide);stroke-width:1.5;stroke-dasharray:4 3}.paraPlot .muted{opacity:.18}
+.paraPlot button{position:relative;height:82px;flex-direction:column;justify-content:flex-end;gap:10px;padding-bottom:3px;font:15px/20px var(--text);color:var(--blue);font-variant-numeric:tabular-nums;scroll-margin-top:calc(var(--bar) + 10px)}
+.paraPlot button:before{content:'';position:absolute;left:0;right:0;bottom:36px;border-top:1px solid var(--hair)}
+.paraPlot i{position:relative;display:block;width:8px;height:8px;border-radius:50%;background:#9aa9c7}
+.paraPlot .external i{outline:1px solid var(--blue);outline-offset:3px;background:var(--blue)}.paraPlot .internal i{background:var(--oxide)}
+.paraPlot button:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--oxide);font-weight:650}
+.paraPlot button[aria-pressed=true] i{background:var(--oxide)}.paraPlot .external[aria-pressed=true] i{outline:2px solid var(--oxide);outline-offset:4px}
+.paraPlot button[aria-pressed=true]:after{content:'';position:absolute;bottom:0;width:24px;border-bottom:2px solid}
+.paraRead{border-top:1px solid var(--hair);font:15px/1.55 var(--text);flex-wrap:wrap;gap:0 12px}
+.paragraphMap h5{margin:17px 0 5px;font:600 16px/1.8 var(--text)}
+.paraLink{padding:3px 0}.paraLink+.paraLink{border-top:1px solid var(--hair)}
+.paraEnds{font:15px/1.5 var(--text);color:var(--blue)}.paraEnds a{flex:0 1 auto;max-width:42%;overflow-wrap:anywhere}.paraEnds a:last-child{text-align:right}
+.paraEnds span{display:flex;align-items:center;gap:6px;flex:1;white-space:nowrap;font:13px var(--ui)}.paraEnds span:before,.paraEnds span:after{content:'';border-top:1.5px solid;flex:1}
+.paraEnds a:hover,.paraRead a:hover,.allParas:hover{text-decoration:underline;text-underline-offset:4px}
+.recall .paraEnds span{color:var(--oxide)}.recall .paraEnds span:before,.recall .paraEnds span:after{border-top-style:dashed}
+.paraCue{font:16px/1.85 var(--text);padding-bottom:9px;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .paraHeading h4{font-size:18px}.paraHeading small,.allParas{font-size:13px}.paraHeading small{margin-left:3px}.paraRead{font-size:14px}
+ .paraEnds{gap:5px;font-size:14px}.paraEnds span{font-size:12px;gap:4px}.paraCue{font-size:15px}
+}
+@media(max-width:370px){.paraEnds{font-size:13px;gap:4px}.paraEnds span{gap:2px}}

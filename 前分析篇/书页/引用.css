@@ -1,0 +1,18 @@
+/* 用伪元素排印“引”，段落表、选取和复制仍是原来的连续译文。 */
+.citeMark{width:24px;height:24px;vertical-align:.22em;user-select:none;color:var(--oxide);font:600 12px/1 var(--text);letter-spacing:0}
+.citeMark::before{content:'引';display:grid;place-items:center;width:17px;height:17px;border:1px solid;border-radius:50%}
+.citeMark:is(:hover,:focus-visible,[aria-expanded=true])::before{background:var(--oxide);border-color:var(--oxide);color:var(--paper)}
+#citePanel{position:fixed;inset:auto;margin:0;width:min(430px,100vw - 24px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden}
+#citePanel::backdrop{background:#12234c0c}
+.citeHead{display:flex;align-items:center;justify-content:space-between;flex:none;gap:8px;border-bottom:1px solid var(--hair);padding-left:18px}
+.citeHead button{flex:none;width:44px;height:44px;color:var(--soft);font:24px var(--text)}
+#citeTitle,.citeLink{display:flex;align-items:center;min-height:44px;color:var(--blue);font:600 15px/1.5 var(--text);overflow-wrap:anywhere}
+.citeLink:hover{color:var(--oxide);text-decoration:underline;text-underline-offset:4px}
+.citeText p+.citeLink{margin-top:.7em;border-top:1px solid var(--hair)}
+.citeText{padding:14px 18px 17px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;overflow-wrap:anywhere;font:calc(18px + var(--offset))/1.8 var(--text)}
+.citeText:focus-visible{outline-offset:-3px}
+.citeText p{margin:0}.citeText p+p{margin-top:.7em}
+.citeText mark,.citeFocus{color:inherit;background:#f9e2d5;border-bottom:1px solid #ca765d}
+@media screen{body[data-mode=zh]{padding-bottom:var(--citeTail,0px)}}
+@media(max-width:680px){.citeText{font-size:calc(17px + var(--offset));padding:12px 15px 14px}.citeHead{padding-left:15px}#citeTitle,.citeLink{font-size:14px}}
+@media print{.citeMark,#citePanel[open]{display:none}.citeFocus{background:none;border:0}}
