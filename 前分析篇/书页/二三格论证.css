@@ -1,0 +1,45 @@
+/* 分段初稿没有精读页的浮窗与图标样式。原文和图示共用段号，窄屏收回页行号一栏。 */
+#translation .draftPassage:target>p:has(.proofSource){background:none;outline:none}
+.draftText .conversion{--size:1em;margin:1em 0 0;line-height:1.65;overflow-wrap:normal}
+.draftText .conversion+.conversion{margin-top:0;border-top:0}
+.draftText .conversion figcaption{display:flex;align-items:center;gap:.7em;color:var(--soft);font-family:var(--ui);line-height:1.6}
+.draftText .conversion figcaption a{color:var(--blue);font:1.08em/2.6 var(--text);margin-right:auto;white-space:nowrap}
+.draftText .conversion figcaption span:last-child{white-space:nowrap}
+.draftText .conversion .icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.draftText .animalTerms div{grid-template-columns:2.6em 1.4em 1fr 4.25em}
+.draftText .termCase small{font:calc(13px + var(--offset)*.4)/1.65 var(--ui)}
+.draftText .animalReading{font-size:min(3.42cqi,1em)}
+.draftText .animalReading span{display:block;min-height:1.65em}
+.draftText .animalReading b,.draftText .animalTerms b{line-height:1.3}
+.draftText .animalReading select{margin-left:.5em;max-width:75%}
+.draftText .animalExamples [role=group]{margin-top:.15em}
+.draftText .animalExamples.withQualification{position:relative}
+.draftText .withQualification svg[aria-hidden=true]{visibility:hidden}
+.draftText .animalExamples .qualification{position:absolute;inset:0;display:grid;align-content:center;justify-content:center;text-align:center;gap:.6em;line-height:1.65;font-size:min(1em,3.9cqi)}
+.qualification div:last-child{padding-top:.65em;border-top:1px solid var(--hair)}
+.draftText .animalNote{display:grid;max-width:44em;align-items:center;min-height:3.4em}
+.draftText .animalNote div{grid-area:1/1}
+.draftText .animalNote [inert]{visibility:hidden}
+.draftText .termCase .proofGraph,.draftText .termCase .instanceGraph{width:min(100%,320px);margin:auto;overflow:visible}
+.draftText .proofGraph text{fill:currentColor;font-size:30px}
+.draftText .proofGraph .pairKind{font:15px var(--ui);fill:var(--soft)}
+.draftText .proofGraph path{fill:none;stroke-width:1.6}
+.draftText .proofGraph path[stroke-width]{stroke-width:8}
+.draftText .proofGraph .hair{stroke:var(--hair);stroke-width:1}
+.draftText .instanceGraph circle{fill:var(--ink)}
+.draftText .instanceGraph g:last-child text{font-size:20px}
+@media(max-width:700px){.draftText .conversion{margin-left:calc(-1 * var(--gutter))}}
+@container (max-width:25em){
+ .draftText .conversion figcaption{gap:0 .35em;min-height:42px;font-size:min(12px,3.8cqi)}
+ .draftText .conversion figcaption a{font-size:1em}
+ .draftText .termCase small{font-size:min(12px,4.4cqi)}
+ .draftText .animalReading{font-size:min(6.6cqi,1em)}
+ .draftText .termCase .proofGraph,.draftText .termCase .instanceGraph{width:min(76%,240px)}
+ .draftText .animalExamples .qualification{gap:.25em;font-size:min(1em,6.2cqi)}
+ .draftText .qualification div:last-child{padding-top:.25em}
+ .draftText .animalExamples.withQualification{min-height:max(min(40cqi,130px),6em)}
+ .draftText .animalScene{gap:.25em}
+ .draftText .stepProof .animalExamples{min-height:min(47cqi,148px)}
+ .draftText .animalExamples{min-height:min(40cqi,130px)}
+ .draftText .conversionSteps [aria-label]{flex-basis:clamp(34px,11cqi,40px)}
+}

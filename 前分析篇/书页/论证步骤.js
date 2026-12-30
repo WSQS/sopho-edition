@@ -1,9 +1,9 @@
-// 每步对应同段中的若干原句。先呈现首步，读者操作后再标出原句。
+// 精读页按段内编号找原句，跨段的初稿图示直接给出对应的语句元素。
 function proofSteps(figure, names, citations, paint) {
   'use strict';
   const section = figure.closest('section');
-  const article = section.closest('article');
-  const arrow = '<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg>';
+  const article = section.closest('article,.draftText');
+  const arrow = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h13m-6-6 6 6-6 6"/></svg>';
   figure.classList.add('conversion');
   const controls = document.createElement('div');
   controls.className = 'conversionSteps';
@@ -22,7 +22,10 @@ function proofSteps(figure, names, citations, paint) {
     if (!initial) {
       article.querySelectorAll('.proofSource').forEach(unit=>unit.classList.remove('proofSource'));
       const units = typeof citations==='function' ? citations(i) : citations[i];
-      for (const n of units) section.querySelector(`[data-u="${n}"]`).classList.add('proofSource');
+      for (const unit of units) {
+        const target = unit instanceof Element ? unit : section.querySelector(`[data-u="${unit}"]`);
+        target.classList.add('proofSource');
+      }
     }
     current = i;
     figure.dataset.step = i + 1;

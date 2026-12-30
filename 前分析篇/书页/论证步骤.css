@@ -1,4 +1,4 @@
-@media screen{.copy .proofSource:not(.selected){background:#e8effb}}
+@media screen{.copy .proofSource:not(.selected),.draftText .proofSource{background:#e8effb}}
 .conversion,#counter.conversion{container-type:inline-size;margin-top:1em;border-block:1px solid var(--hair);padding:0;letter-spacing:normal;break-inside:avoid}
 .conversion figcaption,#counter.conversion figcaption{justify-content:space-between;margin:0 .65em;min-height:42px;font-size:13px;font-variant-numeric:tabular-nums}
 .conversionSteps{display:flex;align-items:stretch;justify-content:space-between;font:14px/1.5 var(--ui);color:var(--soft);user-select:none}
