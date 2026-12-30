@@ -155,6 +155,8 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-botto
 
 </style>
 <link rel="stylesheet" href="../../书页/精读.css">
+<link rel="stylesheet" href="../../书页/论证步骤.css">
+<link rel="stylesheet" href="../../书页/三格.css">
 <link rel="stylesheet" href="../../书页/第四节图示.css">
 <link rel="stylesheet" href="../../书页/字体.css">
 <link rel="stylesheet" href="../../书页/版式.css">
@@ -178,34 +180,28 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-botto
 <button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
 <div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
 <div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第四节</div><h1><span>第一格的成立条件</span><span>与四种结论</span></h1>
-<div class="measure">25b26 – 26b33<span>希腊文 892 词　·　英译 1,104 词</span></div></div><figure id="figure" class="firstFigure" aria-label="编辑图示 · 第一格，只列全称和特称前提">
- <div class="spoken">甲、乙、丙分别记作 Α、Β、Γ。中项乙在两条前提中上下对齐，两端是甲和丙。</div>
+<div class="measure">25b26 – 26b33<span>希腊文 892 词　·　英译 1,104 词</span></div></div><figure id="figure" class="syllogism firstFigure" aria-label="编辑图示 · 第一格，只列全称和特称前提">
+ <div class="middleRole">甲、乙、丙分别记作 Α、Β、Γ。中项乙一主一谓。</div>
  <div class="terms">
   <div class="majorPremise">
-   <label>大前提<select name="major" aria-describedby="majorPhrase">
-    <option value="all">全称肯定</option><option value="none">全称否定</option>
-    <option value="some">特称肯定</option><option value="someNot">特称否定</option>
-   </select></label>
+   <label>大前提<select name="major" aria-describedby="majorPhrase"><option value="all" selected>全称肯定</option><option value="none">全称否定</option><option value="some">特称肯定</option><option value="someNot">特称否定</option></select></label>
    <div class="relation">
     <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <span class="term" aria-hidden="true">Α</span><span id="majorPhrase">所有乙都是甲</span><span class="term middle" aria-hidden="true">Β</span>
+    <span class="term" aria-hidden="true">Α</span><span id="majorPhrase" data-phrases="所有乙都是甲|没有一个乙是甲|有些乙是甲|有些乙不是甲">所有乙都是甲</span><span class="term middle" aria-hidden="true">Β</span>
    </div>
   </div>
   <div class="minorPremise">
-   <label>小前提<select name="minor" aria-describedby="minorPhrase">
-    <option value="all">全称肯定</option><option value="none">全称否定</option>
-    <option value="some">特称肯定</option><option value="someNot">特称否定</option>
-   </select></label>
+   <label>小前提<select name="minor" aria-describedby="minorPhrase"><option value="all" selected>全称肯定</option><option value="none">全称否定</option><option value="some">特称肯定</option><option value="someNot">特称否定</option></select></label>
    <div class="joint" aria-hidden="true"></div>
    <div class="relation">
     <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
-    <span class="term middle" aria-hidden="true">Β</span><span id="minorPhrase">所有丙都是乙</span><span class="term" aria-hidden="true">Γ</span>
+    <span class="term middle" aria-hidden="true">Β</span><span id="minorPhrase" data-phrases="所有丙都是乙|没有一个丙是乙|有些丙是乙|有些丙不是乙">所有丙都是乙</span><span class="term" aria-hidden="true">Γ</span>
    </div>
   </div>
   <div class="outcome" role="status" aria-atomic="true">
    <div class="kind">结论 · 全称肯定</div>
    <div class="relation">
-    <span class="term" aria-hidden="true">Α</span><span class="verdict">所有丙都是甲</span><span class="term" aria-hidden="true">Γ</span>
+    <span class="term" aria-hidden="true">Α</span><span class="verdict" data-phrases="所有丙都是甲|没有一个丙是甲|有些丙是甲|有些丙不是甲">所有丙都是甲</span><span class="term" aria-hidden="true">Γ</span>
     <svg class="fan" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"></svg>
    </div>
   </div>
@@ -213,9 +209,10 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-botto
  <figcaption>
   <span>编辑图示 · 第一格</span>
   <a class="readCase" href="#p03">读论证 ↘</a>
-  <a class="caseSource" href="#L25b37" aria-label="读希腊原文">原文 <span>25b37–39</span></a>
+  <a class="caseSource" href="#L25b37" aria-label="读希腊原文 25b37–39">原文 <span>25b37–39</span></a>
   <button type="button" id="replay" aria-label="重播第一格图示" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg>重播</button>
  </figcaption>
+ <script type="application/json">[[["25b37–39", 3, "all"], ["26a2–9", 4], ["26a23–25", 8, "some"], ["26b3–10", 11]], [["25b40–26a2", 3, "none"], ["26a9–13", 5], ["26a25–28", 8, "someNot"], ["26b10–14", 12]], [["26a30–36", 9], ["26a36–39", 10], ["26b21–25", 14], ["26b21–25", 14]], [["26a30–36", 9], ["26a36–39", 10], ["26b21–25", 14], ["26b21–25", 14]]]</script>
 </figure>
 </div>
 <div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">中文精读</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
@@ -351,7 +348,7 @@ section{position:relative;scroll-margin-top:calc(var(--bar) + 26px);margin-botto
  <div class="manual">
   <h3>读法</h3>
   <p>点语句看希腊文和英译，点页行号核对整段。左右方向键可逐处读，按 Esc 或点浮窗外收起。点节名展开段落目录。</p>
-  <h3>本节图示</h3><p>在节首选取两条前提，沿弧线看中项 Β 怎样居中。大前提在上，小前提在下。完整弧线表示能推出结论，断开的弧线表示两端的关系不由这两条前提确定。只列明示全称与特称的十六种搭配，不定前提另见正文。点“读论证”回到对应的中文段落，点页行读希腊原文。第十二段可切换首项，比较天鹅和雪两例。</p>
+  <h3>本节图示</h3><p>在节首选取两条前提，沿弧线看中项 Β 怎样居中。大前提在上，小前提在下。完整弧线表示能推出结论，断开的弧线表示两端的关系不由这两条前提确定。只列明示全称与特称的十六种搭配，不定前提另见正文。点“读论证”回到对应的中文段落，点页行读希腊原文。第四、五、九、十、十二、十四段可以逐步看原例。先把词项填入前提，再比较两例。浅蓝底标出对应原句。圈图只画原例中的一种情形，圈的内外和重叠处用来核对例中的事实。第九、十、十四段可以点蓝色句式换前提。第十二段换首项，看天鹅和雪的关系怎样变化。</p>
   <h3>译文与增补</h3>
   <p>点线标出主要的译者补词，其他省略与展开见语句对照。甲、乙、丙对应 Α、Β、Γ。节题、段题、分段、希腊文括注和图示由编辑添加。相邻两段可以共用一个页行。</p>
   <h3>版本与译校</h3>
@@ -975,6 +972,8 @@ window.addEventListener('scroll',update,{passive:true});
 document.fonts.ready.then(update);
 
 </script>
+<script src="../../书页/论证步骤.js"></script>
+<script src="../../书页/三格.js"></script>
 <script src="../../书页/第四节图示.js"></script>
 <script src="../../书页/目录.js"></script>
 <script src="../../书页/图式.js"></script>

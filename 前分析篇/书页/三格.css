@@ -1,0 +1,61 @@
+#figure.syllogism{container-type:inline-size;width:100%;max-width:500px;margin:auto}
+.illustrated .leaf .titles h1 span{display:inline-block;max-width:100%}
+.syllogism .middleRole{color:var(--soft);font:14px/1.6 var(--text);padding:0 5% 6px}
+.thirdFigure .middleRole{text-align:right}
+.firstFigure .middleRole{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.syllogism .terms{
+ --arc:clamp(31px,8.2cqi,41px);
+ --row:clamp(38px,10cqi,50px);
+ --letter:9cqi;
+ --phrase:min(4.85cqi,calc(18px + var(--offset)*.65));
+ position:relative;background:radial-gradient(#aab6ce70 .8px,transparent 1px) center/5cqi 5cqi;
+ font:var(--phrase)/1.4 var(--text);text-align:center
+}
+.firstFigure .terms:before,.firstFigure .terms:after{content:'';position:absolute;inset:0 auto 0 6%;border-left:1px dashed var(--hair)}
+.firstFigure .terms:after{left:94%}
+.syllogism .majorPremise,.syllogism .minorPremise,.syllogism .outcome{position:relative;z-index:1}
+.syllogism .majorPremise,.syllogism .minorPremise{padding-top:var(--arc)}
+.syllogism .relation{margin-left:6%;width:44%;height:var(--row);position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.syllogism .minorPremise .relation{margin-left:50%}
+.syllogism .relation:before{content:'';position:absolute;inset:50% 0 auto;border-top:1px dashed var(--hair);z-index:-1}
+.syllogism .relation span{background:var(--paper);padding:0 .12em}
+.syllogism .term{position:absolute;left:0;transform:translateX(-50%);font:var(--letter)/1 var(--text);color:var(--blue)}
+.syllogism .term:last-of-type{left:100%}
+.syllogism .middle{color:var(--oxide)}
+.syllogism .joint{position:absolute;top:-2px;left:50%;height:calc(var(--arc) + 4px);width:1px;background:var(--oxide)}
+.syllogism .joint:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:var(--oxide)}
+.syllogism .fan{position:absolute;bottom:100%;left:2%;width:96%;height:var(--arc);fill:none;stroke:var(--blue);stroke-width:1.2;overflow:visible}
+.syllogism .outcome{padding-bottom:var(--arc)}
+.syllogism .outcome .relation{width:88%;font-size:calc(19px + var(--offset)*.65)}
+.syllogism .outcome .fan{top:100%;left:1%;width:98%}
+.syllogism .kind{display:flex;align-items:center;gap:1em;color:var(--blue);font:calc(13px + var(--offset)*.4)/2 var(--ui);letter-spacing:.06em}
+.syllogism .kind:before,.syllogism .kind:after{content:'';flex:1;border-top:1px solid #aab6ce}
+.syllogism .broken .kind{color:var(--oxide)}
+.syllogism .broken .fan{stroke-dasharray:.32 .36 .32 1}
+.syllogism .broken .fan path:nth-child(even){display:none}
+.syllogism label{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.75em;white-space:nowrap;font:calc(13px + var(--offset)*.4)/1.4 var(--ui);color:var(--soft);background:var(--paper)}
+.firstFigure .majorPremise label{left:72%}.firstFigure .minorPremise label{left:28%}
+/* Μ 居首，离小端项更远。Σ 居末，离大端项更远。 */
+.secondFigure .joint{left:6%}.secondFigure .minorPremise .relation{margin-left:6%;width:52%}
+.thirdFigure .joint{left:94%}.thirdFigure .majorPremise .relation{margin-left:42%;width:52%}
+.secondFigure label{left:81%}.thirdFigure label{left:19%}
+.syllogism select{appearance:none;border:0;border-radius:0;border-bottom:1px solid currentColor;font:calc(15px + var(--offset)*.5)/1.4 var(--ui);background:var(--paper);color:var(--blue);padding:0 1.3em 0 .15em;min-height:42px;cursor:pointer;touch-action:manipulation}
+.syllogism label:after{content:'';position:absolute;right:.25em;width:.5em;height:.5em;border:solid var(--blue);border-width:0 1.5px 1.5px 0;transform:translateY(-.1em) rotate(45deg);pointer-events:none}
+#figure.syllogism figcaption{display:flex;align-items:center;margin:3px 2% 0;font:calc(12px + var(--offset)*.35)/1.6 var(--ui);color:var(--soft);gap:6px;letter-spacing:0;justify-content:space-between;flex-wrap:wrap}
+#figure.syllogism #replay{margin:0;color:var(--blue);min-height:36px}
+.syllogism #replay .icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.syllogism figcaption a{display:inline-flex;gap:.4em;align-items:center;color:var(--blue);min-height:40px}
+.syllogism figcaption a span{font:1.12em var(--text);font-variant-numeric:tabular-nums}
+.syllogism figcaption a:hover,#figure.syllogism #replay:hover{color:var(--oxide)}
+@container (max-width:415px){
+ .syllogism .terms{--letter:8.4cqi;--phrase:min(4.87cqi,calc(clamp(14px,4.25cqi,17px) + var(--offset)*.5))}
+ .syllogism .outcome .relation{font-size:calc(17px + var(--offset)*.55)}
+ .syllogism label{flex-direction:column;gap:0;font-size:calc(12px + var(--offset)*.35)}
+ .syllogism label:after{bottom:21px}
+ .syllogism select{min-height:40px;font-size:calc(14px + var(--offset)*.5)}
+ #figure.syllogism figcaption{margin-inline:1%;gap:3px;font-size:min(4.5cqi,calc(12px + var(--offset)*.35))}
+}
+@container (max-width:355px){
+ .syllogism figcaption>span{width:100%;text-align:center;padding-top:4px}
+ #figure.syllogism figcaption{row-gap:0}
+}

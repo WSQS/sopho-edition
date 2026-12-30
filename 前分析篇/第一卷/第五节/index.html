@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第一卷第五节　第二格的成立条件与否定结论 · 前分析篇</title>
+
+<link rel="stylesheet" href="../../书页/三格.css">
 <link rel="stylesheet" href="../../书页/字体.css">
 <link rel="stylesheet" href="../../书页/版式.css">
 </head>
-<body class="sectionPage baseText" data-key="I.5" data-root="../../" id="top">
+<body class="sectionPage illustrated" data-key="I.5" data-root="../../" id="top">
 <a class="jumpText" href="#reading">跳到正文</a>
 <header class="barTop"><div class="tools">
 <button id="drawerOpen" aria-controls="contents" aria-expanded="false" aria-label="全书目录" title="全书目录"><svg viewBox="0 0 24 24" class="arr" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span>目录</span></button><div class="crumbs"><a href="../../index.html"><svg viewBox="0 0 32 32" class="seal" fill="none" aria-hidden="true"><path d="M3 10Q9 0 16 10M16 17Q23 7 29 17M3 22Q16 32 29 22" stroke="currentColor" stroke-width="1.75"/><g fill="currentColor"><circle cx="3" cy="10" r="2.5"/><circle cx="29" cy="17" r="2.5"/></g><path d="M16 10v7" stroke="var(--oxide)" stroke-width="1.4"/><g fill="var(--oxide)"><circle cx="16" cy="10" r="2.6"/><circle cx="16" cy="17" r="2.6"/></g></svg>前分析篇</a><a href="../index.html">第一卷</a><button id="menu" aria-haspopup="dialog" title="本节段落">第五节 ﹀</button></div>
@@ -17,8 +19,42 @@
 <div id="trace"></div><div class="placeTitle"><a href="../../index.html#map-I.5" title="回到全书图式">实然三段论的三格</a>
 <button id="locate" aria-controls="relations" aria-expanded="false">本节位置与联系 <span>＋</span></button></div>
 <div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
-<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第五节</div><h1>第二格的成立条件与否定结论</h1>
-<div class="measure">26b34 – 28a9<span>希腊文 969 词　·　英译 1,276 词</span></div></div></div>
+<div id="relations" hidden></div><div class="front"><div class="titles"><div class="kicker">第一卷　第五节</div><h1><span>第二格的成立条件</span><span>与否定结论</span></h1>
+<div class="measure">26b34 – 28a9<span>希腊文 969 词　·　英译 1,276 词</span></div></div><figure id="figure" class="syllogism secondFigure" aria-label="编辑图示 · 第二格，只列全称和特称前提">
+ <div class="middleRole">Μ 两次作谓项</div>
+ <div class="terms">
+  <div class="majorPremise">
+   <label>大前提<select name="major" aria-describedby="majorPhrase"><option value="all">全称肯定</option><option value="none" selected>全称否定</option><option value="some">特称肯定</option><option value="someNot">特称否定</option></select></label>
+   <div class="relation">
+    <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="term middle" aria-hidden="true">Μ</span><span id="majorPhrase" data-phrases="所有Ν都是Μ|没有一个Ν是Μ|有些Ν是Μ|有些Ν不是Μ">没有一个Ν是Μ</span><span class="term" aria-hidden="true">Ν</span>
+   </div>
+  </div>
+  <div class="minorPremise">
+   <label>小前提<select name="minor" aria-describedby="minorPhrase"><option value="all" selected>全称肯定</option><option value="none">全称否定</option><option value="some">特称肯定</option><option value="someNot">特称否定</option></select></label>
+   <div class="joint" aria-hidden="true"></div>
+   <div class="relation">
+    <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <span class="term middle" aria-hidden="true">Μ</span><span id="minorPhrase" data-phrases="所有Ξ都是Μ|没有一个Ξ是Μ|有些Ξ是Μ|有些Ξ不是Μ">所有Ξ都是Μ</span><span class="term" aria-hidden="true">Ξ</span>
+   </div>
+  </div>
+  <div class="outcome" role="status" aria-atomic="true">
+   <div class="kind">结论 · 全称否定</div>
+   <div class="relation">
+    <span class="term" aria-hidden="true">Ν</span><span class="verdict" data-phrases="所有Ξ都是Ν|没有一个Ξ是Ν|有些Ξ是Ν|有些Ξ不是Ν">没有一个Ξ是Ν</span><span class="term" aria-hidden="true">Ξ</span>
+    <svg class="fan" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+   </div>
+  </div>
+ </div>
+ <figcaption>
+  <span>编辑图示 · 第二格</span>
+  <a class="readCase" href="#p02">读论证 ↘</a>
+  <a class="caseSource" href="#L27a5" aria-label="读希腊原文 27a5–9">原文 <span>27a5–9</span></a>
+  <button type="button" id="replay" aria-label="重播第二格图示" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg>重播</button>
+ </figcaption>
+ <script type="application/json">[[["27a18–20", 4], ["27a9–14", 3, "none"], ["27b23–28", 12], ["27a36–27b3", 8, "someNot"]], [["27a5–9", 2, "none"], ["27a20–23", 5], ["27a32–36", 7, "someNot"], ["27b12–23", 10]], [["27b32–34", 14], ["27b6–8", 9], ["27b36–39", 15], ["27b36–39", 15]], [["27b4–6", 9], ["27b28–32", 13], ["27b36–39", 15], ["27b36–39", 15]]]</script>
+</figure>
+</div>
 <div id="reading" tabindex="-1"><div class="readingModes" role="group" aria-label="阅读文本"><button data-mode="zh" aria-pressed="true">中文初稿</button><button data-mode="gr" aria-pressed="false">希腊文</button><button data-mode="en" aria-pressed="false">英译</button><button data-mode="both" aria-pressed="false">希英并读</button><button id="lines" aria-pressed="true" hidden>连续读</button></div>
 <div id="translation"><div class="draftText"><div class="draftGuide">点页行号对照希腊原文　·　英译按节查阅</div>
 <section class="draftPassage" id="p01"><p>当同一个东西属于一者的全部而不属于另一者的任何部分，或者属于两者的全部，或者不属于两者的任何部分时，我把这样的格称为第二格，在其中，把述说两者的那个词项称为中项，把它所述说的那两个词项称为端项，把靠近中项的那个称为大端项，把离中项较远的那个称为小端项。中项置于两端的外部，在位置上居于首位。因此，在这个格中绝不会有完全的三段论，但无论词项之间是全称的还是非全称的，都可能有三段论。</p>
@@ -76,6 +112,7 @@
 <dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>第五节　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>
 <dialog id="contents" aria-label="全书目录"><div class="drawerHead"><strong>全书目录</strong><button id="pin" aria-pressed="false">固定目录</button><button id="dismissList" aria-label="关闭目录">×</button></div><div id="shelf"></div></dialog>
 
+<script src="../../书页/三格.js"></script>
 <script src="../../书页/目录.js"></script>
 <script src="../../书页/图式.js"></script>
 <script src="../../书页/阅读.js"></script>

@@ -81,7 +81,7 @@ def prepare(item, source, template):
     article = render_article(folder, config, paragraphs)
     styles, icons, _, copy, panel = template
     styles = styles[:styles.index('.choices{')] + '</style>\n<link rel="stylesheet" href="../../书页/精读.css">'
-    figure = (ASSETS / f'{label}图示.html').read_text()
+    figure = (ASSETS / '第三节图示.html').read_text() if label == '第三节' else ''
     copy = copy[:copy.index('<article')] + f'<article aria-label="{label}中文试译">\n{article}\n </article>'
     legend = f'''<h3>读法</h3>
   <p>点语句看希腊文和英译，点页行号核对整段。左右方向键可逐处读，按 Esc 或点浮窗外收起。点节名展开段落目录。</p>

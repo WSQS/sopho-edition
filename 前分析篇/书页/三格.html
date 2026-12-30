@@ -1,0 +1,34 @@
+<figure id="figure" class="syllogism {style}" aria-label="编辑图示 · {name}，只列全称和特称前提">
+ <div class="middleRole">{role}</div>
+ <div class="terms">
+  <div class="majorPremise">
+   <label>大前提<select name="major" aria-describedby="majorPhrase">{major_options}</select></label>
+   <div class="relation">
+    <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+    {major}
+   </div>
+  </div>
+  <div class="minorPremise">
+   <label>小前提<select name="minor" aria-describedby="minorPhrase">{minor_options}</select></label>
+   <div class="joint" aria-hidden="true"></div>
+   <div class="relation">
+    <svg class="fan" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+    {minor}
+   </div>
+  </div>
+  <div class="outcome" role="status" aria-atomic="true">
+   <div class="kind">结论 · {kind}</div>
+   <div class="relation">
+    {verdict}
+    <svg class="fan" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+   </div>
+  </div>
+ </div>
+ <figcaption>
+  <span>编辑图示 · {name}</span>
+  <a class="readCase" href="#p{paragraph}">读论证 ↘</a>
+  <a class="caseSource" href="#L{first}" aria-label="读希腊原文 {ref}">原文 <span>{ref}</span></a>
+  <button type="button" id="replay" aria-label="重播{name}图示" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/></svg>重播</button>
+ </figcaption>
+ <script type="application/json">{cases}</script>
+</figure>

@@ -1,66 +1,61 @@
-#figure.firstFigure{container-type:inline-size;width:100%;max-width:500px;margin:auto}
-.whiteThings{margin-top:1.2em;border-block:1px solid var(--hair);padding-bottom:.9em;text-align:center;container-type:inline-size;break-inside:avoid}
+/* 词项的顺序沿用原文，语句按汉语的主谓次序读。词项与原例同占一格，换步时按钮留在原处。 */
+.animalScene{display:grid;grid-template-columns:46% 47%;gap:7%;align-items:center;padding:.35em 0;min-height:11em;font-size:min(3.95cqi,var(--size))}
+.termCase small{display:block;color:var(--soft);font:calc(13px + var(--offset)*.4)/1.65 var(--ui)}
+.termCase b{font-weight:600;display:inline-block}
+.termCase .outerTerm{color:var(--blue)}.termCase .middleTerm{color:var(--oxide)}
+.animalTerms,.animalExamples{grid-area:1/1}
+.animalScene [inert]{visibility:hidden}
+.animalTerms{display:grid;gap:.85em;padding-left:.8em}
+.animalTerms div{display:grid;align-items:center;grid-template-columns:2.6em 1.4em 1fr 2.5em;gap:.3em;text-align:center}
+.animalTerms i{height:1px;background:var(--hair)}
+.animalExamples svg{width:100%;display:block;text-anchor:middle;font:600 22px var(--text);fill:var(--ink)}
+.animalExamples text{fill:currentColor}
+.animalExamples circle,.animalExamples ellipse{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.animalExamples .outerRange{fill:#edf1fb;stroke:var(--blue)}.animalExamples .middleRange{fill:#ee8c601f;stroke:var(--oxide)}
+.termCase[data-step="3"] .contrast,.whiteThings[data-step="3"] .instances div+div,.whiteThings[data-step="3"] path+path{visibility:hidden}
+.termCase[data-step="4"] .original,.whiteThings[data-step="4"] .instances div:first-child{opacity:.55}
+#p14 .animalExamples circle{fill:none}
+#p14 .animalExamples .original text,#p14 .animalExamples .contrast text{paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.animalExamples [role=group],.whiteThings [aria-label="选首项"]{display:flex;align-items:center;justify-content:center;gap:.8em;font:15px var(--ui);color:var(--soft)}
+.termCase [role=group]:not(.conversionSteps) button{min-width:42px;min-height:42px;color:var(--soft);border-bottom:1px solid transparent}
+.termCase [role=group]:not(.conversionSteps) button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.animalReading{grid-area:1/2;line-height:1.65;display:grid;gap:.55em}
+.animalReading select{color:var(--blue);background:var(--paper);font:inherit;border:0;border-radius:0;border-bottom:1px solid currentColor;margin-left:.85em;padding:0;min-height:32px;cursor:pointer;touch-action:manipulation}
+.animalReading div:last-child{border-top:1px solid var(--hair);padding-top:.45em}
+.animalNote a{color:var(--blue);white-space:nowrap}
+.animalNote{font:calc(15px + var(--offset)*.5)/1.7 var(--text);color:var(--soft);min-height:3.4em;text-align:center;text-wrap:balance;margin:.4em auto .6em}
+
+/* 第十二段。天鹅与雪同在白色事物之中，换首项时保留两者的位置。 */
+.whiteThings:not(.conversion){margin-top:1.2em;border-block:1px solid var(--hair);padding-bottom:.9em;text-align:center;container-type:inline-size;break-inside:avoid}
 .whiteThings figcaption{justify-content:space-between;font-size:13px;min-height:40px}
 .whiteThings figcaption a{font:14px var(--text);color:var(--blue);padding:8px 0}
-.whiteThings [role=group]{display:flex;justify-content:center;align-items:center;gap:1.15em;color:var(--soft);font:calc(14px + var(--offset)*.45)/1.5 var(--ui)}
-.whiteThings [role=group] button{min-height:42px;border-bottom:1px solid transparent}
-.whiteThings button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
-.whiteJoint{margin:.7em auto .2em;font-size:min(.92em,5.2cqi)}
-.whiteThings svg{width:100%;height:clamp(31px,12cqi,60px);display:block;stroke-width:1.5;stroke:var(--blue)}
+.whiteThings .animalExamples{text-align:center}
+.whiteThings .animalTerms div{grid-template-columns:2.6em 1.4em 1fr 5em}
+.whiteJoint{margin:.7em auto .2em;font-size:min(.92em,5.2cqi);text-wrap:balance}
+.whiteThings .animalExamples .whiteJoint{font-size:min(.92em,3.4cqi)}
+.whiteThings .whiteJoint+svg{width:100%;height:clamp(31px,8cqi,60px);display:block;stroke-width:1.5;stroke:var(--blue);fill:none}
 .whiteThings path+path,.whiteThings.inanimate path:first-child{stroke:var(--oxide);stroke-dasharray:4 4}
 .whiteThings.inanimate path+path{stroke:var(--blue);stroke-dasharray:none}
 .instances{display:grid;grid-template-columns:1fr 1fr;line-height:1.6}
 .instances span,.instances strong{display:block;color:var(--soft);font-weight:400;font-size:min(5.5cqi,.86em)}
 .instances strong,.inanimate .instances div+div strong{color:var(--blue)}
 .instances div+div strong,.inanimate .instances div:first-child strong{color:var(--oxide)}
-.firstFigure .terms{
- --arc:clamp(31px,8.2cqi,41px);
- --row:clamp(38px,10cqi,50px);
- --letter:9cqi;
- --phrase:min(4.85cqi,calc(18px + var(--offset)*.65));
- position:relative;background:radial-gradient(#aab6ce70 .8px,transparent 1px) center/5cqi 5cqi;
- font:var(--phrase)/1.4 var(--text);text-align:center
+@container (width > 25em){
+ .whiteThings .animalScene{grid-template-columns:44% 52%;gap:4%}
 }
-.firstFigure .terms:before,.firstFigure .terms:after{content:'';position:absolute;inset:0 auto 0 6%;border-left:1px dashed var(--hair)}
-.firstFigure .terms:after{left:94%}
-.firstFigure .majorPremise,.firstFigure .minorPremise,.firstFigure .outcome{position:relative;z-index:1}
-.firstFigure .majorPremise,.firstFigure .minorPremise{padding-top:var(--arc)}
-.firstFigure .relation{margin-left:6%;width:44%;height:var(--row);position:relative;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.firstFigure .minorPremise .relation{margin-left:50%}
-.firstFigure .relation:before{content:'';position:absolute;inset:50% 0 auto;border-top:1px dashed var(--hair);z-index:-1}
-.firstFigure .relation span{background:var(--paper);padding:0 .12em}
-.firstFigure .term{position:absolute;left:0;transform:translateX(-50%);font:var(--letter)/1 var(--text);color:var(--blue)}
-.firstFigure .term:last-of-type{left:100%}
-.firstFigure .middle{color:var(--oxide)}
-.firstFigure .joint{position:absolute;top:-2px;left:50%;height:calc(var(--arc) + 4px);width:1px;background:var(--oxide)}
-.firstFigure .joint:after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:var(--oxide)}
-.firstFigure .fan{position:absolute;bottom:100%;left:2%;width:96%;height:var(--arc);fill:none;stroke:var(--blue);stroke-width:1.2;overflow:visible}
-.firstFigure .outcome{padding-bottom:var(--arc)}
-.firstFigure .outcome .relation{width:88%;font-size:calc(19px + var(--offset)*.65)}
-.firstFigure .outcome .fan{top:100%;left:1%;width:98%}
-.firstFigure .kind{display:flex;align-items:center;gap:1em;color:var(--blue);font:calc(13px + var(--offset)*.4)/2 var(--ui);letter-spacing:.06em}
-.firstFigure .kind:before,.firstFigure .kind:after{content:'';flex:1;border-top:1px solid #aab6ce}
-.firstFigure .broken .kind{color:var(--oxide)}
-.firstFigure .broken .fan{stroke-dasharray:.32 .36 .32 1}
-.firstFigure .broken .fan path:nth-child(even){display:none}
-.firstFigure label{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.75em;white-space:nowrap;font:calc(13px + var(--offset)*.4)/1.4 var(--ui);color:var(--soft);background:var(--paper)}
-.firstFigure .majorPremise label{left:72%}.firstFigure .minorPremise label{left:28%}
-.firstFigure select{appearance:none;border:0;border-radius:0;border-bottom:1px solid currentColor;font:calc(15px + var(--offset)*.5)/1.4 var(--ui);background:var(--paper);color:var(--blue);padding:0 1.3em 0 .15em;min-height:42px;cursor:pointer;touch-action:manipulation}
-.firstFigure label:after{content:'';position:absolute;right:.25em;width:.5em;height:.5em;border:solid var(--blue);border-width:0 1.5px 1.5px 0;transform:translateY(-.1em) rotate(45deg);pointer-events:none}
-#figure.firstFigure figcaption{margin:3px 2% 0;font-size:calc(12px + var(--offset)*.35);gap:6px;letter-spacing:0;justify-content:space-between;flex-wrap:wrap}
-#figure.firstFigure #replay{margin:0}
-@container (max-width:355px){
- .firstFigure figcaption>span{width:100%;text-align:center;padding-top:4px}
- #figure.firstFigure figcaption{row-gap:0}
-}
-.firstFigure figcaption a{display:inline-flex;gap:.4em;align-items:center;color:var(--blue);min-height:40px}
-.firstFigure figcaption a span{font:1.12em var(--text);font-variant-numeric:tabular-nums}
-.firstFigure figcaption a:hover,.firstFigure figcaption button:hover{color:var(--oxide)}
-@container (max-width:415px){
- .firstFigure .terms{--letter:8.4cqi;--phrase:min(4.87cqi,calc(clamp(14px,4.25cqi,17px) + var(--offset)*.5))}
- .firstFigure .outcome .relation{font-size:calc(17px + var(--offset)*.55)}
- .firstFigure label{flex-direction:column;gap:0;font-size:calc(12px + var(--offset)*.35)}
- .firstFigure label:after{bottom:21px}
- .firstFigure select{min-height:40px;font-size:calc(14px + var(--offset)*.5)}
- #figure.firstFigure figcaption{margin-inline:1%;gap:3px;font-size:min(4.5cqi,calc(12px + var(--offset)*.35))}
+@container (max-width:25em){
+ .termCase figcaption{letter-spacing:0;gap:4px;flex-wrap:wrap}
+ .animalScene{grid-template-columns:100%;gap:.7em;font-size:min(6.75cqi,var(--size))}
+ .termCase small{font-size:min(12px,4.4cqi)}
+ .animalTerms{grid-template-columns:repeat(3,1fr);padding:0;gap:0;width:100%}
+ .animalTerms div{display:flex;flex-direction:column;gap:.08em;line-height:1.35}
+ .animalTerms i{height:1em;width:1px}
+ .termCase:not(.whiteThings) .animalExamples{width:100%;display:flex;align-items:center;justify-content:space-evenly}
+ .termCase:not(.whiteThings) .animalExamples svg{width:min(76%,250px)}
+ .animalExamples [role=group]{flex-direction:column;gap:0;font-size:14px}
+ .animalReading{grid-area:2/1;text-align:center;width:100%;gap:.32em}
+ .animalNote{font-size:min(5cqi,calc(14px + var(--offset)*.5))}
+ .whiteThings .animalExamples .whiteJoint{font-size:min(.92em,5.2cqi)}
+ .whiteThings .animalTerms div:first-child b:last-child{font-size:min(6.25cqi,var(--size))}
+ .whiteThings figcaption a{font-size:12px}
 }

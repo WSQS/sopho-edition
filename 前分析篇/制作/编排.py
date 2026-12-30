@@ -5,6 +5,7 @@ import re
 from html import escape as esc
 from pathlib import Path
 
+import 三格
 import 初稿
 import 精读
 
@@ -26,9 +27,14 @@ checks = data(REVIEW / '交叉复核.js')['edges']
 keys = list(texts)
 volumes = {'I': '第一卷', 'II': '第二卷'}
 # 前两节沿用独立试读本。其余精读页从采用的译稿和编注排入。
-features = {'I.1': None, 'I.2': '第二节论证', 'I.3': '第三节图示', 'I.4': '第四节图示'}
+features = {
+    'I.1': (), 'I.2': ('论证步骤', '第二节论证'),
+    'I.3': ('第三节图示',), 'I.4': ('论证步骤', '三格', '第四节图示'),
+    'I.5': ('三格',), 'I.6': ('三格',),
+}
 assert keys == [f'{v}.{n+1}' for v, count in zip(volumes, (46, 27)) for n in range(count)]
-drafts = 初稿.load({k: t for k, t in texts.items() if k not in features})
+close_keys = {'I.1', 'I.2', 'I.3', 'I.4'}
+drafts = 初稿.load({k: t for k, t in texts.items() if k not in close_keys})
 
 
 def numeral(n):
@@ -127,7 +133,7 @@ def volume_items(v):
 
 
 def section_link(item, root):
-    mark = '<small>精读</small>' if item['key'] in features else ''
+    mark = '<small>精读</small>' if item['key'] in close_keys else ''
     return f'''<a class="entry" href="{root}{item['path']}"><span>{item['key']}</span><b>{esc(item['title'])}{mark}</b><i>{item['first']} – {item['last']}</i><em>{item['gr']:,} / {item['en']:,}</em></a>'''
 
 
@@ -184,18 +190,22 @@ def trial_pages(key):
     return styles, icons, art, copy, panel
 
 
-def close_reading(key):
-    if key not in features:
-        return '', '', '', 初稿.render(drafts[key]), ''
-    if key in ('I.1', 'I.2'):
+def section_content(key):
+    if key in drafts:
+        styles, icons, art, copy, panel = '', '', '', 初稿.render(drafts[key]), ''
+    elif key in ('I.1', 'I.2'):
         styles, icons, art, copy, panel = trial_pages(key)
     else:
         styles, icons, art, copy, panel = 精读.prepare(chapters[key], texts[key], trial_pages('I.2'))
     if key == 'I.2':
         panel = panel.replace('篇末还可以在原例中试一次。', '第六至九段可逐步查看论证，点步骤名可以直接跳转，浅蓝底标出相应原句。第八段的“核对”由编辑接续前文补示。圆圈标出词项的范围，图示只画其中一种可能的情形。第六段的丙始终是反设中的同一个对象。')
-    if name := features[key]:
-        styles += f'\n<link rel="stylesheet" href="../../书页/{name}.css">\n'
+    if key in 三格.CASES:
+        art = 三格.render(key, texts[key]['greek'], copy)
+    for name in features.get(key, ()):
+        styles += f'\n<link rel="stylesheet" href="../../书页/{name}.css">'
         panel += f'\n<script src="../../书页/{name}.js"></script>'
+    if features.get(key):
+        styles += '\n'
     return styles, icons, art, copy, panel
 
 
@@ -226,8 +236,8 @@ def source_columns(t):
 def reader(index, key):
     item = chapters[key]
     vol, title, label = volumes[item['vol']], esc(item['title']), item['label']
-    close = key in features
-    styles, icons, art, copy, panel = close_reading(key)
+    close = key in close_keys
+    styles, icons, art, copy, panel = section_content(key)
     # 中文精读的段落与凡例仍使用原浮窗，底本另有按语言生成的段落表。
     manual = '<button id="guide" aria-haspopup="dialog">凡例</button>' if close else ''
     chinese = '中文精读' if close else '中文初稿'
@@ -239,7 +249,7 @@ def reader(index, key):
 <div class="stepControls"><button id="mapBack" aria-label="上一级图式" title="上一级图式">−</button><button id="mapPlay" aria-label="重播定位" title="重播定位">↻</button><button id="mapEnd" aria-label="直接到本节" title="直接到本节">↘</button></div></div>
 <div id="relations" hidden></div>'''
     heading = title
-    if key in ('I.3', 'I.4'):
+    if key == 'I.3' or key in 三格.CASES:
         first, sep, last = title.partition('与')
         heading = f'<span>{first}</span><span>{sep}{last}</span>'
     details = f'''<div class="titles"><div class="kicker">{vol}　{label}</div><h1>{heading}</h1>
@@ -254,7 +264,8 @@ def reader(index, key):
 <div class="notesLine"><a href="../../index.html#edition">编译说明</a>{actions}<a href="#top">回到节首 ↑</a></div>
 <div class="turnFoot">{direction(index,-1,True)}{direction(index,1,True)}</div></main>
 <dialog id="paragraphList" aria-label="本节段落"><div class="drawerHead"><strong>{label}　页行与段落</strong><button aria-label="关闭段落">×</button></div><div id="paragraphLinks"></div></dialog>'''
-    layout(item['path'], vol+label+'　'+title, '../../', body, 'sectionPage '+('annotated' if close else 'baseText'), key, styles, icons, panel)
+    page = 'annotated' if close else 'illustrated' if art else 'baseText'
+    layout(item['path'], vol+label+'　'+title, '../../', body, 'sectionPage '+page, key, styles, icons, panel)
 
 
 title_page()

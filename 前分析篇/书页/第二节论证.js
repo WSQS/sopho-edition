@@ -3,51 +3,12 @@
   const article = document.querySelector('body[data-key="I.2"] #translation article');
   if (!article || article.querySelector('.conversion')) return;
 
-  const arrow = '<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg>';
   const citations = {
     p06:[[2],[4],[5,6],[3]],
     p07:[[1],[3],[3],[4],[2]],
     p08:[[2],[4],[4],[2,4],[3]],
     p09:[[2],[3],[1,4]]
   };
-  function trace(figure,i) {
-    const section = figure.closest('section');
-    const refs = citations[section.id][i];
-    article.querySelectorAll('.proofSource').forEach(unit=>unit.classList.remove('proofSource'));
-    for (const n of refs) section.querySelector(`[data-u="${n}"]`).classList.add('proofSource');
-  }
-  function steps(figure, names, paint) {
-    figure.classList.add('conversion');
-    const controls = document.createElement('div');
-    controls.className = 'conversionSteps';
-    controls.setAttribute('role','group');
-    controls.setAttribute('aria-label','图示步骤');
-    controls.innerHTML = `<button type="button" aria-label="上一步">${arrow}<span>上一步</span></button>
-      ${names.map(name => `<button type="button">${name}</button>`).join('')}
-      <button type="button" aria-label="下一步"><span>下一步</span>${arrow}</button>`;
-    figure.append(controls);
-    const [back, ...choices] = controls.querySelectorAll('button');
-    const next = choices.pop();
-    let current;
-    function show(i, initial=false) {
-      if (i < 0 || i >= names.length) return;
-      if (!initial) trace(figure,i);
-      if (i === current) return;
-      current = i;
-      figure.dataset.step = i + 1;
-      choices.forEach((button,j) => button.setAttribute('aria-pressed',String(i === j)));
-      const active = document.activeElement;
-      back.disabled = !i;
-      next.disabled = i === names.length - 1;
-      if ((active === back || active === next) && active.disabled) choices[i].focus({preventScroll:true});
-      paint(i);
-    }
-    back.onclick = () => show(current - 1);
-    next.onclick = () => show(current + 1);
-    choices.forEach((button,i) => button.onclick = () => show(i));
-    show(0, true);
-    return show;
-  }
 
   // 乙在左、甲在右。反设与前提分别作图，丙只在第六段的反设中出现。
   const shapes = {
@@ -125,7 +86,7 @@
     const reading = figure.querySelector('.conversionReading');
     reading.before(drawing);
     article.querySelector('#'+id).append(figure);
-    steps(figure, pages.map(p => p[0]), i => {
+    proofSteps(figure, pages.map(p => p[0]), citations[id], i => {
       const [, shape, focus, label, first, result, second, kind] = pages[i];
       const supplied = id==='p08' && kind==='对照' ? '补示核对 · ' : '';
       figure.querySelector('figcaption span:last-child').textContent = `${supplied}第 ${i + 1} / ${pages.length} 步`;
@@ -162,7 +123,7 @@
   picture.insertAdjacentHTML('beforeend',`<g class="conversionKey" aria-hidden="true" text-anchor="middle">
     <text x="71" y="42" fill="var(--blue)">乙</text><text x="164" y="68" fill="var(--oxide)">甲</text></g>
     <circle class="conversionRing" cx="69" cy="95" r="11" stroke="var(--blue)" fill="none" aria-hidden="true"/>`);
-  const show = steps(counter,['词项','原例','核对'],i => {
+  const show = proofSteps(counter,['词项','原例','核对'],citations.p09,i => {
     if ((i === 2) !== counter.classList.contains('testing')) swap.onclick();
     picture.setAttribute('aria-label',[
       '乙是动物，甲是人。人的范围在动物的范围内。',
