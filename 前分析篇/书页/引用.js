@@ -157,10 +157,13 @@
     button.setAttribute('aria-controls',dialog.id);
     button.setAttribute('aria-expanded','false');
     button.onclick = ()=>show(button,items);
+    const sup = document.createElement('sup');
+    sup.className = 'citeAnchor';
+    sup.append(button);
     // 精读单元本身可点击。初稿只拆文字，不改变图示按顺序取用的分句元素。
     const unit = node.parentElement.closest('[data-u],[data-form]');
-    if (unit) unit.after(button);
-    else if (end-start===node.length) node.after(button);
-    else node.splitText(end-start).before(button);
+    if (unit) unit.after(sup);
+    else if (end-start===node.length) node.after(sup);
+    else node.splitText(end-start).before(sup);
   }
 })();

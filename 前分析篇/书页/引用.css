@@ -1,7 +1,12 @@
-/* 用伪元素排印“引”，段落表、选取和复制仍是原来的连续译文。 */
-.citeMark{width:24px;height:24px;vertical-align:.22em;user-select:none;color:var(--oxide);font:600 12px/1 var(--text);letter-spacing:0}
-.citeMark::before{content:'引';display:grid;place-items:center;width:17px;height:17px;border:1px solid;border-radius:50%}
-.citeMark:is(:hover,:focus-visible,[aria-expanded=true])::before{background:var(--oxide);border-color:var(--oxide);color:var(--paper)}
+/* 连接符留在排版层，避免标志单独落到下一行，也不写进复制出的译文。 */
+.citeAnchor{font:inherit;vertical-align:baseline;white-space:nowrap}
+.citeAnchor::before{content:'\2060'}
+/* 用朱红点线引出“引”字，呼应段旁的蓝色页行标志。 */
+.citeMark{width:2.1em;height:24px;gap:3px;vertical-align:super;user-select:none;color:var(--oxide);font:calc(13px + var(--offset) * .35)/1 var(--text);letter-spacing:0}
+.citeMark::before{content:'';width:9px;height:5px;background:radial-gradient(circle at 2px 50%,currentColor 1.8px,transparent 2.2px),linear-gradient(currentColor,currentColor) left center/9px 1px no-repeat}
+.citeMark::after{content:'引'}
+.citeMark:is(:focus-visible,[aria-expanded=true]){color:var(--blue);background:var(--lit)}
+@media(hover:hover){.citeMark:hover{color:var(--blue);background:var(--lit)}}
 #citePanel{position:fixed;inset:auto;margin:0;width:min(430px,100vw - 24px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden}
 #citePanel::backdrop{background:#12234c0c}
 .citeHead{display:flex;align-items:center;justify-content:space-between;flex:none;gap:8px;border-bottom:1px solid var(--hair);padding-left:18px}
