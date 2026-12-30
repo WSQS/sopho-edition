@@ -71,7 +71,9 @@ dialog[open]{display:flex;flex-direction:column}#contents{position:fixed;inset:0
 /* 节首页 */
 main.leaf{width:min(996px,100% - 2 * var(--edge));margin:auto}
 #position{display:flex;align-items:center;gap:4%;border-bottom:1px solid var(--hair);padding:11px 0;min-height:94px}
-#trace{flex:0 1 408px;min-width:0}#trace svg{display:block;width:100%;fill:none;overflow:visible}.baseLine{stroke:#94a2c0;stroke-width:.8}.arch{stroke:var(--blue);stroke-width:.95}.arch rect,.traceItem rect{stroke:none;fill:transparent}
+#trace{position:relative;flex:0 1 408px;min-width:0;user-select:none;touch-action:pan-y pinch-zoom}#trace svg{display:block;width:100%;fill:none;overflow:visible}.baseLine{stroke:#94a2c0;stroke-width:.8}.arch{stroke:var(--blue);stroke-width:.95;cursor:pointer}.arch rect,.traceItem rect{stroke:none;fill:transparent}
+.arch:focus:not(:focus-visible){outline:none}.arch:focus-visible{outline:1px solid var(--blue);outline-offset:1px}
+.traceTip{position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;width:max-content;max-width:100%;padding:5px 10px;background:var(--paper);border:1px solid var(--hair);font:14px/1.55 var(--text);text-align:center}.twigs.folding{pointer-events:none}
 #trace[data-step] .arch:hover,#trace .arch:focus-visible{stroke:var(--oxide);opacity:1}.arch:not(.same){opacity:.32}#trace[data-step="0"] .arch{opacity:1}.picked{stroke:var(--oxide);stroke-width:1.6}#trace:is([data-step="0"],[data-step="1"]) .picked{stroke:var(--blue);stroke-width:.95}
 .twig{stroke:var(--blue);stroke-width:.85}.traceItem{fill:var(--blue);text-anchor:middle;font:14px var(--text)}.twig.active{stroke:var(--oxide);stroke-width:1.65}.traceItem.active,.traceItem:hover{fill:var(--oxide);font-weight:600}
 #trace:is([data-step="0"],[data-step="1"]) :is(.twig,.traceItem){visibility:hidden}#trace[data-step="2"] .twig.active{stroke:var(--blue);stroke-width:.85}#trace[data-step="2"] .traceItem.active{fill:var(--blue)}
@@ -111,7 +113,13 @@ body[data-mode=both] .verse,body[data-mode=both] .englishText p{grid-template-co
  @keyframes ink{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
  @keyframes stroke{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
  #plate .ray{stroke-dasharray:400;animation:stroke .82s cubic-bezier(.28,.62,.25,1) calc(var(--n)*8ms) both}
- #trace[data-step="2"] .twig{animation:stroke .5s ease-out both;stroke-dasharray:400}.arch{transition:opacity .3s,stroke .25s}
+ @keyframes unfold{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes fold{from{stroke-dashoffset:0}to{stroke-dashoffset:1}}
+ @keyframes reveal{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+ .twig{stroke-dasharray:1}.twigs.opening .twig{animation:unfold .28s ease-out both}
+ .twigs.opening .traceItem{animation:reveal .12s .16s both}
+ .twigs.folding .twig{animation:fold .18s ease-in both}.twigs.folding .traceItem{animation:reveal .1s reverse both}
+ .arch{transition:opacity .3s,stroke .25s}
  #relations:not([hidden]),.leaf .titles,#selectedGroup .goRead,.mast{animation:ink .28s ease-out both}
 }
 @media(max-width:1209px){#pin{display:none}}

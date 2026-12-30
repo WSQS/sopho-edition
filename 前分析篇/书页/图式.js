@@ -157,30 +157,51 @@
   function sectionMap() {
     const c = chapters[key], g = groups[c.group], trace = byId('trace');
     const back = byId('mapBack'), play = byId('mapPlay'), end = byId('mapEnd');
-    const names = ['全书',volumes[c.vol],groupNo(c.group),key];
-    const titles = [`两卷　${groups.length} 个论题`,`${volumes[c.vol]}　${inVolume(c.vol).length} 个论题`,g.name,`${key}　${g.name}`];
-    // 两卷的弧线依原书顺序排列。朱线从选中的弧展开至组内各节。
-    const points = groups.map((group,i)=>17 + i*20 + (chapters[group.keys[0]].vol==='II'?14:0));
+    const title = byId('position').querySelector('.placeTitle a');
+    // 上排始终留在原处，只有下排各节是翻页链接。
+    const volume = i => chapters[groups[i].keys[0]].vol;
+    const points = groups.map((_,i)=>17 + i*20 + (volume(i)==='II'?14:0));
     const top = groups.map((group,i) => {
-      const x=points[i], v=chapters[group.keys[0]].vol;
+      const x=points[i];
       const fan = group.keys.map((id,j)=>`<path d="M${x-8} 21 Q${x} ${17-26*(j+1)/group.keys.length} ${x+8} 21"/>`).join('');
-      return `<a href="../../index.html#map-${group.keys[0]}" class="arch ${v===c.vol?'same':''} ${i===c.group?'picked':''}" aria-label="${groupNo(i)} ${escape(group.name)}"><title>${groupNo(i)} ${escape(group.name)}</title>${fan}<rect x="${x-10}" width="20" height="28"/></a>`;
+      return `<g class="arch" role="button" tabindex="0" aria-label="${groupNo(i)}　${escape(group.name)}">${fan}<rect x="${x-10}" width="20" height="28"/></g>`;
     }).join('');
-    const stride = Math.min(51,370/g.keys.length);
-    const children = g.keys.map((id,j)=>{
-      const x=204+(j-(g.keys.length-1)/2)*stride;
-      const start = points[c.group];
-      return `<path class="twig${id===key?' active':''}" d="M${start} 23 C${start} 40 ${x} 26 ${x} 45"/>
-        <a href="${chapterURL(id)}" class="traceItem${id===key?' active':''}" aria-label="${id} ${escape(chapters[id].title)}"><title>${id} ${escape(chapters[id].title)}</title><circle cx="${x}" cy="46" r="3.2"/><text x="${x}" y="64">${id.split('.')[1]}</text><rect x="${x-stride/2}" y="36" width="${stride}" height="34"/></a>`;
-    }).join('');
-    trace.innerHTML = `<svg viewBox="0 0 408 71" aria-label="上排两卷各论题，下排同组各节"><path class="baseLine" d="M7 21h${inVolume('I').length*20}m14 0H401"/>${top}${children}</svg>`;
-    let stage, timer;
-    const set = (i, auto=false) => {
+    trace.innerHTML = `<svg viewBox="0 0 408 71" aria-label="上排选择论题，下排进入各节"><path class="baseLine" d="M7 21h${inVolume('I').length*20}m14 0H401"/>${top}<g class="twigs"></g></svg><div class="traceTip" aria-hidden="true" hidden></div>`;
+    const arches = [...trace.querySelectorAll('.arch')], twigs = trace.querySelector('.twigs');
+    const tip = trace.querySelector('.traceTip');
+    let shown, stage, timer, pending, drag;
+
+    function draw(index) {
+      const ids = groups[index].keys, stride = Math.min(51,370/ids.length);
+      const start = points[index];
+      arches.forEach((arch,i)=>{
+        arch.classList.toggle('same',volume(i)===volume(index));
+        arch.classList.toggle('picked',i===index);
+      });
+      twigs.innerHTML = ids.map((id,j)=>{
+        const x=204+(j-(ids.length-1)/2)*stride;
+        return `<path class="twig${id===key?' active':''}" pathLength="1" d="M${start} 23 C${start} 40 ${x} 26 ${x} 45"/>
+          <a href="${chapterURL(id)}" class="traceItem${id===key?' active':''}" aria-label="${id}　${escape(chapters[id].title)}"><circle cx="${x}" cy="46" r="3.2"/><text x="${x}" y="64">${id.split('.')[1]}</text><rect x="${x-stride/2}" y="36" width="${stride}" height="34"/></a>`;
+      }).join('');
+      shown = index;
+    }
+
+    const set = (i, auto=false, index=c.group) => {
       clearTimeout(timer);
+      pending = null;
+      twigs.classList.remove('folding');
+      const opening = stage!==undefined && i>=2 && (stage<2 || shown!==index);
+      twigs.classList.toggle('opening',opening && !drag?.sliding);
+      if (shown!==index) draw(index);
+      const vol = volume(index), group = groups[index];
+      const names = ['全书',volumes[vol],groupNo(index),key];
+      const titles = [`两卷　${groups.length} 个论题`,`${volumes[vol]}　${inVolume(vol).length} 个论题`,group.name,`${key}　${g.name}`];
       stage = i;
       trace.dataset.step = i;
       byId('position').dataset.step = i;
-      byId('position').querySelector('.placeTitle a').textContent=titles[i];
+      title.textContent = titles[i];
+      title.href = `../../index.html#map-${index===c.group?key:group.keys[0]}`;
+      arches.forEach((arch,n)=>arch.setAttribute('aria-expanded',i>=2 && n===index));
       back.disabled = i===0;
       back.title = '退到'+names[Math.max(i-1,0)];
       play.textContent = i===3 ? '↻' : '＋';
@@ -189,8 +210,70 @@
       end.disabled = i===3;
       if (auto && i<3 && !reduced.matches) timer=setTimeout(()=>set(i+1,true),390);
     };
-    back.onclick=()=>set(stage-1);
-    play.onclick=()=>stage===3?set(0,true):set(stage+1);
+    // 连点时只收回一次。拖动时直接跟手显示，松开后不再补播经过的论题。
+    function showTopic(index) {
+      set(index===c.group?3:2,false,index);
+    }
+    function explore(index) {
+      if (stage>=2 && (pending??shown)===index) return;
+      clearTimeout(timer);
+      if (drag?.sliding || reduced.matches || stage<2 || index===shown) return showTopic(index);
+      if (pending===null) {
+        twigs.classList.add('folding');
+        const fold = twigs.querySelector('.twig').getAnimations?.().find(a=>a.animationName==='fold');
+        if (!fold) return showTopic(index);
+        fold.onfinish = () => {
+          if (pending!==null) showTopic(pending);
+        };
+      }
+      pending = index;
+    }
+    trace.onclick = event => {
+      const arch = event.target.closest('.arch');
+      if (arch) explore(arches.indexOf(arch));
+    };
+    trace.onkeydown = event => {
+      const arch = event.target.closest('.arch');
+      if (!arch || !['Enter',' '].includes(event.key)) return;
+      event.preventDefault();
+      explore(arches.indexOf(arch));
+    };
+    function hint(target) {
+      const item = target.closest('.arch,.traceItem');
+      tip.hidden = !item;
+      if (item) tip.textContent = item.getAttribute('aria-label');
+    }
+    trace.onpointerover = event => {if (event.pointerType==='mouse' && !drag?.sliding) hint(event.target)};
+    trace.addEventListener('focusin',event=>{if (event.target.matches(':focus-visible')) hint(event.target)});
+    trace.addEventListener('focusout',()=>{tip.hidden=true});
+    trace.onpointerleave = () => {tip.hidden=true};
+
+    trace.onpointerdown = event => {
+      const arch = event.target.closest('.arch');
+      if (!arch || !event.isPrimary || event.button!==0) return;
+      drag = {id:event.pointerId,x:event.clientX,y:event.clientY};
+      arch.setPointerCapture(event.pointerId);
+    };
+    trace.onpointermove = event => {
+      if (event.pointerId!==drag?.id) return;
+      if (!drag.sliding) {
+        const dx = Math.abs(event.clientX-drag.x);
+        if (dx<5 || dx<Math.abs(event.clientY-drag.y)) return;
+        drag.sliding = true;
+        // 将松手后的 click 留在容器上，避免误点起点或下排链接。
+        trace.setPointerCapture(event.pointerId);
+        tip.hidden = true;
+      }
+      const rect = trace.getBoundingClientRect();
+      const x = (event.clientX-rect.left)*408/rect.width;
+      const index = points.findIndex(p=>Math.abs(p-x)<=10);
+      if (index>=0) explore(index);
+    };
+    trace.onpointerup = trace.onpointercancel = event => {
+      if (event.pointerId===drag?.id) drag = null;
+    };
+    back.onclick=()=>set(stage-1,false,shown);
+    play.onclick=()=>stage===3?set(0,true):set(stage+1,false,stage===2?c.group:shown);
     end.onclick=()=>set(3);
     reduced.addEventListener('change',()=>set(3));
     set(reduced.matches || location.hash ? 3 : 0,true);
