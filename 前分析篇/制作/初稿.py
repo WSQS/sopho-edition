@@ -45,6 +45,7 @@ def load(texts):
     supplements = translations(ROOT / '删括附译.txt')
     supplements.update(translations(ROOT / '删括附译修订.txt'))
     notes = json.loads((ROOT / '校记.json').read_text())
+    readings = json.loads((ROOT / '译注.json').read_text())
     for batch in json.loads((ROOT / '分段.json').read_text()):
         folder = ROOT / batch['批次']
         rows = translations(folder / '初译.txt')
@@ -73,25 +74,39 @@ def load(texts):
                     zh, note = note, ''
                 if not re.search('[一-鿿]', zh) or '不入正文' in zh:
                     raise ValueError(f'{tag} 缺中文')
-                result[key].append((start, end, greek, zh, note, deleted, notes.pop(tag, '')))
+                gloss = ''
+                if tag in readings:
+                    entry = readings.pop(tag)
+                    original = entry['原译']
+                    if not original or zh.count(original) != entry['处数'] or entry['处数'] < 1:
+                        raise ValueError(f'{tag} 译注与原译不符')
+                    zh = zh.replace(original, entry['采用'])
+                    gloss = entry['译注']
+                result[key].append((start, end, greek, zh, note, deleted, notes.pop(tag, ''), gloss))
         if digest.hexdigest() != batch['希文校验']:
             raise ValueError(f'{folder} 希文或分段已变，请核对译文')
-    if notes or supplements or list(result) != list(texts):
+    if notes or readings or supplements or list(result) != list(texts):
         raise ValueError('初译与分节目录或附译不符')
     return result
 
 
 def render(rows):
     result = ['<div class="draftText"><div class="draftGuide">点页行号对照希腊原文　·　英译按节查阅</div>']
-    for i, (first, last, gr, zh, note, deleted, caution) in enumerate(rows, 1):
+    for i, (first, last, gr, zh, note, deleted, caution, gloss) in enumerate(rows, 1):
         label = f'{first}–{last}' if first != last else first
         heading = '<small>校本整段删括 · 附译</small>' if deleted else ''
         extra = f'<aside>方括号内删文附译　{escape(note)}</aside>' if note else ''
+        link, description = first, f'对照希腊文 {label}'
+        if gloss:
+            link += ' <span>译注</span>'
+            description += ' 及译注'
         if caution:
+            link += ' <span>校</span>'
+            description += ' 及编校记'
             extra += f'<aside>编校记　{escape(caution)}</aside>'
-        link = f'{first} <span>校</span>' if caution else first
+        intro = f'<aside>译注　{escape(gloss)}</aside>' if gloss else ''
         result.append(f'''<section class="draftPassage" id="p{i:02}">{heading}<p>{escape(zh)}</p>
-<details><summary aria-label="对照希腊文 {label}{' 及编校记' if caution else ''}">{link}</summary>
-<div class="draftSource"><a href="#L{first}">{label}　查看分行原文 ↗</a><p lang="grc">{escape(gr)}</p>{extra}</div></details></section>''')
+<details><summary aria-label="{description}">{link}</summary>
+<div class="draftSource"><a href="#L{first}">{label}　查看分行原文 ↗</a>{intro}<p lang="grc">{escape(gr)}</p>{extra}</div></details></section>''')
     result.append('</div>')
     return '\n'.join(result)
