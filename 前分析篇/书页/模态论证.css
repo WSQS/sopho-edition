@@ -1,0 +1,49 @@
+/* 沿用第五、六节的段间图、页行与窄屏布局。 */
+@import url('二三格论证.css');
+
+.draftText .modalProof figcaption{display:grid;grid-template-columns:auto minmax(8em,1fr) auto auto;row-gap:0}
+.modalProof .quoteToggle{color:var(--blue);min-height:40px;padding:0 .4em;white-space:nowrap}
+.modalProof .quoteToggle::after{content:'';display:inline-block;width:.4em;height:.4em;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-.2em) rotate(45deg);margin-left:.5em}
+.modalProof .quoteToggle[aria-expanded=true]::after{transform:rotate(225deg)}
+.modalProof .stepQuotes:not([hidden]){display:grid;align-items:center;font-size:.88em;line-height:1.8;background:var(--lit);padding:.5em .8em;margin-bottom:.7em}
+.modalProof .stepQuotes>div{grid-area:1/1}
+.modalProof .stepQuotes [inert]{visibility:hidden}
+.modalProof .stepQuotes a{font: .87em var(--text);color:var(--blue);white-space:nowrap;margin-right:.7em}
+@container (max-width:520px){
+ .draftText .modalProof figcaption{grid-template-columns:1fr auto auto}
+ .modalProof figcaption>span:first-child{grid-column:1/-1;padding-top:.55em}
+}
+.modalProof .modeOptions{display:flex;justify-content:center;gap:0 1.4em;flex-wrap:wrap;font:calc(15px + var(--offset)*.5)/1.55 var(--ui);margin:0 .4em .45em}
+.modalProof .modeOptions button{padding:.25em .15em;max-width:100%;text-wrap:balance}
+.modalProof .modeOptions:has(> :nth-child(4):last-child){display:grid;grid-template-columns:repeat(4,auto)}
+/* 第十六节的三个反例各有一对词项，窄屏也让同一对并排。 */
+.modalProof .modeOptions:has(> :nth-child(6):last-child){display:grid;grid-template-columns:repeat(6,1fr);gap:0;max-width:24em;margin-inline:auto}
+.modalProof .modeOptions button:hover{color:var(--blue)}
+.modalProof .animalScene{grid-template-columns:48% 48%;gap:4%;min-height:10em}
+.modalProof .modalPages{display:grid;grid-area:1/2;align-items:center;min-width:0}
+.modalProof .animalReading{grid-area:1/1;overflow-wrap:anywhere;text-wrap:pretty}
+.modalProof .animalReading b{font-weight:600}
+.modalProof .animalTerms{padding:0 4%}
+.modalProof .animalTerms div{grid-template-columns:2em 1fr minmax(4.25em,auto);gap:.65em}
+.modalProof .animalTerms:empty{display:none}
+.modalProof .animalNote{overflow-wrap:anywhere}
+.modalProof .animalExamples svg{font-size:inherit}
+.modalGraph path{fill:none;stroke:currentColor;stroke-width:1.55}
+.modalGraph .rule{stroke:var(--hair);stroke-width:1}
+.modalGraph .under{stroke:var(--paper);stroke-width:8}
+.modalGraph .relation{font:16px var(--ui);color:var(--soft)}
+.witnessGraph .witnessPoint circle{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.witnessGraph .witnessPoint text{font-size:17px}
+.witnessGraph .traced{stroke-width:2.8}
+@container (max-width:25em){
+ .modalProof .modeOptions{gap:0 .9em;font-size:min(5cqi,15px)}
+ .modalProof .modeOptions:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,auto)}
+ .modalProof .animalScene{grid-template-columns:100%;gap:.3em}
+ .modalProof .animalTerms:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+ .modalProof .modalPages{grid-area:2/1}
+ .modalProof .animalTerms{padding:0}
+ .modalProof .animalTerms div{gap:.12em}
+ .draftText .termCase.modalProof .animalExamples svg{width:min(97%,300px)}
+ .modalProof .animalReading{text-wrap:balance}
+ .modalProof .animalNote{margin:.35em 0}
+}

@@ -8,12 +8,13 @@
   const all = selector=>[...document.querySelectorAll(selector)];
   const fontSize = ()=>parseInt(document.documentElement.style.getPropertyValue('--offset')) || 0;
   const pinned = ()=>document.body.classList.contains('pinned');
-  const groups = ['#figure .choices','#figure .modalKinds','.whiteThings > [role=group]','.scopeLines'];
+  const groups = ['#figure .choices','#figure .modalKinds','.whiteThings > [role=group]','.scopeLines','.modeOptions'];
   const choices = ()=>all(groups.map(group=>group+' button[aria-pressed]').join(','));
   const premises = ()=>all('#figure select,.conversion select');
   const proofs = ()=>all('.conversionSteps');
   const units = ()=>all('#translation [data-u],.draftPassage > p > span');
   const details = ()=>all('.draftPassage > details,#shelf details');
+  const quotes = ()=>all('.modalProof .quoteToggle');
   const isPressed = button=>button.getAttribute('aria-pressed')==='true';
   const back = document.createElement('button');
   back.type = 'button';
@@ -32,6 +33,7 @@
       flow:get('flow')?.hidden, negative:get('linkWord')?.textContent, words:get('words')?.textContent,
       frame:key==='I.1' && get('replay').getAttribute('aria-label'),
       pressed:choices().map(isPressed), premises:premises().map(s=>s.selectedIndex),
+      quotes:quotes().map(button=>button.getAttribute('aria-expanded')==='true'),
       steps:proofs().map(row=>[...row.children].findIndex(isPressed)),
       sources:units().flatMap((unit,i)=>unit.classList.contains('proofSource') ? [i] : [])
     };
@@ -73,6 +75,9 @@
     premises().forEach((select,i)=>{
       select.selectedIndex = view.premises[i];
       select.dispatchEvent(new Event('change'));
+    });
+    quotes().forEach((button,i)=>{
+      if ((button.getAttribute('aria-expanded')==='true')!==Boolean(view.quotes?.[i])) button.click();
     });
     proofs().forEach((row,i)=>{
       const button = row.children[view.steps[i]];

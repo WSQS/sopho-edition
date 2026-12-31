@@ -28,7 +28,9 @@ checks = data(REVIEW / '交叉复核.js')['edges']
 keys = list(texts)
 volumes = {'I': '第一卷', 'II': '第二卷'}
 # 前两节沿用独立试读本。其余精读页从采用的译稿和编注排入。
+modal_keys = {f'I.{n}' for n in range(8, 23)}
 features = {
+    **dict.fromkeys(modal_keys, ('论证步骤', '词项图', '模态论证')),
     'I.1': (), 'I.2': ('论证步骤', '第二节论证'),
     'I.3': ('第三节图示',), 'I.4': ('论证步骤', '三格', '词项图', '第四节图示'),
     'I.5': ('论证步骤', '三格', '词项图', '二三格论证'),
@@ -216,7 +218,7 @@ def section_content(key):
     for name in features.get(key, ()):
         styles += f'\n<link rel="stylesheet" href="../../书页/{name}.css">'
         panel += f'\n<script src="../../书页/{name}.js"></script>'
-    if key in ('I.5', 'I.6'):
+    if key in ('I.5', 'I.6') or key in modal_keys:
         panel += f'\n<script src="../../书页/{chapters[key]["label"]}论证.js"></script>'
     if features.get(key):
         styles += '\n'
