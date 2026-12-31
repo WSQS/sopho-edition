@@ -1,12 +1,13 @@
 /* 连接符留在排版层，避免标志单独落到下一行，也不写进复制出的译文。 */
 .citeAnchor{font:inherit;vertical-align:baseline;white-space:nowrap}
 .citeAnchor::before{content:'\2060'}
-/* 用朱红点线引出“引”字，呼应段旁的蓝色页行标志。 */
-.citeMark{width:2.1em;height:24px;gap:3px;vertical-align:super;user-select:none;color:var(--oxide);font:calc(13px + var(--offset) * .35)/1 var(--text);letter-spacing:0}
-.citeMark::before{content:'';width:9px;height:5px;background:radial-gradient(circle at 2px 50%,currentColor 1.8px,transparent 2.2px),linear-gradient(currentColor,currentColor) left center/9px 1px no-repeat}
+/* 「引」和「注」共用朱红点线，不占用点正文展开精读的入口。 */
+.citeAnchor button{width:2.1em;height:24px;gap:3px;vertical-align:super;user-select:none;color:var(--oxide);font:calc(13px + var(--offset) * .35)/1 var(--text);letter-spacing:0}
+.citeAnchor button::before{content:'';width:9px;height:5px;background:radial-gradient(circle at 2px 50%,currentColor 1.8px,transparent 2.2px),linear-gradient(currentColor,currentColor) left center/9px 1px no-repeat}
 .citeMark::after{content:'引'}
-.citeMark:is(:focus-visible,[aria-expanded=true]){color:var(--blue);background:var(--lit)}
-@media(hover:hover){.citeMark:hover{color:var(--blue);background:var(--lit)}}
+.gloss::after{content:'注'}
+.citeAnchor button:is(:focus-visible,[aria-expanded=true]){color:var(--blue);background:var(--lit)}
+@media(hover:hover){.citeAnchor button:hover{color:var(--blue);background:var(--lit)}}
 #citePanel{position:fixed;inset:auto;margin:0;width:min(430px,100vw - 24px);background:#fffefa;border:1px solid #b2bed8;box-shadow:0 12px 45px #101d4726,0 2px 6px #11234f0f;border-radius:4px;overflow:hidden}
 #citePanel::backdrop{background:#12234c0c}
 .citeHead{display:flex;align-items:center;justify-content:space-between;flex:none;gap:8px;border-bottom:1px solid var(--hair);padding-left:18px}
@@ -20,4 +21,11 @@
 .citeText mark,.citeFocus{color:inherit;background:#f9e2d5;border-bottom:1px solid #ca765d}
 @media screen{body[data-mode=zh]{padding-bottom:var(--citeTail,0px)}}
 @media(max-width:680px){.citeText{font-size:calc(17px + var(--offset));padding:12px 15px 14px}.citeHead{padding-left:15px}#citeTitle,.citeLink{font-size:14px}}
-@media print{.citeMark,#citePanel[open]{display:none}.citeFocus{background:none;border:0}}
+/* 词和「注」一起换行，紧随的标点不能落在下一行行首。 */
+.glossAnchor{white-space:nowrap}
+.glossAnchor::after{content:'\2060'}
+#citePanel.glossPanel{width:min(352px,100vw - 24px)}
+.glossPanel .citeText{font-size:calc(16px + var(--offset));padding-block:10px 14px}
+.glossPanel .citeText p:first-child{font-size:.91em;color:var(--soft)}
+.glossPanel [lang=grc]{color:var(--ink);font-size:1.2em}
+@media print{.citeAnchor,#citePanel[open]{display:none}.citeFocus{background:none;border:0}}

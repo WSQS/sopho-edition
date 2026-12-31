@@ -60,7 +60,8 @@
   };
 
   const refs = (window.PRIORA_REFS || []).filter(item=>item.from===key);
-  if (!refs.length) return;
+  const glosses = document.querySelectorAll('#translation .gloss');
+  if (!refs.length && !glosses.length) return;
   const dialog = document.createElement('dialog');
   dialog.id = 'citePanel';
   dialog.setAttribute('aria-labelledby','citeTitle');
@@ -71,7 +72,7 @@
   let anchor;
   function place() {
     if (!dialog.open) return;
-    const gap = 10, vw = document.documentElement.clientWidth, vh = innerHeight;
+    const gap = 10, vh = innerHeight;
     const box = anchor.getBoundingClientRect();
     const bar = document.querySelector('.barTop').getBoundingClientRect();
     const above = box.top-bar.height-2*gap, below = vh-box.bottom-2*gap;
@@ -81,16 +82,20 @@
     const w = dialog.offsetWidth, h = dialog.offsetHeight;
     const top = below>=h || below>=above ? box.bottom+gap : box.top-h-gap;
     dialog.style.top = Math.max(gap,Math.min(vh-h-gap,top))+'px';
-    dialog.style.left = Math.max(bar.left+gap,Math.min(vw-w-gap,box.left+(box.width-w)/2))+'px';
+    // 锁定滚动时 Chrome 的 clientWidth 会包含预留的滚动条，按书眉的实际边界排。
+    dialog.style.left = Math.max(bar.left+gap,Math.min(bar.right-w-gap,box.left+(box.width-w)/2))+'px';
   }
   addEventListener('resize',place);
-  dialog.querySelector('button').onclick = ()=>dialog.close();
+  const close = dialog.querySelector('button');
+  close.onclick = ()=>dialog.close();
   dialog.addEventListener('click',ev=>{
     if (ev.target!==dialog) return;
     const r = dialog.getBoundingClientRect();
     if (ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom) dialog.close();
   });
-  dialog.addEventListener('close',()=>anchor.setAttribute('aria-expanded','false'));
+  dialog.addEventListener('close',()=>{
+    if (!dialog.open) anchor.setAttribute('aria-expanded','false');
+  });
 
   const label = item=>{
     const target = chapters[item.to];
@@ -121,16 +126,45 @@
       body.append(p);
     }
   }
+  // 译注与引用共用随文浮窗。译注只读所点词的资料，不增加跳转记录。
   function show(button,items) {
+    if (anchor && anchor!==button) anchor.setAttribute('aria-expanded','false');
     anchor = button;
-    title.textContent = items.length===1 ? '' : `所引前文　${items.length} 处`;
+    dialog.classList.toggle('glossPanel',!items);
+    close.setAttribute('aria-label',items ? '关闭引用' : '关闭译注');
+    body.setAttribute('aria-label',items ? '引用译文' : '译注内容');
     body.replaceChildren();
-    for (const item of items) appendQuote(button,item,items.length===1);
+    if (items) {
+      title.textContent = items.length===1 ? '' : `所引前文　${items.length} 处`;
+      for (const item of items) appendQuote(button,item,items.length===1);
+    } else {
+      const {ref,greek,gloss} = button.dataset;
+      title.textContent = '译注 · '+button.closest('.glossAnchor').textContent;
+      const source = document.createElement('p'), word = document.createElement('span');
+      word.lang = 'grc';
+      word.textContent = greek;
+      source.append(word,'　'+ref);
+      const explanation = document.createElement('p');
+      explanation.textContent = gloss;
+      body.append(source,explanation);
+    }
     button.setAttribute('aria-expanded','true');
     button.focus({preventScroll:true});
     dialog.showModal();
     body.scrollTop = 0;
     place();
+  }
+
+  // 精读在文档上监听整句的点击和按键。只让「注」按钮响应这次操作。
+  for (const button of glosses) {
+    button.onkeydown = ev=>{
+      if (ev.key==='Enter' || ev.key===' ') ev.stopPropagation();
+    };
+    button.onclick = ev=>{
+      ev.stopPropagation();
+      document.querySelector('#panel:not([hidden]) #dismiss')?.click();
+      show(button);
+    };
   }
 
   // 一句可同时回指前两格的证明。共用一个标志，各处引文单列出处。
@@ -161,7 +195,7 @@
     sup.className = 'citeAnchor';
     sup.append(button);
     // 精读单元本身可点击。初稿只拆文字，不改变图示按顺序取用的分句元素。
-    const unit = node.parentElement.closest('[data-u],[data-form]');
+    const unit = node.parentElement.closest('[data-u],[data-form],.glossAnchor');
     if (unit) unit.after(sup);
     else if (end-start===node.length) node.after(sup);
     else node.splitText(end-start).before(sup);

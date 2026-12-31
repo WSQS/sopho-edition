@@ -87,10 +87,14 @@
 
   function returnTo(view) {
     const anchor = all('.citeMark').find(button=>button.dataset.cite===view.mark);
+    // 节首图式和阅读栏改变正文位置。测量时清掉旧锚点，避免 Firefox 在定位后再次补滚。
+    const style = document.documentElement.style, previous = style.overflowAnchor;
+    style.overflowAnchor = 'none';
     const rect = anchor?.getBoundingClientRect();
     const top = innerHeight===view.height ? view.top : Math.min(view.top,innerHeight-60);
     const y = rect?.height && view.top>=0 && view.top<view.height ? scrollY+rect.top-top : view.y;
     scrollTo({top:y,behavior:'instant'});
+    style.overflowAnchor = previous;
     anchor?.focus({preventScroll:true});
   }
 
